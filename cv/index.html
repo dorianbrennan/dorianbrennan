@@ -54,20 +54,42 @@
     .registration { display: grid; justify-items: start; align-content: center; gap: .3rem; padding: 1rem 1.25rem; background: var(--panel); border-left: 2px solid var(--accent); }
     .registration p { color: var(--ink); font-weight: 650; }
     .section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.3rem 2rem; padding-block: clamp(1.8rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+    #projects > div { min-width: 0; }
     .feature { background: var(--panel); }
-    .feature img { display: block; width: 100%; height: auto; }
     .feature figcaption { padding: 1.15rem 1.25rem 1.3rem; }
     .feature h3 { margin-block: .3rem .5rem; font-size: 1.3rem; }
     .project-grid, .credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin-top: 1.3rem; }
     .project-grid article { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-    .project-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: .8rem; }
     .project-grid h3 { margin-block: .25rem .45rem; }
-    .project-gallery { margin-top: .65rem; }
-    .project-gallery summary { min-height: 44px; padding-block: .6rem; color: var(--accent); cursor: pointer; }
-    .project-gallery summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .project-gallery ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); list-style: none; padding: 0; margin: .35rem 0 0; gap: .8rem; }
-    .project-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--panel); margin-bottom: .25rem; }
+    .project-gallery { margin-bottom: .8rem; min-width: 0; }
+    .project-gallery ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+    }
+    .project-gallery li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
     .project-gallery a { display: block; font-size: .875rem; }
+    .project-gallery a:focus-visible { outline-offset: -2px; }
+    .project-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: var(--panel); }
+    .feature .project-gallery img { aspect-ratio: 1200 / 568; }
+    .project-gallery span { display: block; padding: .45rem .65rem; }
+    .gallery-controls { display: flex; justify-content: flex-end; gap: .5rem; padding: .35rem .5rem; }
+    .gallery-controls[hidden] { display: none; }
+    .gallery-controls button {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: .3rem;
+      background: var(--paper);
+      color: var(--accent);
+      font: inherit;
+      cursor: pointer;
+    }
+    .gallery-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .timeline article { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
     .timeline article:first-child { padding-top: .15rem; }
     .timeline p + p { margin-top: .35rem; }
@@ -90,7 +112,7 @@
 
     @media print {
       :root { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #243e31; --line: #bbb; --panel: #fff; }
-      .top, .feature img, .project-grid img, .project-gallery, footer { display: none; }
+      .top, .project-gallery, footer { display: none; }
       .shell { width: 100%; }
       .intro { padding-block: 0 1rem; }
       h1 { font-size: 36pt; }
@@ -119,7 +141,8 @@
         <div class="intro-grid">
           <div>
             <p class="role">Associate — Health Architect at Jacobs</p>
-            <p class="profile">I lead architectural teams delivering complex healthcare projects, with a focus on shell and core, construction documentation and BIM coordination. My experience spans concept design through to construction.</p>
+            <p class="profile">An accomplished Architect and Design Practitioner with over 18 years of experience, specialising in Building Information Modelling (BIM). I have led and contributed to numerous award-winning projects across Australia, delivering outcomes across a broad range of sectors including health, hospitality, integrated communities, residential, mixed-use, education, sport, public, and justice.</p>
+            <p class="profile">As a project lead and BIM specialist, I bring extensive expertise across all project stages, from conceptual design through to construction. I am committed to innovation and design excellence, demonstrated through a hands-on approach to project leadership, technical coordination, and team training. My multidisciplinary skill set and depth of experience enable me to contribute effectively to complex, high-profile projects that successfully balance client objectives with community outcomes.</p>
           </div>
           <div class="registration">
             <p>Registered architect</p>
@@ -133,45 +156,43 @@
         <h2 id="projects-heading">Selected projects</h2>
         <div>
           <figure class="feature">
-            <img src="images/cv-hospital.jpg" width="1200" height="568" alt="Architectural rendering of New Toowoomba Hospital and its elevated pedestrian link">
+            <div class="project-gallery" role="group" aria-label="New Toowoomba Hospital images">
+              <ul id="cv-hospital-slides" tabindex="0" aria-label="Swipe or scroll through images">
+                <li>
+                  <a href="../assets/images/projects/NTH-Image1.jpg">
+                    <img src="images/cv-hospital.jpg" width="1200" height="568" alt="" decoding="async">
+                    <span>Hospital rendering</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="../assets/images/projects/NTH-Image2.jpeg">
+                    <img src="images/cv-hospital-2.jpg" width="760" height="427" alt="" loading="lazy" decoding="async">
+                    <span>Hospital project drawing</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="../assets/images/projects/NTH-Image3.jpeg">
+                    <img src="images/cv-hospital-3.jpg" width="760" height="501" alt="" loading="lazy" decoding="async">
+                    <span>Hospital floor plan</span>
+                  </a>
+                </li>
+              </ul>
+              <div class="gallery-controls" hidden>
+                <button type="button" aria-label="Previous image" aria-controls="cv-hospital-slides" data-step="-1">←</button>
+                <button type="button" aria-label="Next image" aria-controls="cv-hospital-slides" data-step="1">→</button>
+              </div>
+            </div>
             <figcaption>
               <p class="meta">Healthcare · Queensland</p>
               <h3>New Toowoomba Hospital</h3>
               <p>Shell and Core Architectural Lead for design development, tender and construction documentation. Led the architectural team and coordinated the structure and façade with consultants and the builder.</p>
-              <details class="project-gallery">
-                <summary>Gallery · 3 images</summary>
-                <ul>
-                  <li>
-                    <a href="../assets/images/projects/NTH-Image1.jpg">
-                      <img src="images/cv-hospital.jpg" width="1200" height="568" alt="" loading="lazy" decoding="async">
-                      <span>Hospital rendering</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="../assets/images/projects/NTH-Image2.jpeg">
-                      <img src="images/cv-hospital-2.jpg" width="760" height="427" alt="" loading="lazy" decoding="async">
-                      <span>Hospital project drawing</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="../assets/images/projects/NTH-Image3.jpeg">
-                      <img src="images/cv-hospital-3.jpg" width="760" height="501" alt="" loading="lazy" decoding="async">
-                      <span>Hospital floor plan</span>
-                    </a>
-                  </li>
-                </ul>
-              </details>
+
             </figcaption>
           </figure>
           <div class="project-grid">
             <article>
-              <img src="images/cv-helipad.jpg" width="800" height="533" alt="Port Macquarie hospital helipad project" loading="lazy" decoding="async">
-              <p class="meta">Healthcare · New South Wales</p>
-              <h3>Port Macquarie Helipad</h3>
-              <p>Project Architect for a rooftop helipad above an operating emergency department. Led tender and construction documentation and coordinated with consultants on site.</p>
-              <details class="project-gallery">
-                <summary>Gallery · 5 images</summary>
-                <ul>
+              <div class="project-gallery" role="group" aria-label="Port Macquarie Helipad images">
+                <ul id="cv-helipad-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
                     <a href="../assets/images/projects/PortMac-Image%201.jpeg">
                       <img src="images/cv-helipad.jpg" width="800" height="533" alt="" loading="lazy" decoding="async">
@@ -203,26 +224,28 @@
                     </a>
                   </li>
                 </ul>
-              </details>
+                <div class="gallery-controls" hidden>
+                  <button type="button" aria-label="Previous image" aria-controls="cv-helipad-slides" data-step="-1">←</button>
+                  <button type="button" aria-label="Next image" aria-controls="cv-helipad-slides" data-step="1">→</button>
+                </div>
+              </div>
+              <p class="meta">Healthcare · New South Wales</p>
+              <h3>Port Macquarie Helipad</h3>
+              <p>Project Architect for a rooftop helipad above an operating emergency department. Led tender and construction documentation and coordinated with consultants on site.</p>
             </article>
             <article>
-              <img src="images/cv-moxy.jpg" width="800" height="561" alt="Architectural rendering for Moxy Hotel Pitt Street" loading="lazy" decoding="async">
-              <p class="meta">Hospitality · New South Wales</p>
-              <h3>Moxy Hotel Pitt Street</h3>
-              <p>Project Architect leading design development and tender documentation, coordinating consultant services and supporting the builder during construction.</p>
-              <details class="project-gallery">
-                <summary>Gallery · 6 images</summary>
-                <ul>
-                  <li>
-                    <a href="../assets/images/projects/PittSt-Image%201.jpeg">
-                      <img src="images/cv-moxy-1.jpg" width="463" height="760" alt="" loading="lazy" decoding="async">
-                      <span>Hotel rendering</span>
-                    </a>
-                  </li>
+              <div class="project-gallery" role="group" aria-label="Moxy Hotel Pitt Street images">
+                <ul id="cv-moxy-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
                     <a href="../assets/images/projects/PittSt-Image%202.jpeg">
                       <img src="images/cv-moxy.jpg" width="800" height="561" alt="" loading="lazy" decoding="async">
                       <span>Alternate hotel rendering</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/PittSt-Image%201.jpeg">
+                      <img src="images/cv-moxy-1.jpg" width="463" height="760" alt="" loading="lazy" decoding="async">
+                      <span>Hotel rendering</span>
                     </a>
                   </li>
                   <li>
@@ -250,16 +273,18 @@
                     </a>
                   </li>
                 </ul>
-              </details>
+                <div class="gallery-controls" hidden>
+                  <button type="button" aria-label="Previous image" aria-controls="cv-moxy-slides" data-step="-1">←</button>
+                  <button type="button" aria-label="Next image" aria-controls="cv-moxy-slides" data-step="1">→</button>
+                </div>
+              </div>
+              <p class="meta">Hospitality · New South Wales</p>
+              <h3>Moxy Hotel Pitt Street</h3>
+              <p>Project Architect leading design development and tender documentation, coordinating consultant services and supporting the builder during construction.</p>
             </article>
             <article>
-              <img src="images/cv-blayney.jpg" width="800" height="445" alt="Entrance to the Blayney health and aged care facility" loading="lazy" decoding="async">
-              <p class="meta">Health and aged care · Blayney</p>
-              <h3>Blayney Health One &amp; RAC</h3>
-              <p>Led design development and tender documentation for the residential aged care component. Worked with clinical user groups and consultants to coordinate the design.</p>
-              <details class="project-gallery">
-                <summary>Gallery · 3 images</summary>
-                <ul>
+              <div class="project-gallery" role="group" aria-label="Blayney Health One &amp; RAC images">
+                <ul id="cv-blayney-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
                     <a href="../assets/images/projects/Blayney-Image%201.jpeg">
                       <img src="images/cv-blayney.jpg" width="800" height="445" alt="" loading="lazy" decoding="async">
@@ -279,16 +304,18 @@
                     </a>
                   </li>
                 </ul>
-              </details>
+                <div class="gallery-controls" hidden>
+                  <button type="button" aria-label="Previous image" aria-controls="cv-blayney-slides" data-step="-1">←</button>
+                  <button type="button" aria-label="Next image" aria-controls="cv-blayney-slides" data-step="1">→</button>
+                </div>
+              </div>
+              <p class="meta">Health and aged care · Blayney</p>
+              <h3>Blayney Health One &amp; RAC</h3>
+              <p>Led design development and tender documentation for the residential aged care component. Worked with clinical user groups and consultants to coordinate the design.</p>
             </article>
             <article>
-              <img src="images/cv-hurlstone.jpg" width="800" height="394" alt="Hurlstone Agricultural High School project" loading="lazy" decoding="async">
-              <p class="meta">Education · Glenfield</p>
-              <h3>Hurlstone Agricultural High School</h3>
-              <p>Helped deliver the boarding facilities and farm hub upgrade, working from early master planning through design development and tender documentation.</p>
-              <details class="project-gallery">
-                <summary>Gallery · 3 images</summary>
-                <ul>
+              <div class="project-gallery" role="group" aria-label="Hurlstone Agricultural High School images">
+                <ul id="cv-hurlstone-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
                     <a href="../assets/images/projects/HAHS-Image%201.jpeg">
                       <img src="images/cv-hurlstone.jpg" width="800" height="394" alt="" loading="lazy" decoding="async">
@@ -308,16 +335,18 @@
                     </a>
                   </li>
                 </ul>
-              </details>
+                <div class="gallery-controls" hidden>
+                  <button type="button" aria-label="Previous image" aria-controls="cv-hurlstone-slides" data-step="-1">←</button>
+                  <button type="button" aria-label="Next image" aria-controls="cv-hurlstone-slides" data-step="1">→</button>
+                </div>
+              </div>
+              <p class="meta">Education · Glenfield</p>
+              <h3>Hurlstone Agricultural High School</h3>
+              <p>Helped deliver the boarding facilities and farm hub upgrade, working from early master planning through design development and tender documentation.</p>
             </article>
             <article>
-              <img src="images/cv-glenaeon.jpg" width="800" height="420" alt="Glenaeon Retirement Village development" loading="lazy" decoding="async">
-              <p class="meta">Retirement living · Belrose</p>
-              <h3>Glenaeon</h3>
-              <p>Reviewed the master plan for a renewal that included 60 independent living apartments. Coordinated approvals, tender and construction documentation, and reviewed shop drawings on site.</p>
-              <details class="project-gallery">
-                <summary>Gallery · 3 images</summary>
-                <ul>
+              <div class="project-gallery" role="group" aria-label="Glenaeon images">
+                <ul id="cv-glenaeon-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
                     <a href="../assets/images/projects/Glenaeon-Image%201.jpeg">
                       <img src="images/cv-glenaeon.jpg" width="800" height="420" alt="" loading="lazy" decoding="async">
@@ -337,16 +366,24 @@
                     </a>
                   </li>
                 </ul>
-              </details>
+                <div class="gallery-controls" hidden>
+                  <button type="button" aria-label="Previous image" aria-controls="cv-glenaeon-slides" data-step="-1">←</button>
+                  <button type="button" aria-label="Next image" aria-controls="cv-glenaeon-slides" data-step="1">→</button>
+                </div>
+              </div>
+              <p class="meta">Retirement living · Belrose</p>
+              <h3>Glenaeon</h3>
+              <p>Reviewed the master plan for a renewal that included 60 independent living apartments. Coordinated approvals, tender and construction documentation, and reviewed shop drawings on site.</p>
             </article>
             <article>
-              <img src="images/cv-grove.jpg" width="800" height="479" alt="The Grove retirement living and aged care project" loading="lazy" decoding="async">
-              <p class="meta">Retirement living and aged care · Randwick</p>
-              <h3>The Grove</h3>
-              <p>Prepared planning, tender and construction documentation for retirement apartments and a residential care facility. Coordinated consultants and resolved technical queries during construction.</p>
-              <details class="project-gallery">
-                <summary>Gallery · 3 images</summary>
-                <ul>
+              <div class="project-gallery" role="group" aria-label="The Grove images">
+                <ul id="cv-grove-slides" tabindex="0" aria-label="Swipe or scroll through images">
+                  <li>
+                    <a href="../assets/images/projects/StBasils-Image%203.jpeg">
+                      <img src="images/cv-grove.jpg" width="800" height="479" alt="" loading="lazy" decoding="async">
+                      <span>Restoration overview</span>
+                    </a>
+                  </li>
                   <li>
                     <a href="../assets/images/projects/StBasils-Image%201.jpeg">
                       <img src="images/cv-grove-1.jpg" width="544" height="760" alt="" loading="lazy" decoding="async">
@@ -359,14 +396,15 @@
                       <span>Alternate restoration view</span>
                     </a>
                   </li>
-                  <li>
-                    <a href="../assets/images/projects/StBasils-Image%203.jpeg">
-                      <img src="images/cv-grove.jpg" width="800" height="479" alt="" loading="lazy" decoding="async">
-                      <span>Restoration overview</span>
-                    </a>
-                  </li>
                 </ul>
-              </details>
+                <div class="gallery-controls" hidden>
+                  <button type="button" aria-label="Previous image" aria-controls="cv-grove-slides" data-step="-1">←</button>
+                  <button type="button" aria-label="Next image" aria-controls="cv-grove-slides" data-step="1">→</button>
+                </div>
+              </div>
+              <p class="meta">Retirement living and aged care · Randwick</p>
+              <h3>The Grove</h3>
+              <p>Prepared planning, tender and construction documentation for retirement apartments and a residential care facility. Coordinated consultants and resolved technical queries during construction.</p>
             </article>
           </div>
         </div>
@@ -447,5 +485,19 @@
       <a href="https://linkedin.com/in/dorian-brennan-54583525">LinkedIn</a>
     </footer>
   </div>
+  <script>
+    document.querySelectorAll('.project-gallery').forEach((gallery) => {
+      const strip = gallery.querySelector('ul');
+      const controls = gallery.querySelector('.gallery-controls');
+
+      controls.querySelectorAll('button').forEach((button) => {
+        button.addEventListener('click', () => {
+          strip.scrollBy({ left: Number(button.dataset.step) * strip.clientWidth });
+        });
+      });
+
+      controls.hidden = false;
+    });
+  </script>
 </body>
 </html>
