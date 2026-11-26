@@ -7,9 +7,19 @@
   <title>Dorian Brennan · Architect CV</title>
   <link rel="icon" href="../favicon-32x32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'light' || theme === 'dark') {
+        document.documentElement.dataset.theme = theme;
+      }
+    } catch {
+      // The system theme is used when storage is unavailable.
+    }
+  </script>
   <style>
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
       --paper: #f7f6f0;
       --ink: #202a24;
       --muted: #4e5c54;
@@ -19,8 +29,19 @@
       font-family: system-ui, sans-serif;
     }
 
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #18221c;
+      --ink: #eef2eb;
+      --muted: #becbc2;
+      --accent: #a6d6ba;
+      --line: #495a50;
+      --panel: #26362d;
+    }
+
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme]) {
+        color-scheme: dark;
         --paper: #18221c;
         --ink: #eef2eb;
         --muted: #becbc2;
@@ -44,6 +65,7 @@
     .top strong { font-size: .9rem; }
     .top nav { display: flex; flex-wrap: wrap; column-gap: 1.2rem; }
     .top a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
+    .theme-toggle { align-self: center; padding-inline: .65rem; font-size: .9rem; }
     .intro { padding-block: clamp(2rem, 6vw, 4.75rem); }
     .location, .meta { font-size: .875rem; }
     .location { color: var(--accent); font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
@@ -72,14 +94,13 @@
       scroll-snap-type: x mandatory;
     }
     .project-gallery li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-    .project-gallery a { display: block; font-size: .875rem; }
+    .project-gallery a { display: block; }
     .project-gallery a:focus-visible { outline-offset: -2px; }
     .project-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: var(--panel); }
     .feature .project-gallery img { aspect-ratio: 1200 / 568; }
-    .project-gallery span { display: block; padding: .45rem .65rem; }
     .gallery-controls { display: flex; justify-content: flex-end; gap: .5rem; padding: .35rem .5rem; }
     .gallery-controls[hidden] { display: none; }
-    .gallery-controls button {
+    .gallery-controls button, .theme-toggle {
       min-width: 44px;
       min-height: 44px;
       border: 1px solid var(--line);
@@ -89,7 +110,7 @@
       font: inherit;
       cursor: pointer;
     }
-    .gallery-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .gallery-controls button:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .timeline article { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
     .timeline article:first-child { padding-top: .15rem; }
     .timeline p + p { margin-top: .35rem; }
@@ -98,6 +119,10 @@
     .credential-grid ul { padding-left: 1.15em; margin: .5rem 0 0; color: var(--muted); }
     .credential-grid li + li, .credential-grid ul + h3 { margin-top: .65rem; }
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding-block: 1.4rem 2.5rem; border-top: 1px solid var(--line); }
+
+    @media screen and (min-width: 761px) {
+      .profile { max-width: none; }
+    }
 
     @media (max-width: 760px) {
       .shell { width: calc(100% - 2rem); }
@@ -111,7 +136,7 @@
     }
 
     @media print {
-      :root { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #243e31; --line: #bbb; --panel: #fff; }
+      :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #243e31; --line: #bbb; --panel: #fff; }
       .top, .project-gallery, footer { display: none; }
       .shell { width: 100%; }
       .intro { padding-block: 0 1rem; }
@@ -131,6 +156,7 @@
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#credentials">Credentials</a>
+        <button class="theme-toggle" type="button" hidden>Dark mode</button>
       </nav>
     </header>
 
@@ -160,20 +186,17 @@
               <ul id="cv-hospital-slides" tabindex="0" aria-label="Swipe or scroll through images">
                 <li>
                   <a href="../assets/images/projects/NTH-Image1.jpg">
-                    <img src="images/cv-hospital.jpg" width="1200" height="568" alt="" decoding="async">
-                    <span>Hospital rendering</span>
+                    <img src="images/cv-hospital.jpg" width="1200" height="568" alt="Hospital rendering" decoding="async">
                   </a>
                 </li>
                 <li>
                   <a href="../assets/images/projects/NTH-Image2.jpeg">
-                    <img src="images/cv-hospital-2.jpg" width="760" height="427" alt="" loading="lazy" decoding="async">
-                    <span>Hospital project drawing</span>
+                    <img src="images/cv-hospital-2.jpg" width="760" height="427" alt="Hospital project drawing" loading="lazy" decoding="async">
                   </a>
                 </li>
                 <li>
                   <a href="../assets/images/projects/NTH-Image3.jpeg">
-                    <img src="images/cv-hospital-3.jpg" width="760" height="501" alt="" loading="lazy" decoding="async">
-                    <span>Hospital floor plan</span>
+                    <img src="images/cv-hospital-3.jpg" width="760" height="501" alt="Hospital floor plan" loading="lazy" decoding="async">
                   </a>
                 </li>
               </ul>
@@ -195,32 +218,27 @@
                 <ul id="cv-helipad-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
                     <a href="../assets/images/projects/PortMac-Image%201.jpeg">
-                      <img src="images/cv-helipad.jpg" width="800" height="533" alt="" loading="lazy" decoding="async">
-                      <span>Helipad overview</span>
+                      <img src="images/cv-helipad.jpg" width="800" height="533" alt="Helipad overview" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/PortMac-Image%202.jpeg">
-                      <img src="images/cv-helipad-2.jpg" width="760" height="507" alt="" loading="lazy" decoding="async">
-                      <span>Helipad interior</span>
+                      <img src="images/cv-helipad-2.jpg" width="760" height="507" alt="Helipad interior" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/PortMac-Image%203.jpeg">
-                      <img src="images/cv-helipad-3.jpg" width="760" height="613" alt="" loading="lazy" decoding="async">
-                      <span>Helipad plan</span>
+                      <img src="images/cv-helipad-3.jpg" width="760" height="613" alt="Helipad plan" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/PortMac-Image%204.jpeg">
-                      <img src="images/cv-helipad-4.jpg" width="760" height="657" alt="" loading="lazy" decoding="async">
-                      <span>Helipad section</span>
+                      <img src="images/cv-helipad-4.jpg" width="760" height="657" alt="Helipad section" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/PortMac-Image%205.jpeg">
-                      <img src="images/cv-helipad-5.jpg" width="760" height="614" alt="" loading="lazy" decoding="async">
-                      <span>Additional helipad section</span>
+                      <img src="images/cv-helipad-5.jpg" width="760" height="614" alt="Additional helipad section" loading="lazy" decoding="async">
                     </a>
                   </li>
                 </ul>
@@ -238,38 +256,32 @@
                 <ul id="cv-moxy-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
                     <a href="../assets/images/projects/PittSt-Image%202.jpeg">
-                      <img src="images/cv-moxy.jpg" width="800" height="561" alt="" loading="lazy" decoding="async">
-                      <span>Alternate hotel rendering</span>
+                      <img src="images/cv-moxy.jpg" width="800" height="561" alt="Alternate hotel rendering" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/PittSt-Image%201.jpeg">
-                      <img src="images/cv-moxy-1.jpg" width="463" height="760" alt="" loading="lazy" decoding="async">
-                      <span>Hotel rendering</span>
+                      <img src="images/cv-moxy-1.jpg" width="463" height="760" alt="Hotel rendering" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/PittSt-Image%203.jpeg">
-                      <img src="images/cv-moxy-3.jpg" width="760" height="695" alt="" loading="lazy" decoding="async">
-                      <span>Hotel plan</span>
+                      <img src="images/cv-moxy-3.jpg" width="760" height="695" alt="Hotel plan" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/PittSt-Image%204.jpeg">
-                      <img src="images/cv-moxy-4.jpg" width="760" height="678" alt="" loading="lazy" decoding="async">
-                      <span>Hotel sections</span>
+                      <img src="images/cv-moxy-4.jpg" width="760" height="678" alt="Hotel sections" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/PittSt-Image%205.jpeg">
-                      <img src="images/cv-moxy-5.jpg" width="760" height="612" alt="" loading="lazy" decoding="async">
-                      <span>Façade 3D study</span>
+                      <img src="images/cv-moxy-5.jpg" width="760" height="612" alt="Façade 3D study" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/PittSt-Image%206.jpeg">
-                      <img src="images/cv-moxy-6.jpg" width="760" height="608" alt="" loading="lazy" decoding="async">
-                      <span>Façade section</span>
+                      <img src="images/cv-moxy-6.jpg" width="760" height="608" alt="Façade section" loading="lazy" decoding="async">
                     </a>
                   </li>
                 </ul>
@@ -287,20 +299,17 @@
                 <ul id="cv-blayney-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
                     <a href="../assets/images/projects/Blayney-Image%201.jpeg">
-                      <img src="images/cv-blayney.jpg" width="800" height="445" alt="" loading="lazy" decoding="async">
-                      <span>Entrance view</span>
+                      <img src="images/cv-blayney.jpg" width="800" height="445" alt="Entrance view" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/Blayney-Image%202.jpeg">
-                      <img src="images/cv-blayney-2.jpg" width="760" height="603" alt="" loading="lazy" decoding="async">
-                      <span>Site plan</span>
+                      <img src="images/cv-blayney-2.jpg" width="760" height="603" alt="Site plan" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/Blayney-Image%203.jpeg">
-                      <img src="images/cv-blayney-3.jpg" width="524" height="760" alt="" loading="lazy" decoding="async">
-                      <span>Wall section</span>
+                      <img src="images/cv-blayney-3.jpg" width="524" height="760" alt="Wall section" loading="lazy" decoding="async">
                     </a>
                   </li>
                 </ul>
@@ -318,20 +327,17 @@
                 <ul id="cv-hurlstone-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
                     <a href="../assets/images/projects/HAHS-Image%201.jpeg">
-                      <img src="images/cv-hurlstone.jpg" width="800" height="394" alt="" loading="lazy" decoding="async">
-                      <span>Project image</span>
+                      <img src="images/cv-hurlstone.jpg" width="800" height="394" alt="Project image" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/HAHS-Image%202.jpeg">
-                      <img src="images/cv-hurlstone-2.jpg" width="760" height="469" alt="" loading="lazy" decoding="async">
-                      <span>Site plan</span>
+                      <img src="images/cv-hurlstone-2.jpg" width="760" height="469" alt="Site plan" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/HAHS-Image%203.jpeg">
-                      <img src="images/cv-hurlstone-3.jpg" width="760" height="547" alt="" loading="lazy" decoding="async">
-                      <span>Wall section</span>
+                      <img src="images/cv-hurlstone-3.jpg" width="760" height="547" alt="Wall section" loading="lazy" decoding="async">
                     </a>
                   </li>
                 </ul>
@@ -349,20 +355,17 @@
                 <ul id="cv-glenaeon-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
                     <a href="../assets/images/projects/Glenaeon-Image%201.jpeg">
-                      <img src="images/cv-glenaeon.jpg" width="800" height="420" alt="" loading="lazy" decoding="async">
-                      <span>Building view</span>
+                      <img src="images/cv-glenaeon.jpg" width="800" height="420" alt="Building view" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/Glenaeon-Image%202.jpeg">
-                      <img src="images/cv-glenaeon-2.jpg" width="760" height="458" alt="" loading="lazy" decoding="async">
-                      <span>Alternate building view</span>
+                      <img src="images/cv-glenaeon-2.jpg" width="760" height="458" alt="Alternate building view" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/Glenaeon-Image%203.jpeg">
-                      <img src="images/cv-glenaeon-3.jpg" width="760" height="453" alt="" loading="lazy" decoding="async">
-                      <span>Site elevations</span>
+                      <img src="images/cv-glenaeon-3.jpg" width="760" height="453" alt="Site elevations" loading="lazy" decoding="async">
                     </a>
                   </li>
                 </ul>
@@ -380,20 +383,17 @@
                 <ul id="cv-grove-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
                     <a href="../assets/images/projects/StBasils-Image%203.jpeg">
-                      <img src="images/cv-grove.jpg" width="800" height="479" alt="" loading="lazy" decoding="async">
-                      <span>Restoration overview</span>
+                      <img src="images/cv-grove.jpg" width="800" height="479" alt="Restoration overview" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/StBasils-Image%201.jpeg">
-                      <img src="images/cv-grove-1.jpg" width="544" height="760" alt="" loading="lazy" decoding="async">
-                      <span>Terrace house restoration view</span>
+                      <img src="images/cv-grove-1.jpg" width="544" height="760" alt="Terrace house restoration view" loading="lazy" decoding="async">
                     </a>
                   </li>
                   <li>
                     <a href="../assets/images/projects/StBasils-Image%202.jpeg">
-                      <img src="images/cv-grove-2.jpg" width="638" height="760" alt="" loading="lazy" decoding="async">
-                      <span>Alternate restoration view</span>
+                      <img src="images/cv-grove-2.jpg" width="638" height="760" alt="Alternate restoration view" loading="lazy" decoding="async">
                     </a>
                   </li>
                 </ul>
@@ -486,6 +486,30 @@
     </footer>
   </div>
   <script>
+    const themeToggle = document.querySelector('.theme-toggle');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const page = document.documentElement;
+    const isDark = () => page.dataset.theme
+      ? page.dataset.theme === 'dark'
+      : systemTheme.matches;
+    const updateThemeToggle = () => {
+      themeToggle.textContent = isDark() ? 'Light mode' : 'Dark mode';
+    };
+
+    themeToggle.addEventListener('click', () => {
+      const theme = isDark() ? 'light' : 'dark';
+      page.dataset.theme = theme;
+      updateThemeToggle();
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {
+        // The selected theme still applies to this page.
+      }
+    });
+    systemTheme.addEventListener('change', updateThemeToggle);
+    updateThemeToggle();
+    themeToggle.hidden = false;
+
     document.querySelectorAll('.project-gallery').forEach((gallery) => {
       const strip = gallery.querySelector('ul');
       const controls = gallery.querySelector('.gallery-controls');
