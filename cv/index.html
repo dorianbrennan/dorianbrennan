@@ -1,1913 +1,451 @@
----
-layout: default
-title: CV
-sitemap: false
-body_class: page-cv
----
-
-<meta name="robots" content="noindex, nofollow">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
-
-<style>
-
-/* CV page: keep only theme toggle in top nav */
-nav .container ul {
-    display: none;
-}
-
-nav .container {
-    justify-content: flex-end;
-}
-
-.cv-mobile-menu-toggle {
-    display: none;
-    position: fixed;
-    left: max(24px, env(safe-area-inset-left));
-    top: calc(env(safe-area-inset-top) + 20px);
-    z-index: 140;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--bg);
-    color: var(--text);
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-    transition: border-color 0.2s, color 0.2s;
-}
-
-.cv-mobile-menu-toggle:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
-.cv-mobile-menu-toggle:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-.cv-mobile-menu-icon {
-    width: 18px;
-    height: 2px;
-    background: currentColor;
-    position: relative;
-    display: block;
-}
-
-.cv-mobile-menu-icon::before,
-.cv-mobile-menu-icon::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    width: 18px;
-    height: 2px;
-    background: currentColor;
-}
-
-.cv-mobile-menu-icon::before {
-    top: -6px;
-}
-
-.cv-mobile-menu-icon::after {
-    top: 6px;
-}
-
-.cv-mobile-menu {
-    display: none;
-}
-
-.cv-mobile-menu.is-open {
-    display: block;
-}
-
-.cv-mobile-menu-panel {
-    position: fixed;
-    top: calc(var(--nav-height, 100px) + 8px);
-    left: max(16px, env(safe-area-inset-left));
-    right: max(16px, env(safe-area-inset-right));
-    max-width: 320px;
-    padding: 14px 16px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
-    z-index: 1100;
-}
-
-.cv-mobile-menu-links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.cv-mobile-menu-links li + li {
-    margin-top: 6px;
-}
-
-.cv-mobile-menu-link {
-    display: block;
-    font-size: 13px;
-    letter-spacing: 0.4px;
-    color: var(--text-secondary);
-    text-decoration: none;
-    padding: 6px 0;
-}
-
-.cv-mobile-menu-link.active,
-.cv-mobile-menu-link[aria-current="true"] {
-    color: var(--accent);
-}
-
-.cv-mobile-menu-backdrop {
-    position: fixed;
-    inset: 0;
-    background: transparent;
-    z-index: 1090;
-}
-
-@media (max-width: 768px) {
-    .cv-mobile-menu-toggle {
-        display: inline-flex;
-    }
-}
-
-/* ── Override site font for CV page only ────────────────── */
-.cv-page,
-.cv-page h1, .cv-page h2, .cv-page h3,
-.cv-page p, .cv-page a, .cv-page span,
-.cv-page li, .cv-page div,
-.cv-page button {
-    font-family: 'Outfit', sans-serif;
-    letter-spacing: -0.01em;
-}
-
-/* ── CV-specific styles ─────────────────────────────────── */
-
-.cv-page {
-    padding: calc(var(--nav-height, 100px) + 28px) 50px 80px 40px;
-}
-
-body.page-cv main.container {
-    max-width: 1360px;
-}
-
-.cv-layout {
-    margin: 0 auto;
-}
-
-.cv-main-content {
-    min-width: 0;
-}
-
-.cv-jump-target {
-    scroll-margin-top: calc(var(--nav-height, 100px) + 26px);
-}
-
-.cv-side-nav {
-    display: none;
-}
-
-.cv-side-nav-links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.cv-side-nav-links li {
-    margin: 0 0 8px;
-}
-
-.cv-side-link {
-    display: inline-block;
-    font-size: 13px;
-    letter-spacing: 0.4px;
-    text-decoration: none;
-    color: var(--text-secondary);
-    border-bottom: 1px solid transparent;
-    transition: color 0.2s, border-color 0.2s;
-}
-
-.cv-side-link:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-}
-
-.cv-side-link.active,
-.cv-side-link[aria-current="true"] {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-}
-
-@media (min-width: 1080px) {
-    .cv-page {
-        padding-left: 24px;
-        padding-right: 80px;
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dorian Brennan · Architect CV</title>
+  <link rel="icon" href="../favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f7f6f0;
+      --ink: #202a24;
+      --muted: #4e5c54;
+      --accent: #275e47;
+      --line: #c8d1c7;
+      --panel: #e9eee6;
+      font-family: system-ui, sans-serif;
     }
 
-    .cv-layout {
-        display: grid;
-        grid-template-columns: 190px minmax(0, 1fr);
-        gap: 48px;
-        align-items: start;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #18221c;
+        --ink: #eef2eb;
+        --muted: #becbc2;
+        --accent: #a6d6ba;
+        --line: #495a50;
+        --panel: #26362d;
+      }
     }
 
-    .cv-side-nav {
-        display: block;
-        position: sticky;
-        top: calc(var(--nav-height, 100px) + 26px);
-    }
-}
-
-@media (max-width: 640px) {
-    body.page-cv main {
-        margin-top: 0;
-    }
-
-    .cv-page {
-        padding: calc(var(--nav-height, 100px) + 20px) 20px 60px;
-    }
-}
-
-/* Hero header */
-.cv-hero {
-    margin-top: 2rem;
-    margin-bottom: 4rem;
-    padding-bottom: 3rem;
-}
-
-.cv-hero-inner {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
-    align-items: start;
-}
-
-.cv-name {
-    font-size: 52px;
-    font-weight: 200;
-    letter-spacing: -1px;
-    line-height: 1.1;
-    margin-bottom: 8px;
-    color: var(--text);
-}
-
-.cv-credentials {
-    font-size: 15px;
-    color: var(--text-secondary);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    font-weight: 300;
-}
-
-.cv-credentials:last-child {
-    margin-bottom: 0;
-}
-
-.cv-reg-link,
-.cv-reg-link:visited {
-    color: #4f8f66;
-    text-decoration: none;
-}
-
-.cv-reg-link:hover,
-.cv-reg-link:focus-visible {
-    color: #3f7b55;
-}
-
-.cv-contact {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    text-align: right;
-}
-
-.cv-contact a,
-.cv-contact span {
-    font-size: 13px;
-    color: var(--text-secondary);
-    text-decoration: none;
-    letter-spacing: 0.3px;
-    transition: color 0.2s;
-}
-
-.cv-contact a:hover {
-    color: var(--accent);
-}
-
-.cv-contact .cv-location {
-    font-size: 13px;
-    color: var(--text-secondary);
-    margin-bottom: 8px;
-}
-
-/* Section headings */
-.cv-section-heading {
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--text);
-    margin-bottom: 2rem;
-    margin-top: 0;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--accent);
-}
-
-/* Spacer between sections (no visible line) */
-.cv-divider {
-    border: none;
-    border-top: none;
-    height: 0;
-    background: transparent;
-    margin: 3.5rem 0;
-    display: block;
-}
-
-/* Experience block */
-.cv-experience-block {
-    margin-bottom: 4rem;
-}
-
-.cv-experience-item {
-    margin-bottom: 2.5rem;
-}
-
-.cv-experience-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 4px;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.cv-role {
-    font-size: 17px;
-    font-weight: 400;
-    color: var(--text);
-    letter-spacing: -0.2px;
-}
-
-.cv-period {
-    font-size: 12px;
-    color: var(--text-secondary);
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-}
-
-.cv-employer {
-    font-size: 13px;
-    color: var(--accent);
-    letter-spacing: 0.5px;
-    margin-bottom: 10px;
-}
-
-.cv-experience-item p {
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    margin-bottom: 0;
-}
-
-/* Skills grid */
-.cv-skills-block {
-    margin-bottom: 4rem;
-}
-
-.cv-skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-}
-
-.cv-skill-group-title {
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    margin-bottom: 10px;
-    font-weight: 400;
-}
-
-.cv-skill-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.cv-skill-list li {
-    font-size: 14px;
-    color: var(--text);
-    padding: 5px 0;
-    border-bottom: 1px solid #deebe2;
-    font-weight: 300;
-    line-height: 1.4;
-}
-
-[data-theme="dark"] .cv-skill-list li {
-    border-bottom-color: #2e4f3a;
-}
-
-.cv-skill-list li:last-child {
-    border-bottom: none;
-}
-
-/* Education */
-.cv-education-block {
-    margin-bottom: 4rem;
-}
-
-.cv-education-item {
-    margin-bottom: 1.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.cv-degree {
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--text);
-}
-
-.cv-school {
-    font-size: 13px;
-    color: var(--text-secondary);
-    margin-top: 2px;
-}
-
-.cv-education-year {
-    font-size: 12px;
-    color: var(--text-secondary);
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-}
-
-/* ── Projects section ─────────────────────────────────────── */
-.cv-projects-block {
-    margin-bottom: 4rem;
-}
-
-.cv-project-item {
-    margin-bottom: 1.5rem;
-    padding: 2rem 2rem 2rem;
-    border-bottom: none;
-    background-color: #eef4f8;
-    border-radius: 10px;
-    border: 1px solid #d6e6f0;
-    --cv-project-image-radius: 16px;
-}
-
-[data-theme="dark"] .cv-project-item {
-    background-color: #1a2530;
-    border-color: #253445;
-}
-
-.cv-project-item:last-child {
-    margin-bottom: 0;
-}
-
-.cv-project-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 4px;
-}
-
-.cv-project-name {
-    font-size: 22px;
-    font-weight: 300;
-    color: var(--text);
-    letter-spacing: -0.3px;
-    margin: 0;
-}
-
-.cv-project-meta {
-    font-size: 12px;
-    color: var(--text-secondary);
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-}
-
-.cv-project-type {
-    font-size: 12px;
-    color: var(--accent);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    font-weight: 400;
-}
-
-/* ── Filter buttons ─────────────────────────────────────── */
-.cv-filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 2rem;
-}
-
-.cv-filter-btn {
-    font-family: 'Outfit', sans-serif;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 7px 18px;
-    border-radius: 100px;
-    border: 1px solid var(--border);
-    background: none;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.cv-filter-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
-.cv-filter-btn.active {
-    background-color: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-}
-
-/* Hidden project items */
-.cv-project-item.hidden {
-    display: none;
-}
-
-/* Smooth reveal */
-.cv-project-item {
-    transition: opacity 0.2s ease;
-}
-.cv-filmstrip {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    margin-bottom: 24px;
-    padding-bottom: 10px;
-    /* Hide scrollbar but keep scrollability */
-    scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
-}
-
-.cv-filmstrip::-webkit-scrollbar {
-    height: 3px;
-}
-
-.cv-filmstrip::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.cv-filmstrip::-webkit-scrollbar-thumb {
-    background-color: var(--border);
-    border-radius: 2px;
-}
-
-.cv-filmstrip-item {
-    flex: 0 0 auto;
-    scroll-snap-align: start;
-    width: 420px;
-    height: 260px;
-    border-radius: var(--cv-project-image-radius);
-    overflow: hidden;
-    position: relative;
-}
-
-.cv-filmstrip-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    border-radius: inherit;
-    clip-path: inset(0 round var(--cv-project-image-radius));
-    display: block;
-    transform: scale(1) translateZ(0);
-    transition: transform 0.4s ease;
-    cursor: zoom-in;
-    will-change: transform;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    -webkit-user-drag: none;
-    user-select: none;
-}
-
-.cv-filmstrip-item:hover img {
-    transform: scale(1.03) translateZ(0);
-}
-
-/* Use extra crop for images that include built-in letterboxing */
-.cv-filmstrip-item img.cv-image-tight-fill {
-    transform: scale(1.42) translateZ(0);
-    object-position: center 48%;
-}
-
-.cv-filmstrip-item:hover img.cv-image-tight-fill {
-    transform: scale(1.45) translateZ(0);
-}
-
-/* Lightbox */
-.cv-lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(5, 7, 10, 0.9);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    z-index: 1200;
-    display: flex;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.24s ease, visibility 0s linear 0.24s;
-}
-
-.cv-lightbox.is-open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition: opacity 0.24s ease;
-}
-
-.cv-lightbox-dialog {
-    width: min(82vw, 920px);
-    max-height: 86vh;
-    border-radius: 26px;
-    overflow: hidden;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-    background: #07090c;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    opacity: 0.92;
-    transform: translateY(10px) scale(0.985);
-    transition: transform 0.24s ease, opacity 0.24s ease;
-    will-change: transform, opacity;
-}
-
-.cv-lightbox.is-open .cv-lightbox-dialog {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-}
-
-.cv-lightbox-close {
-    position: absolute;
-    top: max(14px, env(safe-area-inset-top));
-    right: max(14px, env(safe-area-inset-right));
-    width: 44px;
-    height: 44px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 999px;
-    background: rgba(6, 8, 12, 0.72);
-    color: #f3f6fa;
-    font-size: 28px;
-    line-height: 1;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
-}
-
-.cv-lightbox-close:hover {
-    transform: scale(1.04);
-    background: rgba(8, 12, 18, 0.9);
-    border-color: rgba(255, 255, 255, 0.45);
-}
-
-.cv-lightbox-close:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-.cv-lightbox-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 46px;
-    height: 46px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 999px;
-    background: rgba(6, 8, 12, 0.72);
-    color: #f3f6fa;
-    font-size: 24px;
-    line-height: 1;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
-}
-
-.cv-lightbox-nav:hover {
-    background: rgba(8, 12, 18, 0.9);
-    border-color: rgba(255, 255, 255, 0.45);
-}
-
-.cv-lightbox-nav:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-.cv-lightbox-nav:disabled {
-    opacity: 0.4;
-    cursor: default;
-}
-
-.cv-lightbox-nav[hidden] {
-    display: none;
-}
-
-.cv-lightbox-nav.prev {
-    left: max(14px, env(safe-area-inset-left));
-}
-
-.cv-lightbox-nav.next {
-    right: max(14px, env(safe-area-inset-right));
-}
-
-.cv-lightbox-body {
-    display: grid;
-    gap: 0;
-}
-
-.cv-lightbox-media {
-    padding: 20px 20px 0;
-}
-
-.cv-lightbox-image-frame {
-    border-radius: 24px;
-    overflow: hidden;
-    background: #05070a;
-    position: relative;
-}
-
-.cv-lightbox-image {
-    width: 100%;
-    height: 100%;
-    max-height: 66vh;
-    object-fit: contain;
-    background: #07090c;
-    border-radius: 24px;
-    clip-path: inset(0 round 24px);
-    display: block;
-    -webkit-user-drag: none;
-    user-select: none;
-    cursor: default;
-    opacity: 1;
-    transform: translate3d(var(--cv-lightbox-pan-x, 0px), var(--cv-lightbox-pan-y, 0px), 0) scale(var(--cv-lightbox-zoom, 1));
-    transform-origin: center;
-    transition: opacity 0.16s ease, transform 0.22s ease;
-}
-
-.cv-lightbox-image.is-loading {
-    opacity: 0;
-}
-
-.cv-lightbox-image.is-draggable {
-    cursor: grab;
-}
-
-.cv-lightbox-image.is-dragging {
-    cursor: grabbing;
-    transition: opacity 0.16s ease;
-}
-
-.cv-lightbox-image.cv-image-tight-fill {
-    object-fit: contain;
-    object-position: center 48%;
-    --cv-lightbox-zoom: 1.42;
-}
-
-.cv-lightbox-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 18px 20px 20px;
-}
-
-.cv-lightbox-caption {
-    margin: 0;
-    color: rgba(243, 246, 250, 0.9);
-    font-size: 0.95rem;
-    line-height: 1.5;
-}
-
-
-@media (max-width: 720px) {
-    .cv-lightbox {
-        padding: 16px;
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 400; }
+    h2 { font-size: clamp(1.85rem, 3vw, 2.5rem); line-height: 1.15; }
+    h3 { font-size: 1.05rem; line-height: 1.35; }
+    p { color: var(--muted); }
+    .shell { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem 1.5rem; padding-block: .85rem; border-bottom: 1px solid var(--line); }
+    .top strong { font-size: .9rem; }
+    .top nav { display: flex; flex-wrap: wrap; column-gap: 1.2rem; }
+    .top a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
+    .intro { padding-block: clamp(2rem, 6vw, 4.75rem); }
+    .location, .meta { font-size: .875rem; }
+    .location { color: var(--accent); font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+    h1 { font-size: clamp(2.85rem, 8vw, 6.25rem); line-height: .98; letter-spacing: -.055em; margin-block: .6rem 1rem; }
+    .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.5rem 3rem; align-items: end; }
+    .role { font-size: clamp(1.15rem, 2.5vw, 1.5rem); color: var(--ink); }
+    .profile { max-width: 58ch; margin-top: .6rem; }
+    .registration { display: grid; justify-items: start; align-content: center; gap: .3rem; padding: 1rem 1.25rem; background: var(--panel); border-left: 2px solid var(--accent); }
+    .registration p { color: var(--ink); font-weight: 650; }
+    .section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.3rem 2rem; padding-block: clamp(1.8rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+    .feature { background: var(--panel); }
+    .feature img { display: block; width: 100%; height: auto; }
+    .feature figcaption { padding: 1.15rem 1.25rem 1.3rem; }
+    .feature h3 { margin-block: .3rem .5rem; font-size: 1.3rem; }
+    .project-grid, .credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin-top: 1.3rem; }
+    .project-grid article { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    .project-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: .8rem; }
+    .project-grid h3 { margin-block: .25rem .45rem; }
+    .project-gallery { margin-top: .65rem; }
+    .project-gallery summary { min-height: 44px; padding-block: .6rem; color: var(--accent); cursor: pointer; }
+    .project-gallery summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .project-gallery ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); list-style: none; padding: 0; margin: .35rem 0 0; gap: .8rem; }
+    .project-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--panel); margin-bottom: .25rem; }
+    .project-gallery a { display: block; font-size: .875rem; }
+    .timeline article { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+    .timeline article:first-child { padding-top: .15rem; }
+    .timeline p + p { margin-top: .35rem; }
+    .meta { color: var(--accent); }
+    .credential-grid { margin-top: 0; }
+    .credential-grid ul { padding-left: 1.15em; margin: .5rem 0 0; color: var(--muted); }
+    .credential-grid li + li, .credential-grid ul + h3 { margin-top: .65rem; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding-block: 1.4rem 2.5rem; border-top: 1px solid var(--line); }
+
+    @media (max-width: 760px) {
+      .shell { width: calc(100% - 2rem); }
+      .intro-grid, .section { grid-template-columns: 1fr; }
+      .top { justify-content: flex-start; }
     }
 
-    .cv-lightbox-dialog {
-        width: min(100vw - 32px, 920px);
-        max-height: calc(100vh - 32px);
+    @media (max-width: 480px) {
+      .project-grid, .credential-grid, .timeline article { grid-template-columns: 1fr; }
+      .feature figcaption { padding-inline: 1rem; }
     }
 
-    .cv-lightbox-media {
-        padding: 16px 16px 0;
+    @media print {
+      :root { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #243e31; --line: #bbb; --panel: #fff; }
+      .top, .feature img, .project-grid img, .project-gallery, footer { display: none; }
+      .shell { width: 100%; }
+      .intro { padding-block: 0 1rem; }
+      h1 { font-size: 36pt; }
+      h2 { font-size: 20pt; }
+      .section { grid-template-columns: 1fr; gap: .45rem; padding-block: .8rem; }
+      .feature figcaption { padding: 0; }
+      article, figure, .credential-grid > div { break-inside: avoid; }
     }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <strong>Curriculum vitae</strong>
+      <nav aria-label="CV sections">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Credentials</a>
+      </nav>
+    </header>
 
-    .cv-lightbox-image {
-        max-height: 58vh;
-    }
+    <main>
+      <header class="intro" id="profile">
+        <p class="location">Sydney, Australia</p>
+        <h1>Dorian Brennan</h1>
+        <div class="intro-grid">
+          <div>
+            <p class="role">Associate — Health Architect at Jacobs</p>
+            <p class="profile">I lead architectural teams delivering complex healthcare projects, with a focus on shell and core, construction documentation and BIM coordination. My experience spans concept design through to construction.</p>
+          </div>
+          <div class="registration">
+            <p>Registered architect</p>
+            <a href="https://www.architects.nsw.gov.au/architects-register/architect/16872">New South Wales · 11475</a>
+            <a href="https://www.boaq.qld.gov.au/Web/Contact_Management/Profile.aspx?ID=105180&amp;WebsiteKey=8a232f6d-4c23-4e48-80ff-669c5b50d302">Queensland · 6600</a>
+          </div>
+        </div>
+      </header>
 
-    .cv-lightbox-meta {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+      <section class="section" id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Selected projects</h2>
+        <div>
+          <figure class="feature">
+            <img src="images/cv-hospital.jpg" width="1200" height="568" alt="Architectural rendering of New Toowoomba Hospital and its elevated pedestrian link">
+            <figcaption>
+              <p class="meta">Healthcare · Queensland</p>
+              <h3>New Toowoomba Hospital</h3>
+              <p>Shell and Core Architectural Lead for design development, tender and construction documentation. Led the architectural team and coordinated the structure and façade with consultants and the builder.</p>
+              <details class="project-gallery">
+                <summary>Gallery · 3 images</summary>
+                <ul>
+                  <li>
+                    <a href="../assets/images/projects/NTH-Image1.jpg">
+                      <img src="images/cv-hospital.jpg" width="1200" height="568" alt="" loading="lazy" decoding="async">
+                      <span>Hospital rendering</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/NTH-Image2.jpeg">
+                      <img src="images/cv-hospital-2.jpg" width="760" height="427" alt="" loading="lazy" decoding="async">
+                      <span>Hospital project drawing</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/NTH-Image3.jpeg">
+                      <img src="images/cv-hospital-3.jpg" width="760" height="501" alt="" loading="lazy" decoding="async">
+                      <span>Hospital floor plan</span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </figcaption>
+          </figure>
+          <div class="project-grid">
+            <article>
+              <img src="images/cv-helipad.jpg" width="800" height="533" alt="Port Macquarie hospital helipad project" loading="lazy" decoding="async">
+              <p class="meta">Healthcare · New South Wales</p>
+              <h3>Port Macquarie Helipad</h3>
+              <p>Project Architect for a rooftop helipad above an operating emergency department. Led tender and construction documentation and coordinated with consultants on site.</p>
+              <details class="project-gallery">
+                <summary>Gallery · 5 images</summary>
+                <ul>
+                  <li>
+                    <a href="../assets/images/projects/PortMac-Image%201.jpeg">
+                      <img src="images/cv-helipad.jpg" width="800" height="533" alt="" loading="lazy" decoding="async">
+                      <span>Helipad overview</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/PortMac-Image%202.jpeg">
+                      <img src="images/cv-helipad-2.jpg" width="760" height="507" alt="" loading="lazy" decoding="async">
+                      <span>Helipad interior</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/PortMac-Image%203.jpeg">
+                      <img src="images/cv-helipad-3.jpg" width="760" height="613" alt="" loading="lazy" decoding="async">
+                      <span>Helipad plan</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/PortMac-Image%204.jpeg">
+                      <img src="images/cv-helipad-4.jpg" width="760" height="657" alt="" loading="lazy" decoding="async">
+                      <span>Helipad section</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/PortMac-Image%205.jpeg">
+                      <img src="images/cv-helipad-5.jpg" width="760" height="614" alt="" loading="lazy" decoding="async">
+                      <span>Additional helipad section</span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </article>
+            <article>
+              <img src="images/cv-moxy.jpg" width="800" height="561" alt="Architectural rendering for Moxy Hotel Pitt Street" loading="lazy" decoding="async">
+              <p class="meta">Hospitality · New South Wales</p>
+              <h3>Moxy Hotel Pitt Street</h3>
+              <p>Project Architect leading design development and tender documentation, coordinating consultant services and supporting the builder during construction.</p>
+              <details class="project-gallery">
+                <summary>Gallery · 6 images</summary>
+                <ul>
+                  <li>
+                    <a href="../assets/images/projects/PittSt-Image%201.jpeg">
+                      <img src="images/cv-moxy-1.jpg" width="463" height="760" alt="" loading="lazy" decoding="async">
+                      <span>Hotel rendering</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/PittSt-Image%202.jpeg">
+                      <img src="images/cv-moxy.jpg" width="800" height="561" alt="" loading="lazy" decoding="async">
+                      <span>Alternate hotel rendering</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/PittSt-Image%203.jpeg">
+                      <img src="images/cv-moxy-3.jpg" width="760" height="695" alt="" loading="lazy" decoding="async">
+                      <span>Hotel plan</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/PittSt-Image%204.jpeg">
+                      <img src="images/cv-moxy-4.jpg" width="760" height="678" alt="" loading="lazy" decoding="async">
+                      <span>Hotel sections</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/PittSt-Image%205.jpeg">
+                      <img src="images/cv-moxy-5.jpg" width="760" height="612" alt="" loading="lazy" decoding="async">
+                      <span>Façade 3D study</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/PittSt-Image%206.jpeg">
+                      <img src="images/cv-moxy-6.jpg" width="760" height="608" alt="" loading="lazy" decoding="async">
+                      <span>Façade section</span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </article>
+            <article>
+              <img src="images/cv-blayney.jpg" width="800" height="445" alt="Entrance to the Blayney health and aged care facility" loading="lazy" decoding="async">
+              <p class="meta">Health and aged care · Blayney</p>
+              <h3>Blayney Health One &amp; RAC</h3>
+              <p>Led design development and tender documentation for the residential aged care component. Worked with clinical user groups and consultants to coordinate the design.</p>
+              <details class="project-gallery">
+                <summary>Gallery · 3 images</summary>
+                <ul>
+                  <li>
+                    <a href="../assets/images/projects/Blayney-Image%201.jpeg">
+                      <img src="images/cv-blayney.jpg" width="800" height="445" alt="" loading="lazy" decoding="async">
+                      <span>Entrance view</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/Blayney-Image%202.jpeg">
+                      <img src="images/cv-blayney-2.jpg" width="760" height="603" alt="" loading="lazy" decoding="async">
+                      <span>Site plan</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/Blayney-Image%203.jpeg">
+                      <img src="images/cv-blayney-3.jpg" width="524" height="760" alt="" loading="lazy" decoding="async">
+                      <span>Wall section</span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </article>
+            <article>
+              <img src="images/cv-hurlstone.jpg" width="800" height="394" alt="Hurlstone Agricultural High School project" loading="lazy" decoding="async">
+              <p class="meta">Education · Glenfield</p>
+              <h3>Hurlstone Agricultural High School</h3>
+              <p>Helped deliver the boarding facilities and farm hub upgrade, working from early master planning through design development and tender documentation.</p>
+              <details class="project-gallery">
+                <summary>Gallery · 3 images</summary>
+                <ul>
+                  <li>
+                    <a href="../assets/images/projects/HAHS-Image%201.jpeg">
+                      <img src="images/cv-hurlstone.jpg" width="800" height="394" alt="" loading="lazy" decoding="async">
+                      <span>Project image</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/HAHS-Image%202.jpeg">
+                      <img src="images/cv-hurlstone-2.jpg" width="760" height="469" alt="" loading="lazy" decoding="async">
+                      <span>Site plan</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/HAHS-Image%203.jpeg">
+                      <img src="images/cv-hurlstone-3.jpg" width="760" height="547" alt="" loading="lazy" decoding="async">
+                      <span>Wall section</span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </article>
+            <article>
+              <img src="images/cv-glenaeon.jpg" width="800" height="420" alt="Glenaeon Retirement Village development" loading="lazy" decoding="async">
+              <p class="meta">Retirement living · Belrose</p>
+              <h3>Glenaeon</h3>
+              <p>Reviewed the master plan for a renewal that included 60 independent living apartments. Coordinated approvals, tender and construction documentation, and reviewed shop drawings on site.</p>
+              <details class="project-gallery">
+                <summary>Gallery · 3 images</summary>
+                <ul>
+                  <li>
+                    <a href="../assets/images/projects/Glenaeon-Image%201.jpeg">
+                      <img src="images/cv-glenaeon.jpg" width="800" height="420" alt="" loading="lazy" decoding="async">
+                      <span>Building view</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/Glenaeon-Image%202.jpeg">
+                      <img src="images/cv-glenaeon-2.jpg" width="760" height="458" alt="" loading="lazy" decoding="async">
+                      <span>Alternate building view</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/Glenaeon-Image%203.jpeg">
+                      <img src="images/cv-glenaeon-3.jpg" width="760" height="453" alt="" loading="lazy" decoding="async">
+                      <span>Site elevations</span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </article>
+            <article>
+              <img src="images/cv-grove.jpg" width="800" height="479" alt="The Grove retirement living and aged care project" loading="lazy" decoding="async">
+              <p class="meta">Retirement living and aged care · Randwick</p>
+              <h3>The Grove</h3>
+              <p>Prepared planning, tender and construction documentation for retirement apartments and a residential care facility. Coordinated consultants and resolved technical queries during construction.</p>
+              <details class="project-gallery">
+                <summary>Gallery · 3 images</summary>
+                <ul>
+                  <li>
+                    <a href="../assets/images/projects/StBasils-Image%201.jpeg">
+                      <img src="images/cv-grove-1.jpg" width="544" height="760" alt="" loading="lazy" decoding="async">
+                      <span>Terrace house restoration view</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/StBasils-Image%202.jpeg">
+                      <img src="images/cv-grove-2.jpg" width="638" height="760" alt="" loading="lazy" decoding="async">
+                      <span>Alternate restoration view</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="../assets/images/projects/StBasils-Image%203.jpeg">
+                      <img src="images/cv-grove.jpg" width="800" height="479" alt="" loading="lazy" decoding="async">
+                      <span>Restoration overview</span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </article>
+          </div>
+        </div>
+      </section>
 
-}
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <div class="timeline">
+          <article>
+            <p class="meta">2024–present</p>
+            <div><h3>Associate — Health Architect</h3><p>Jacobs, Sydney</p><p>Lead shell and core delivery for a major Queensland hospital project.</p></div>
+          </article>
+          <article>
+            <p class="meta">2022–2024</p>
+            <div><h3>Associate Architect</h3><p>NBRS, Sydney</p><p>Delivered healthcare projects from concept through construction with health planners, consultants and builders.</p></div>
+          </article>
+          <article>
+            <p class="meta">2016–2022</p>
+            <div><h3>Associate Architect</h3><p>PTW, Sydney</p><p>Worked across residential, aged care, education and mixed-use projects.</p></div>
+          </article>
+          <article>
+            <p class="meta">2008–2016</p>
+            <div><h3>Senior Architectural Technician</h3><p>PTW, Sydney</p><p>Developed design documentation and coordinated consultants on residential and mixed-use projects.</p></div>
+          </article>
+        </div>
+      </section>
 
-@media (prefers-reduced-motion: reduce) {
-    .cv-lightbox,
-    .cv-lightbox-dialog,
-    .cv-lightbox-image {
-        transition: none;
-    }
-}
-
-/* Placeholder for missing images */
-.cv-img-placeholder {
-    width: 100%;
-    height: 100%;
-    background-color: var(--border);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 11px;
-    color: var(--text-secondary);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.cv-img-placeholder svg {
-    opacity: 0.3;
-}
-
-.cv-filmstrip-hint {
-    font-size: 11px;
-    color: var(--text-secondary);
-    letter-spacing: 0.5px;
-    margin-bottom: 20px;
-    margin-top: -6px;
-    opacity: 0.6;
-}
-
-@media (max-width: 640px) {
-    .cv-filmstrip-item {
-        width: 80vw;
-        height: 200px;
-    }
-}
-
-.cv-project-description {
-    font-size: 15px;
-    line-height: 1.75;
-    color: var(--text-secondary);
-    margin-bottom: 14px;
-}
-
-.cv-project-role {
-    font-size: 15px;
-    line-height: 1.75;
-    color: var(--text-secondary);
-}
-
-.cv-project-role strong {
-    color: var(--text);
-    font-weight: 400;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 4px;
-}
-
-/* Awards & memberships */
-.cv-awards-block {
-    margin-bottom: 4rem;
-}
-
-.cv-award-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.cv-award-item:last-child {
-    border-bottom: none;
-}
-
-.cv-award-name {
-    font-size: 14px;
-    color: var(--text);
-    font-weight: 300;
-}
-
-.cv-award-year {
-    font-size: 12px;
-    color: var(--text-secondary);
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-}
-
-/* Print-friendly download hint */
-.cv-print-note {
-    margin-top: 4rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-    font-size: 13px;
-    color: var(--text-secondary);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
-.cv-print-btn {
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: none;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 8px 16px;
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-}
-
-.cv-print-btn:hover {
-    border-color: var(--accent);
-}
-
-/* Responsive */
-@media (max-width: 640px) {
-    .cv-name { font-size: 36px; }
-
-    .cv-hero-inner {
-        grid-template-columns: 1fr;
-        gap: 24px;
-    }
-
-    .cv-contact {
-        text-align: left;
-    }
-
-    .cv-skills-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-    }
-
-    .cv-project-images {
-        grid-template-columns: 1fr;
-    }
-
-    .cv-project-images img,
-    .cv-img-placeholder {
-        height: 200px;
-    }
-}
-
-@media print {
-    nav, footer, .cv-print-note, .cv-side-nav { display: none; }
-    main { margin-top: 0; }
-    .cv-project-item { page-break-inside: avoid; }
-}
-</style>
-
-<section class="cv-page">
-    <button class="cv-mobile-menu-toggle" id="cvMobileMenuToggle" type="button" aria-label="Open CV section navigation" aria-controls="cvMobileMenu" aria-expanded="false">
-        <span class="cv-mobile-menu-icon" aria-hidden="true"></span>
-    </button>
-    <div class="cv-mobile-menu" id="cvMobileMenu">
-        <div class="cv-mobile-menu-backdrop" id="cvMobileMenuBackdrop"></div>
-        <div class="cv-mobile-menu-panel" role="dialog" aria-label="CV section navigation">
-            <ul class="cv-mobile-menu-links">
-                <li><a class="cv-side-link cv-mobile-menu-link" href="#profile">Profile</a></li>
-                <li><a class="cv-side-link cv-mobile-menu-link" href="#experience">Experience</a></li>
-                <li><a class="cv-side-link cv-mobile-menu-link" href="#projects">Selected Projects</a></li>
-                <li><a class="cv-side-link cv-mobile-menu-link" href="#education">Education</a></li>
-                <li><a class="cv-side-link cv-mobile-menu-link" href="#skills">Skills</a></li>
+      <section class="section" id="credentials" aria-labelledby="credentials-heading">
+        <h2 id="credentials-heading">Credentials</h2>
+        <div class="credential-grid">
+          <div>
+            <h3>Registration and checks</h3>
+            <ul>
+              <li>Registered Architect NSW · No. 11475<br>NSW Architects Registration Board · 2021–present</li>
+              <li>Registered Architect QLD · No. 6600<br>Board of Architects of Queensland · 2026–present</li>
+              <li>Design Practitioner NSW · No. DEP0004026<br>Design and Building Practitioner Registration — NSW · 2024–2025</li>
+              <li>White Card<br>SafeWork NSW · 2005–present</li>
+              <li>Working with Children Check<br>Service NSW · 2021–present</li>
             </ul>
+          </div>
+          <div>
+            <h3 id="education">Education</h3>
+            <ul>
+              <li>Advanced Diploma of Architectural Technologies<br>TAFE Sydney · 2008</li>
+              <li>Diploma of Architectural Technologies<br>TAFE Sydney · 2006–2008</li>
+            </ul>
+          </div>
+          <div>
+            <h3 id="skills">Design and documentation</h3>
+            <ul>
+              <li>Revit BIM</li>
+              <li>dRofus</li>
+              <li>Adobe Creative Suite</li>
+              <li>Revizto</li>
+              <li>Aconex</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Specialisation</h3>
+            <ul>
+              <li>Construction Documentation &amp; Delivery</li>
+              <li>Healthcare &amp; Clinical Planning</li>
+              <li>Stakeholder Facilitation</li>
+            </ul>
+            <h3>Compliance</h3>
+            <ul>
+              <li>NCC / BCA</li>
+              <li>AusHFG / Health Planning Guidelines</li>
+              <li>Australian Standards</li>
+            </ul>
+          </div>
         </div>
-    </div>
-    <div class="cv-layout">
-    <aside class="cv-side-nav" aria-label="CV section navigation">
-        <ul class="cv-side-nav-links">
-            <li><a class="cv-side-link" href="#profile">Profile</a></li>
-            <li><a class="cv-side-link" href="#experience">Experience</a></li>
-            <li><a class="cv-side-link" href="#projects">Selected Projects</a></li>
-            <li><a class="cv-side-link" href="#education">Education</a></li>
-            <li><a class="cv-side-link" href="#skills">Skills</a></li>
-        </ul>
-    </aside>
-
-    <div class="cv-main-content">
-
-    <!-- ── Header ───────────────────────────────────────────── -->
-    <div class="cv-hero">
-        <div class="cv-hero-inner">
-            <div>
-                <h1 class="cv-name">Dorian Brennan</h1>
-                <p class="cv-credentials">Registered Architect NSW &nbsp;·&nbsp; <a class="cv-reg-link" href="https://www.architects.nsw.gov.au/architects-register/architect/16872" target="_blank" rel="noopener noreferrer">#11475</a></p>
-                <p class="cv-credentials">Registered Architect QLD &nbsp;·&nbsp; <a class="cv-reg-link" href="https://www.boaq.qld.gov.au/Web/Contact_Management/Profile.aspx?ID=105180&WebsiteKey=8a232f6d-4c23-4e48-80ff-669c5b50d302" target="_blank" rel="noopener noreferrer">#6600</a></p>
-            </div>
-        </div>
-    </div>
-
-    <!-- ── Profile ──────────────────────────────────────────── -->
-    <div id="profile" class="cv-jump-target" style="margin-bottom: 0;">
-        <h2 class="cv-section-heading">Profile</h2>
-        <p style="font-size: 16px; line-height: 1.9; color: var(--text-secondary); max-width: 100%; margin-bottom: 1.2rem; font-weight: 300;">
-            An accomplished Architect and Design Practitioner with over 18 years of experience,
-            specialising in Building Information Modelling (BIM). I have led and contributed to numerous
-            award-winning projects across Australia, delivering outcomes across a broad range of sectors
-            including health, hospitality, integrated communities, residential, mixed-use, education, sport,
-            public, and justice.
-        </p>
-        <p style="font-size: 16px; line-height: 1.9; color: var(--text-secondary); max-width: 100%; margin-bottom: 0; font-weight: 300;">
-            As a project lead and BIM specialist, I bring extensive expertise across all project stages, from
-            conceptual design through to construction. I am committed to innovation and design
-            excellence, demonstrated through a hands-on approach to project leadership, technical
-            coordination, and team training. My multidisciplinary skill set and depth of experience enable
-            me to contribute effectively to complex, high-profile projects that successfully balance client
-            objectives with community outcomes.
-        </p>
-    </div>
-
-    <hr class="cv-divider">
-
-    <!-- ── Experience ───────────────────────────────────────── -->
-    <div id="experience" class="cv-experience-block cv-jump-target">
-        <h2 class="cv-section-heading">Experience</h2>
-
-        <div class="cv-experience-item">
-            <div class="cv-experience-row">
-                <span class="cv-role">Associate — Health Architect</span>
-                <span class="cv-period">2024 – Present</span>
-            </div>
-            <div class="cv-employer">Jacobs, Sydney</div>
-            <p>Shell and Core Lead for a multi-billion-dollar hospital project in Queensland. Responsible for managing a team delivering the structure, façade, and coordination across the full shell and core package. Collaborate closely with teams based in Sydney and Queensland.</p>
-        </div>
-
-        <div class="cv-experience-item">
-            <div class="cv-experience-row">
-                <span class="cv-role">Associate Architect</span>
-                <span class="cv-period">2022 – 2024</span>
-            </div>
-            <div class="cv-employer">NBRS, Sydney</div>
-            <p>Delivered a range of healthcare projects from concept through to construction. Coordinated with health planners, consultants, and builders to achieve compliant, functional, well-considered, and buildable outcomes. Collaborated with multidisciplinary teams based in Melbourne, Brisbane, and Sydney.</p>
-        </div>
-
-        <div class="cv-experience-item">
-            <div class="cv-experience-row">
-                <span class="cv-role">Associate Architect</span>
-                <span class="cv-period">2016 – 2022</span>
-            </div>
-            <div class="cv-employer">PTW, Sydney</div>
-            <p>Contributed to residential, education, aged care, and mixed-use projects across all stages. Developed skills in design documentation, client liaison, and coordination of consultant teams during construction.</p>
-        </div>
-
-        <div class="cv-experience-item">
-            <div class="cv-experience-row">
-                <span class="cv-role">Senior Architectural Technician</span>
-                <span class="cv-period">2008 – 2016</span>
-            </div>
-            <div class="cv-employer">PTW, Sydney</div>
-            <p>Contributed to residential and mixed-use projects across all stages. Developed skills in design documentation, 
-               client liaison, and coordination of consultant teams during construction.</p>
-        </div>
-    </div>
-
-    <hr class="cv-divider">
-
-    <!-- ── Selected Projects ────────────────────────────────── -->
-    <div id="projects" class="cv-projects-block cv-jump-target">
-        <h2 class="cv-section-heading">Selected Projects</h2>
-
-        <div class="cv-filter-bar">
-            <button class="cv-filter-btn active" data-filter="all">All</button>
-            <button class="cv-filter-btn" data-filter="aged-care">Aged Care</button>
-            <button class="cv-filter-btn" data-filter="education">Education</button>
-            <button class="cv-filter-btn" data-filter="health">Health</button>
-            <button class="cv-filter-btn" data-filter="hospitality">Hospitality</button>
-            <button class="cv-filter-btn" data-filter="justice">Justice</button>
-        </div>
-
-        <!-- Project 1 -->
-        <div class="cv-project-item" data-category="health">
-            <div class="cv-project-header">
-                <h3 class="cv-project-name">New Toowoomba Hospital</h3>
-                <span class="cv-project-meta">Queensland &nbsp;·&nbsp; 2024 – Ongoing</span>
-            </div>
-            <p class="cv-project-type">Healthcare &nbsp;·&nbsp; $2.1B</p>
-
-            <div class="cv-filmstrip">
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/NTH-Image1.jpg" alt="New Toowoomba Hospital" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/NTH-Image2.jpeg" alt="New Toowoomba Hospital" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/NTH-Image3.jpeg" alt="New Toowoomba Hospital" draggable="false">
-                </div>
-            </div>
-
-            <p class="cv-project-description">
-                The New Toowoomba Hospital is a new tertiary healthcare facility to be delivered on the heritage-listed Baillie Henderson site in the regional city of Toowoomba, approximately 130 kilometres west of Brisbane. The development comprises approximately 80,000 square metres of clinical and non-clinical accommodation distributed across eight storeys.
-
-                The project forms part of the Queensland Government’s commitment to more than $10 billion in hospital and health infrastructure investment under the Capacity Expansion Program, aimed at increasing healthcare capacity and improving services across the state.
-            </p>
-            <div class="cv-project-role">
-                <strong>Role</strong>
-                I am the Shell and Core Architectural Lead, responsible for overseeing the design development, tender, and construction documentation phases of the project. I coordinated closely with all consultants across disciplines to ensure design integration and technical alignment.
-
-                I led a team of four architects through the design development and construction phases, managing workflow, reviewing deliverables, and maintaining programme targets. During construction, I reviewed shop drawings and contractor submissions, responded to RFIs, and worked closely with the builder to resolve site issues and ensure the design intent was maintained.
-            </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="cv-project-item" data-category="health">
-            <div class="cv-project-header">
-                <h3 class="cv-project-name">Port Macquarie Helipad</h3>
-                <span class="cv-project-meta">Sydney &nbsp;·&nbsp; 2022 – 2023</span>
-            </div>
-            <p class="cv-project-type">Healthcare &nbsp;·&nbsp; $15M &nbsp;·&nbsp; GFA - 3,500m2</p>
-
-            <div class="cv-filmstrip">
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/PortMac-Image 1.jpeg" alt="Port Macquarie Helipad" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/PortMac-Image 2.jpeg" alt="Port Macquarie Helipad Interior" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/PortMac-Image 3.jpeg" alt="Port Macquarie Helipad Plan" draggable="false">
-                </div>
-                 <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/PortMac-Image 4.jpeg" alt="Port Macquarie Helipad Section" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/PortMac-Image 5.jpeg" alt="Port Macquarie Helipad Section" draggable="false">
-                </div>
-            </div>
-
-            <p class="cv-project-description">
-               NBRS was engaged to relocate the existing ground-level helipad at Port Macquarie Base Hospital to a state-of-the-art rooftop helipad positioned above the current Emergency Department. The former helipad was located to the east of the hospital site, surrounded by at-grade parking and separated from the Emergency Department, operating theatres and inpatient (IPU) wards. This separation compromised the efficiency and safety of patient transfers.
-
-               The relocation delivered a new helipad constructed on Level 4 above the Emergency Department on Level 2. To ensure seamless patient transfer from the helipad to the emergency treatment areas, a dedicated passenger/bed lift was designed, along with an enclosed pedestrian link and patient transfer corridor. These improvements enhance control, safety and response times, enabling clinical staff to commence treatment more quickly.
-            </p>
-            <div class="cv-project-role">
-                <strong>Role</strong>
-                I joined the project shortly after the completion of the initial Design Development (DD) phase and was appointed as Project Architect to lead the project through tender documentation, construction and site attendance. My role involved managing a team of four to develop and coordinate the documentation from DD through to tender and into construction. I also attended user group meetings and coordinated closely with the consultant team.
-
-                Constructing the project above an operational Emergency Department and integrating it with the existing hospital presented significant challenges. These complexities were successfully addressed through close collaboration with the broader consultant team and the builder.
-            </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="cv-project-item" data-category="aged-care">
-            <div class="cv-project-header">
-                <h3 class="cv-project-name">Glenaeon</h3>
-                <span class="cv-project-meta">Belrose &nbsp;·&nbsp; 2017 – 2021</span>
-            </div>
-            <p class="cv-project-type">Adge Care &nbsp;·&nbsp; $65M &nbsp;·&nbsp; GFA - 9,100m2</p>
-
-            <div class="cv-filmstrip">
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/Glenaeon-Image 1.jpeg" alt="Glenaeon Building" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/Glenaeon-Image 2.jpeg" alt="Glenaeon Building" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/Glenaeon-Image 3.jpeg" alt="Glenaeon Site Elevations" draggable="false">
-                </div>
-            </div>
-
-            <p class="cv-project-description">
-                Set beneath a leafy canopy and open to fresh ocean breezes, Glenaeon Retirement Village is a 30-year-old community comprising 221 independent living units, 51 serviced apartments, and a range of community facilities.
-
-                The proposed renewal project will deliver 60 new premium independent living apartments (ILAs) within the 207 Forest Way precinct. The development includes a selection of two- and three-bedroom apartments, thoughtfully designed to provide flexibility, comfort, and sustainable living while embracing the best of indoor–outdoor living.
-
-                Eastern-facing apartments will also enjoy scenic views towards the Northern Beaches coastline.
-
-            </p>
-            <div class="cv-project-role">
-                <strong>Role</strong>
-                Whilst working on this project, my key tasks and responsibilities included reviewing the original masterplan against site-specific requirements and identifying any discrepancies, constraints, or compliance issues requiring resolution.
-
-                I was responsible for preparing and coordinating documentation across all project stages, including Development Application submissions (including future Section 4.55 modifications), detailed Tender documentation, and comprehensive Construction documentation packages.
-
-                I worked closely with the consultant team to ensure thorough coordination of services, resolving conflicts and technical interfaces to maintain design integrity and programme efficiency.
-
-                My role also involved regular site attendance to monitor construction progress, respond to site queries and RFIs in a timely manner, and provide design clarification where required. In addition, I carefully reviewed shop drawings and technical submissions to ensure alignment with the design intent, relevant standards, and project specifications.
-            </div>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="cv-project-item" data-category="aged-care">
-            <div class="cv-project-header">
-                <h3 class="cv-project-name">Blayney Health One & RAC</h3>
-                <span class="cv-project-meta">Blayney, NSW &nbsp;·&nbsp; 2022 – 2024</span>
-            </div>
-            <p class="cv-project-type">Aged Care &nbsp;·&nbsp; GFA - 3,000m2</p>
-
-            <div class="cv-filmstrip">
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/Blayney-Image 1.jpeg" alt="Blayney Entry View" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/Blayney-Image 2.jpeg" alt="Blayney Site Plan" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/Blayney-Image 3.jpeg" alt="Wall Section" draggable="false">
-                </div>
-            </div>
-
-            <p class="cv-project-description">
-                The facility provides residential aged care accommodation for residents with high-level care needs, including individuals living with dementia who have been assessed as suitable for a Multi-Purpose Service (MPS). In addition, Blayney MPS offers respite care for both low- and high-care residents.
-
-                Inpatient services deliver low-level acute care, including palliative care. Emergency services support patient stabilisation and clinical management in preparation for admission or transfer.
-
-                Imaging services comprise general X-ray facilities, with a visiting radiographer from Cowra Health Service attending onsite two days per week.
-
-                The project also integrates community health, outpatient and ambulatory care, and hospital services delivered by Western NSW Local Health District (LHD).
-            </p>
-            <div class="cv-project-role">
-                <strong>Role</strong>
-                I was the Architect responsible for the Residential Aged Care (RAC) component of the project, overseeing the design, documentation and coordination of this portion of the works from Design Development through to Tender.
-
-                My role included leading and mentoring a team to deliver comprehensive Design Development and Tender documentation, ensuring alignment with user group requirements, operational workflows and relevant health planning guidelines. I regularly attended and facilitated user group meetings—both in person and online during COVID-19 outbreaks—to capture stakeholder feedback and translate operational needs into practical, compliant design outcomes.
-
-                I worked closely with consultants to coordinate services, resolve design interfaces and maintain programme milestones, while ensuring the RAC component was fully integrated with the broader project objectives.
-            </div>
-        </div>
-
-    <!-- Project 5 -->
-        <div class="cv-project-item" data-category="hospitality">
-            <div class="cv-project-header">
-                <h3 class="cv-project-name">Moxy Hotel Pitt Street</h3>
-                <span class="cv-project-meta">Sydney CBD &nbsp;·&nbsp; 2024</span>
-            </div>
-            <p class="cv-project-type">Hospitality &nbsp;·&nbsp; $70M &nbsp;·&nbsp; GFA - 9,500m2</p>
-
-            <div class="cv-filmstrip">
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/PittSt-Image 1.jpeg" alt="Pitt St Render" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/PittSt-Image 2.jpeg" alt="Pitt St Render" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/PittSt-Image 3.jpeg" alt="Pitt St Plan" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/PittSt-Image 4.jpeg" alt="Pitt St Sections" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/PittSt-Image 5.jpeg" alt="Pitt St Facade 3D" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/PittSt-Image 6.jpeg" alt="Pitt St Facade Section" draggable="false">
-                </div>
-            </div>
-
-            <p class="cv-project-description">
-                Moxy's new 35-storey hotel will be located on Pitt St in the heart of the CBD. The development will contain: Over 300 hotel rooms, multiple retail spaces, restaurants, rooftop bar, hotel offices and EOT facilities. 
-            </p>
-            <div class="cv-project-role">
-                <strong>Role</strong>
-                I was the Project Architect responsible for leading the design development and tender documentation phases of the project. My role included coordinating all consultant services to ensure full integration with the architectural design, managing documentation deliverables, and maintaining programme deadlines. I attended and facilitated client and consultant meetings to ensure the design responded to operational and stakeholder requirements. During construction, I undertook regular site visits to monitor progress, respond to RFIs, and assist in resolving on-site issues to maintain design integrity and project quality. 
-
-                I worked closely with a multidisciplinary team based in both Sydney and Spain to deliver the documentation, coordinating across time zones to maintain consistency, accuracy, and alignment with project objectives.
-            </div>
-        </div>
-
-     <!-- Project 6 -->
-        <div class="cv-project-item" data-category="aged-care">
-            <div class="cv-project-header">
-                <h3 class="cv-project-name">The Grove</h3>
-                <span class="cv-project-meta">Randwick NSW &nbsp;·&nbsp; 2013-2016</span>
-            </div>
-            <p class="cv-project-type">Aged Care &nbsp;·&nbsp; $60M &nbsp;·&nbsp; GFA - 22,847m2</p>
-
-            <div class="cv-filmstrip">
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/StBasils-Image 1.jpeg" alt="Terrace House Restoration" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/StBasils-Image 2.jpeg" alt="Terrace House Restoration" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/StBasils-Image 3.jpeg" alt="Terrace House Restoration" draggable="false">
-                </div>
-            </div>
-
-            <p class="cv-project-description">
-                The project comprises 79 retirement living apartments, ranging from one to three bedrooms, and a 113-room residential care facility. Community facilities include a chapel, day care centre, multi-purpose hall, swimming pool, exercise rooms, allied health suites, and a café.
-
-                The site forms part of the curtilage of the historic Brigidine Convent, with more than 50% of the land covered by magnificent fig trees. It is located in the centre of The Spot village.
-
-                Sustainable design considerations balance resident comfort with enhanced as-built and operational energy efficiency. These initiatives include a predominantly north/northeast orientation for the majority of apartments; landscaped roof terraces; material selection based on environmental performance; the provision of natural light and ventilation to almost all habitable and circulation areas; and water storage and reuse for landscape irrigation.
-            </p>
-            <div class="cv-project-role">
-                <strong>Role</strong>
-                I was responsible for the preparation and coordination of Development Application drawings, including demolition plans, tender documentation, and detailed construction documentation. My role also included preparing and lodging Section 96 modification applications (now Section 4.55), managing consultant coordination across all disciplines, and ensuring compliance with planning and authority requirements. During construction, I attended site meetings to monitor progress, respond to RFIs, and resolve technical and buildability matters to support successful project delivery.
-        </div>
-    </div>
-
-    <!-- Project 7 -->
-        <div class="cv-project-item" data-category="education">
-            <div class="cv-project-header">
-                <h3 class="cv-project-name">Hurlstone Agricultural High School</h3>
-                <span class="cv-project-meta">Hurlstone, NSW &nbsp;·&nbsp; 2021 – 2022</span>
-            </div>
-            <p class="cv-project-type">Education &nbsp;·&nbsp; $35M &nbsp;·&nbsp; GFA - 4,000m2</p>
-
-            <div class="cv-filmstrip">
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/HAHS-Image 1.jpeg" alt="Blayney Entry View" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/HAHS-Image 2.jpeg" alt="Blayney Site Plan" draggable="false">
-                </div>
-                <div class="cv-filmstrip-item">
-                    <img src="/assets/images/projects/HAHS-Image 3.jpeg" alt="Wall Section" draggable="false">
-                </div>
-            </div>
-
-            <p class="cv-project-description">
-                Hurlstone Agricultural High School is one of NSW’s four agricultural high schools and is the state’s only selective co-educational agricultural high school catering for both boarders and day students.
-
-                The school is located on a 157-hectare site in Glenfield, approximately 40 km from the Sydney CBD and an eight-minute walk from Glenfield Station. The site is divided into two precincts by Roy Watts Road.
-
-                The boarding facilities upgrade has delivered two new dormitory buildings providing accommodation for 180 students, along with dormitory monitor rooms, senior and junior common rooms, bathrooms and associated amenities, overnight accommodation for staff, and permanent staff residences.
-
-                The new farm hub has delivered a dairy shed and milking parlour, a co-located learning space, calf, beef, pig, and chicken sheds, commodity and storage sheds, new farm equipment and irrigation systems, the relocation of the existing sheep shed, and expanded hydroponic facilities.
-            </p>
-            <div class="cv-project-role">
-                <strong>Role</strong>
-                As part of a small project team, I was involved from the early master planning phase through to design development and tender documentation. My role included undertaking site visits, coordinating consultants across multiple disciplines, and contributing to the preparation and review of design and tender documentation to ensure alignment with the overall project vision and delivery requirements.
-            </div>
-        </div>
-
-
-    <hr class="cv-divider">
-
-    <!-- ── Education ────────────────────────────────────────── -->
-    <div id="education" class="cv-education-block cv-jump-target">
-        <h2 class="cv-section-heading">Education &amp; Registration</h2>
-
-        <div class="cv-education-item">
-            <div>
-                <div class="cv-degree">Registered Architect NSW &nbsp;·&nbsp; No. 11475</div>
-                <div class="cv-school">NSW Architects Registration Board</div>
-            </div>
-            <span class="cv-education-year">2021-Present</span>
-        </div>
-         <div class="cv-education-item">
-            <div>
-                <div class="cv-degree">Registered Architect QLD &nbsp;·&nbsp; No. 6600</div>
-                <div class="cv-school">Board of Architects of Queensland</div>
-            </div>
-            <span class="cv-education-year">2026-Present</span>
-        </div>
-        <div class="cv-education-item">
-            <div>
-                <div class="cv-degree"> Design Practitioner NSW &nbsp;·&nbsp; No. DEP0004026</div>
-                <div class="cv-school">Design and Building Practitioner Registration — NSW</div>
-            </div>
-            <span class="cv-education-year">2024-2025</span>
-        </div>
-        <div class="cv-education-item">
-            <div>
-                <div class="cv-degree">Advanced Diploma of Architectural Technologies</div>
-                <div class="cv-school">Tafe Sydney</div>
-            </div>
-            <span class="cv-education-year">2008</span>
-        </div>
-         <div class="cv-education-item">
-            <div>
-                <div class="cv-degree">Diploma of Architectural Technologies</div>
-                <div class="cv-school">Tafe Sydney</div>
-            </div>
-            <span class="cv-education-year">2006-2008</span>
-        </div>
-         <div class="cv-education-item">
-            <div>
-                <div class="cv-degree">White Card</div>
-                <div class="cv-school">Safe Work NSW</div>
-            </div>
-            <span class="cv-education-year">2005-Present</span>
-        </div>
-         <div class="cv-education-item">
-            <div>
-                <div class="cv-degree">Working with Children Check </div>
-                <div class="cv-school">Services NSW</div>
-            </div>
-            <span class="cv-education-year">2021-Present</span>
-        </div>
-    </div>
-
-    <hr class="cv-divider">
-
-    <!-- ── Skills ───────────────────────────────────────────── -->
-    <div id="skills" class="cv-skills-block cv-jump-target">
-        <h2 class="cv-section-heading">Skills &amp; Software</h2>
-        <div class="cv-skills-grid">
-            <div>
-                <p class="cv-skill-group-title">Design &amp; Documentation</p>
-                <ul class="cv-skill-list">
-                    <li>Revit BIM</li>
-                    <li>dRofus</li>
-                    <li>Adobe Creative Suite</li>
-                    <li>Revizto</li>
-                    <li>Aconex</li>
-                </ul>
-            </div>
-            <div>
-                <p class="cv-skill-group-title">Specialisation</p>
-                <ul class="cv-skill-list">
-                    <li>Construction Documentation &amp; Delivery </li>
-                    <li>Healthcare &amp; Clinical Planning</li>
-                    <li>Stakeholder Facilitation</li>
-                </ul>
-            </div>
-            <div>
-                <p class="cv-skill-group-title">Compliance</p>
-                <ul class="cv-skill-list">
-                    <li>NCC / BCA</li>
-                    <li>AusHFG / Health Planning Guidelines</li>
-                    <li>Australian Standards</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <hr class="cv-divider">
-
-    <!-- ── Print / Footer ───────────────────────────────────── -->
-    <div class="cv-print-note">
-        <span>Dorian Brennan &nbsp;·&nbsp; Architect &nbsp;·&nbsp; Sydney</span>
-        <button class="cv-print-btn" onclick="window.print()">Print / Save PDF</button>
-    </div>
-
-    </div>
-    </div>
-</section>
-
-<div class="cv-lightbox" id="cvLightbox" aria-hidden="true">
-    <button class="cv-lightbox-close" id="cvLightboxClose" type="button" aria-label="Close image">&times;</button>
-    <button class="cv-lightbox-nav prev" id="cvLightboxPrev" type="button" aria-label="Previous image" hidden>&lsaquo;</button>
-    <button class="cv-lightbox-nav next" id="cvLightboxNext" type="button" aria-label="Next image" hidden>&rsaquo;</button>
-    <div class="cv-lightbox-dialog">
-        <div class="cv-lightbox-body">
-            <div class="cv-lightbox-media">
-                <div class="cv-lightbox-image-frame">
-                    <img id="cvLightboxImage" class="cv-lightbox-image" src="" alt="" draggable="false">
-                </div>
-            </div>
-            <div class="cv-lightbox-meta">
-                <p class="cv-lightbox-caption" id="cvLightboxCaption"></p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-(function () {
-    const buttons = document.querySelectorAll('.cv-filter-btn');
-    const projects = document.querySelectorAll('.cv-project-item');
-    const sideLinks = Array.from(document.querySelectorAll('.cv-side-link'));
-    const mobileMenu = document.getElementById('cvMobileMenu');
-    const mobileMenuToggle = document.getElementById('cvMobileMenuToggle');
-    const mobileMenuBackdrop = document.getElementById('cvMobileMenuBackdrop');
-
-    function closeMobileMenu() {
-        if (!mobileMenu || !mobileMenuToggle) return;
-        mobileMenu.classList.remove('is-open');
-        mobileMenuToggle.setAttribute('aria-expanded', 'false');
-    }
-
-    function openMobileMenu() {
-        if (!mobileMenu || !mobileMenuToggle) return;
-        mobileMenu.classList.add('is-open');
-        mobileMenuToggle.setAttribute('aria-expanded', 'true');
-    }
-
-    if (mobileMenuToggle) {
-        mobileMenuToggle.addEventListener('click', function () {
-            if (mobileMenu && mobileMenu.classList.contains('is-open')) {
-                closeMobileMenu();
-                return;
-            }
-            openMobileMenu();
-        });
-    }
-
-    if (mobileMenuBackdrop) {
-        mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
-    }
-
-    window.addEventListener('resize', function () {
-        if (window.innerWidth > 768) {
-            closeMobileMenu();
-        }
-    });
-
-    if (sideLinks.length) {
-        const navSections = sideLinks
-            .map(function (link) {
-                const hash = link.getAttribute('href') || '';
-                const targetId = hash.replace('#', '');
-                return {
-                    link: link,
-                    id: targetId,
-                    section: document.getElementById(targetId)
-                };
-            })
-            .filter(function (item) {
-                return item.section;
-            });
-
-        function setActiveNav(targetId) {
-            navSections.forEach(function (item) {
-                const isActive = item.id === targetId;
-                item.link.classList.toggle('active', isActive);
-                item.link.setAttribute('aria-current', isActive ? 'true' : 'false');
-            });
-        }
-
-        function updateActiveNavFromScroll() {
-            const currentOffset = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height'), 10) || 100) + 40;
-            let activeId = navSections[0] ? navSections[0].id : '';
-
-            navSections.forEach(function (item) {
-                if (item.section.getBoundingClientRect().top <= currentOffset) {
-                    activeId = item.id;
-                }
-            });
-
-            if (activeId) {
-                setActiveNav(activeId);
-            }
-        }
-
-        sideLinks.forEach(function (link) {
-            link.addEventListener('click', function () {
-                const targetId = (link.getAttribute('href') || '').replace('#', '');
-                if (targetId) {
-                    setActiveNav(targetId);
-                }
-                closeMobileMenu();
-            });
-        });
-
-        window.addEventListener('scroll', updateActiveNavFromScroll, { passive: true });
-        window.addEventListener('resize', updateActiveNavFromScroll);
-        updateActiveNavFromScroll();
-    }
-
-    buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            const filter = btn.getAttribute('data-filter');
-
-            // Update active button
-            buttons.forEach(function (b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-
-            // Show / hide projects
-            projects.forEach(function (project) {
-                if (filter === 'all' || project.getAttribute('data-category') === filter) {
-                    project.classList.remove('hidden');
-                } else {
-                    project.classList.add('hidden');
-                }
-            });
-        });
-    });
-
-    const lightbox = document.getElementById('cvLightbox');
-    const lightboxClose = document.getElementById('cvLightboxClose');
-    const lightboxPrev = document.getElementById('cvLightboxPrev');
-    const lightboxNext = document.getElementById('cvLightboxNext');
-    const lightboxImage = document.getElementById('cvLightboxImage');
-    const lightboxImageFrame = lightboxImage ? lightboxImage.parentElement : null;
-    const lightboxCaption = document.getElementById('cvLightboxCaption');
-    const lightboxTriggers = document.querySelectorAll('.cv-filmstrip-item img');
-    const warmedImages = new Set();
-    const minZoom = 1;
-    const maxZoom = 2.5;
-    const zoomStep = 0.25;
-    let activeGallery = [];
-    let activeIndex = 0;
-    let currentZoom = 1;
-    let currentPanX = 0;
-    let currentPanY = 0;
-    let isDraggingImage = false;
-    let dragStartX = 0;
-    let dragStartY = 0;
-    let dragOriginPanX = 0;
-    let dragOriginPanY = 0;
-
-    function getPanLimits(zoomValue) {
-        if (!lightboxImageFrame || !lightboxImage.naturalWidth || !lightboxImage.naturalHeight) {
-            return { x: 0, y: 0 };
-        }
-
-        const frameRect = lightboxImageFrame.getBoundingClientRect();
-        const frameWidth = frameRect.width;
-        const frameHeight = frameRect.height;
-        const imageRatio = lightboxImage.naturalWidth / lightboxImage.naturalHeight;
-        let fittedWidth = frameWidth;
-        let fittedHeight = fittedWidth / imageRatio;
-
-        if (fittedHeight > frameHeight) {
-            fittedHeight = frameHeight;
-            fittedWidth = fittedHeight * imageRatio;
-        }
-
-        return {
-            x: Math.max(0, (fittedWidth * zoomValue - frameWidth) / 2),
-            y: Math.max(0, (fittedHeight * zoomValue - frameHeight) / 2)
-        };
-    }
-
-    function clampPan(x, y, zoomValue) {
-        const limits = getPanLimits(zoomValue);
-        return {
-            x: Math.min(limits.x, Math.max(-limits.x, x)),
-            y: Math.min(limits.y, Math.max(-limits.y, y))
-        };
-    }
-
-    function updatePanDisplay() {
-        const clamped = clampPan(currentPanX, currentPanY, currentZoom);
-        currentPanX = clamped.x;
-        currentPanY = clamped.y;
-        lightboxImage.style.setProperty('--cv-lightbox-pan-x', currentPanX.toFixed(1) + 'px');
-        lightboxImage.style.setProperty('--cv-lightbox-pan-y', currentPanY.toFixed(1) + 'px');
-        const isDraggable = currentZoom > 1;
-        lightboxImage.classList.toggle('is-draggable', isDraggable && !isDraggingImage);
-        lightboxImage.classList.toggle('is-dragging', isDraggingImage);
-    }
-
-    function resetPan() {
-        currentPanX = 0;
-        currentPanY = 0;
-        updatePanDisplay();
-    }
-
-    function warmImage(src) {
-        if (!src || warmedImages.has(src)) return;
-        const preloader = new Image();
-        preloader.src = src;
-        if (typeof preloader.decode === 'function') {
-            preloader.decode().catch(function () {});
-        }
-        warmedImages.add(src);
-    }
-
-    function syncImageReadyState() {
-        if (typeof lightboxImage.decode === 'function') {
-            lightboxImage.decode().catch(function () {}).finally(function () {
-                lightboxImage.classList.remove('is-loading');
-            });
-            return;
-        }
-        lightboxImage.classList.remove('is-loading');
-    }
-
-    function closeLightbox() {
-        lightbox.classList.remove('is-open');
-        lightbox.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        isDraggingImage = false;
-        updatePanDisplay();
-    }
-
-    function clampZoom(value) {
-        return Math.min(maxZoom, Math.max(minZoom, value));
-    }
-
-    function updateZoomDisplay() {
-        lightboxImage.style.setProperty('--cv-lightbox-zoom', currentZoom.toFixed(2));
-        updatePanDisplay();
-    }
-
-    function setZoom(value) {
-        currentZoom = clampZoom(value);
-        if (currentZoom <= 1) {
-            currentPanX = 0;
-            currentPanY = 0;
-        }
-        updateZoomDisplay();
-    }
-
-    function updateLightboxNav() {
-        const hasMultiple = activeGallery.length > 1;
-
-        if (lightboxPrev) {
-            lightboxPrev.hidden = !hasMultiple;
-            lightboxPrev.disabled = !hasMultiple;
-        }
-
-        if (lightboxNext) {
-            lightboxNext.hidden = !hasMultiple;
-            lightboxNext.disabled = !hasMultiple;
-        }
-    }
-
-    function setLightboxImage(img) {
-        const selectedSource = img.currentSrc || img.src;
-        warmImage(selectedSource);
-        lightboxImage.classList.add('is-loading');
-        lightboxImage.classList.toggle('cv-image-tight-fill', img.classList.contains('cv-image-tight-fill'));
-        lightboxImage.src = selectedSource;
-        lightboxImage.alt = img.alt || '';
-        if (lightboxCaption) {
-            lightboxCaption.textContent = img.alt || 'Project image';
-        }
-        resetPan();
-        setZoom(1);
-        syncImageReadyState();
-    }
-
-    function showGalleryImage(index) {
-        if (!activeGallery.length) return;
-        activeIndex = (index + activeGallery.length) % activeGallery.length;
-        setLightboxImage(activeGallery[activeIndex]);
-    }
-
-    lightboxTriggers.forEach(function (img) {
-        const source = img.currentSrc || img.src;
-
-        img.addEventListener('focus', function () {
-            warmImage(source);
-        });
-
-        img.addEventListener('touchstart', function () {
-            warmImage(source);
-        }, { passive: true });
-
-        img.addEventListener('click', function () {
-            const filmstrip = img.closest('.cv-filmstrip');
-            activeGallery = filmstrip
-                ? Array.from(filmstrip.querySelectorAll('.cv-filmstrip-item img'))
-                : [img];
-            activeIndex = Math.max(activeGallery.indexOf(img), 0);
-            updateLightboxNav();
-            showGalleryImage(activeIndex);
-            lightbox.classList.add('is-open');
-            lightbox.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
-        });
-
-        img.addEventListener('contextmenu', function (event) {
-            event.preventDefault();
-        });
-    });
-
-    lightbox.addEventListener('click', function (event) {
-        if (event.target === lightbox) {
-            closeLightbox();
-        }
-    });
-
-    if (lightboxClose) {
-        lightboxClose.addEventListener('click', closeLightbox);
-    }
-
-    if (lightboxPrev) {
-        lightboxPrev.addEventListener('click', function () {
-            showGalleryImage(activeIndex - 1);
-        });
-    }
-
-    if (lightboxNext) {
-        lightboxNext.addEventListener('click', function () {
-            showGalleryImage(activeIndex + 1);
-        });
-    }
-
-    lightbox.addEventListener('contextmenu', function (event) {
-        event.preventDefault();
-    });
-
-    lightboxImage.addEventListener('dragstart', function (event) {
-        event.preventDefault();
-    });
-
-    if (lightboxImageFrame) {
-        lightboxImageFrame.addEventListener('wheel', function (event) {
-            if (!lightbox.classList.contains('is-open')) return;
-            event.preventDefault();
-            const direction = event.deltaY > 0 ? -1 : 1;
-            setZoom(currentZoom + direction * zoomStep);
-        }, { passive: false });
-
-        lightboxImageFrame.addEventListener('dblclick', function () {
-            setZoom(1);
-        });
-        lightboxImageFrame.addEventListener('pointerdown', function (event) {
-            if (currentZoom <= 1) return;
-            isDraggingImage = true;
-            dragStartX = event.clientX;
-            dragStartY = event.clientY;
-            dragOriginPanX = currentPanX;
-            dragOriginPanY = currentPanY;
-            lightboxImageFrame.setPointerCapture(event.pointerId);
-            updatePanDisplay();
-            event.preventDefault();
-        });
-
-        lightboxImageFrame.addEventListener('pointermove', function (event) {
-            if (!isDraggingImage) return;
-            currentPanX = dragOriginPanX + (event.clientX - dragStartX);
-            currentPanY = dragOriginPanY + (event.clientY - dragStartY);
-            updatePanDisplay();
-            event.preventDefault();
-        });
-
-        lightboxImageFrame.addEventListener('pointerup', function (event) {
-            if (!isDraggingImage) return;
-            isDraggingImage = false;
-            if (lightboxImageFrame.hasPointerCapture(event.pointerId)) {
-                lightboxImageFrame.releasePointerCapture(event.pointerId);
-            }
-            updatePanDisplay();
-        });
-
-        lightboxImageFrame.addEventListener('pointercancel', function (event) {
-            if (!isDraggingImage) return;
-            isDraggingImage = false;
-            if (lightboxImageFrame.hasPointerCapture(event.pointerId)) {
-                lightboxImageFrame.releasePointerCapture(event.pointerId);
-            }
-            updatePanDisplay();
-        });
-    }
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-            closeMobileMenu();
-        }
-
-        if (!lightbox.classList.contains('is-open')) return;
-
-        if (event.key === 'Escape') {
-            closeLightbox();
-            return;
-        }
-
-        if (event.key === 'ArrowLeft' && activeGallery.length > 1) {
-            showGalleryImage(activeIndex - 1);
-        }
-
-        if (event.key === 'ArrowRight' && activeGallery.length > 1) {
-            showGalleryImage(activeIndex + 1);
-        }
-
-        if (event.key === '+' || event.key === '=') {
-            event.preventDefault();
-            setZoom(currentZoom + zoomStep);
-        }
-
-        if (event.key === '-' || event.key === '_') {
-            event.preventDefault();
-            setZoom(currentZoom - zoomStep);
-        }
-
-        if (event.key === '0') {
-            event.preventDefault();
-            setZoom(1);
-        }
-    });
-
-    updateZoomDisplay();
-})();
-</script>
+      </section>
+    </main>
+
+    <footer>
+      <p>Dorian Brennan · Architect</p>
+      <a href="https://linkedin.com/in/dorian-brennan-54583525">LinkedIn</a>
+    </footer>
+  </div>
+</body>
+</html>
