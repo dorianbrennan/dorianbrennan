@@ -100,7 +100,7 @@
     .feature .project-gallery img { aspect-ratio: 1200 / 568; }
     .gallery-controls { display: flex; justify-content: flex-end; gap: .5rem; padding: .35rem .5rem; }
     .gallery-controls[hidden] { display: none; }
-    .gallery-controls button, .theme-toggle {
+    .gallery-controls button, .theme-toggle, .project-filters button, .image-viewer button {
       min-width: 44px;
       min-height: 44px;
       border: 1px solid var(--line);
@@ -110,7 +110,17 @@
       font: inherit;
       cursor: pointer;
     }
-    .gallery-controls button:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .project-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+    .project-filters[hidden] { display: none; }
+    .project-filters button, .image-viewer button { padding-inline: .75rem; }
+    .project-filters button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 650; }
+    .image-viewer { width: min(70rem, calc(100% - 1.5rem)); max-height: 95dvh; padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); color: var(--ink); }
+    .image-viewer::backdrop { background: rgb(0 0 0 / .8); }
+    .image-viewer img { display: block; width: 100%; height: min(72dvh, 50rem); object-fit: contain; background: var(--panel); }
+    .viewer-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .65rem; }
+    .viewer-controls button:disabled { opacity: .45; cursor: default; }
+    .viewer-controls form { margin-left: auto; }
     .timeline article { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
     .timeline article:first-child { padding-top: .15rem; }
     .timeline p + p { margin-top: .35rem; }
@@ -137,7 +147,7 @@
 
     @media print {
       :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #243e31; --line: #bbb; --panel: #fff; }
-      .top, .project-gallery, footer { display: none; }
+      .top, .project-filters, .project-gallery, .image-viewer, footer { display: none; }
       .shell { width: 100%; }
       .intro { padding-block: 0 1rem; }
       h1 { font-size: 36pt; }
@@ -181,7 +191,14 @@
       <section class="section" id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Selected projects</h2>
         <div>
-          <figure class="feature">
+          <div class="project-filters" role="group" aria-label="Filter by project type" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="healthcare" aria-pressed="false">Healthcare</button>
+            <button type="button" data-filter="aged-care" aria-pressed="false">Aged care</button>
+            <button type="button" data-filter="education" aria-pressed="false">Education</button>
+            <button type="button" data-filter="hospitality" aria-pressed="false">Hospitality</button>
+          </div>
+          <figure class="feature" data-project-types="healthcare">
             <div class="project-gallery" role="group" aria-label="New Toowoomba Hospital images">
               <ul id="cv-hospital-slides" tabindex="0" aria-label="Swipe or scroll through images">
                 <li>
@@ -213,7 +230,7 @@
             </figcaption>
           </figure>
           <div class="project-grid">
-            <article>
+            <article data-project-types="healthcare">
               <div class="project-gallery" role="group" aria-label="Port Macquarie Helipad images">
                 <ul id="cv-helipad-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
@@ -251,7 +268,7 @@
               <h3>Port Macquarie Helipad</h3>
               <p>Project Architect for a rooftop helipad above an operating emergency department. Led tender and construction documentation and coordinated with consultants on site.</p>
             </article>
-            <article>
+            <article data-project-types="hospitality">
               <div class="project-gallery" role="group" aria-label="Moxy Hotel Pitt Street images">
                 <ul id="cv-moxy-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
@@ -294,7 +311,7 @@
               <h3>Moxy Hotel Pitt Street</h3>
               <p>Project Architect leading design development and tender documentation, coordinating consultant services and supporting the builder during construction.</p>
             </article>
-            <article>
+            <article data-project-types="healthcare aged-care">
               <div class="project-gallery" role="group" aria-label="Blayney Health One &amp; RAC images">
                 <ul id="cv-blayney-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
@@ -322,7 +339,7 @@
               <h3>Blayney Health One &amp; RAC</h3>
               <p>Led design development and tender documentation for the residential aged care component. Worked with clinical user groups and consultants to coordinate the design.</p>
             </article>
-            <article>
+            <article data-project-types="education">
               <div class="project-gallery" role="group" aria-label="Hurlstone Agricultural High School images">
                 <ul id="cv-hurlstone-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
@@ -350,7 +367,7 @@
               <h3>Hurlstone Agricultural High School</h3>
               <p>Helped deliver the boarding facilities and farm hub upgrade, working from early master planning through design development and tender documentation.</p>
             </article>
-            <article>
+            <article data-project-types="aged-care">
               <div class="project-gallery" role="group" aria-label="Glenaeon images">
                 <ul id="cv-glenaeon-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
@@ -378,7 +395,7 @@
               <h3>Glenaeon</h3>
               <p>Reviewed the master plan for a renewal that included 60 independent living apartments. Coordinated approvals, tender and construction documentation, and reviewed shop drawings on site.</p>
             </article>
-            <article>
+            <article data-project-types="aged-care">
               <div class="project-gallery" role="group" aria-label="The Grove images">
                 <ul id="cv-grove-slides" tabindex="0" aria-label="Swipe or scroll through images">
                   <li>
@@ -485,6 +502,15 @@
       <a href="https://linkedin.com/in/dorian-brennan-54583525">LinkedIn</a>
     </footer>
   </div>
+  <dialog class="image-viewer" aria-label="Project image viewer">
+    <img alt="">
+    <div class="viewer-controls">
+      <button type="button" data-viewer-step="-1" aria-label="Previous image">←</button>
+      <span class="viewer-position" aria-live="polite"></span>
+      <button type="button" data-viewer-step="1" aria-label="Next image">→</button>
+      <form method="dialog"><button autofocus>Close</button></form>
+    </div>
+  </dialog>
   <script>
     const themeToggle = document.querySelector('.theme-toggle');
     const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
@@ -510,6 +536,49 @@
     updateThemeToggle();
     themeToggle.hidden = false;
 
+    const filters = document.querySelector('.project-filters');
+    const projects = document.querySelectorAll('[data-project-types]');
+    filters.addEventListener('click', (event) => {
+      const selected = event.target.closest('[data-filter]');
+      if (!selected) return;
+
+      const type = selected.dataset.filter;
+      filters.querySelectorAll('button').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button === selected));
+      });
+      projects.forEach((project) => {
+        project.hidden = type !== 'all' && !project.dataset.projectTypes.split(' ').includes(type);
+      });
+    });
+    filters.hidden = false;
+
+    const viewer = document.querySelector('.image-viewer');
+    const viewerImage = viewer.querySelector('img');
+    const viewerPosition = viewer.querySelector('.viewer-position');
+    const viewerButtons = viewer.querySelectorAll('[data-viewer-step]');
+    let images = [];
+    let currentImage = 0;
+
+    function showImage(index) {
+      if (index < 0 || index >= images.length) return;
+
+      currentImage = index;
+      viewerImage.alt = images[index].querySelector('img').alt;
+      viewerImage.src = images[index].href;
+      viewerPosition.textContent = `${index + 1} / ${images.length}`;
+      viewerButtons[0].disabled = index === 0;
+      viewerButtons[1].disabled = index === images.length - 1;
+    }
+
+    viewerButtons.forEach((button) => {
+      button.addEventListener('click', () => showImage(currentImage + Number(button.dataset.viewerStep)));
+    });
+    viewer.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      showImage(currentImage + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
+
     document.querySelectorAll('.project-gallery').forEach((gallery) => {
       const strip = gallery.querySelector('ul');
       const controls = gallery.querySelector('.gallery-controls');
@@ -521,6 +590,18 @@
       });
 
       controls.hidden = false;
+
+      const links = Array.from(strip.querySelectorAll('a'));
+      if (typeof viewer.showModal !== 'function') return;
+      links.forEach((link, index) => {
+        link.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          images = links;
+          showImage(index);
+          viewer.showModal();
+        });
+      });
     });
   </script>
 </body>
