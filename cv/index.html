@@ -76,7 +76,7 @@ layout: null
     .intro { padding-block: clamp(2rem, 6vw, 4.75rem); }
     .location, .meta { font-size: .875rem; }
     .location { color: var(--accent); font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
-    h1 { font-size: clamp(2.85rem, 8vw, 6.25rem); line-height: .98; letter-spacing: -.055em; margin-block: .6rem 1rem; }
+    h1 { font-size: clamp(2.35rem, 6vw, 4.75rem); line-height: .98; letter-spacing: -.055em; margin-block: .6rem 1rem; }
     .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.5rem 3rem; align-items: end; }
     .role { font-size: clamp(1.15rem, 2.5vw, 1.5rem); color: var(--ink); }
     .profile { max-width: 58ch; margin-top: .6rem; }
@@ -84,32 +84,34 @@ layout: null
     .registration p { color: var(--ink); font-weight: 650; }
     .section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; padding-block: clamp(1.8rem, 4vw, 3rem); border-top: 1px solid var(--line); }
     #projects > div { min-width: 0; }
-    .project { border-block-start: 1px solid var(--line); }
-    .project-list { border-block-end: 1px solid var(--line); }
-    .project-summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem .25rem; cursor: pointer; }
+    .project-list { display: grid; gap: .7rem; }
+    .project { --project-inset: clamp(.75rem, 2vw, 1.25rem); border: 1px solid var(--line); border-radius: .85rem; }
+    .project[open] { border-color: var(--accent); }
+    .project-summary { display: grid; grid-template-columns: clamp(3.5rem, 12vw, 8rem) minmax(0, 1fr) auto; align-items: center; gap: clamp(.65rem, 2.5vw, 1.5rem); padding: var(--project-inset); border-radius: .8rem; cursor: pointer; }
     .project-summary::-webkit-details-marker { display: none; }
     .project-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .project-summary:hover .project-title { color: var(--accent); }
+    .project-summary:hover, .project[open] .project-summary { background: var(--panel); }
+    .project[open] .project-summary { border-end-start-radius: 0; border-end-end-radius: 0; }
+    .project-cover { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .4rem; background: var(--panel); }
     .project-title { font-size: clamp(1.2rem, 2.5vw, 1.55rem); }
-    .project-title .meta { display: block; font-weight: 400; }
-    .project-toggle { color: var(--accent); white-space: nowrap; }
-    .project-toggle::after { content: "+"; font-size: 1.5rem; }
-    .project[open] .project-toggle::after { content: "Collapse −"; font-size: .875rem; }
+    .project-title .meta { display: block; margin-block-end: .2rem; font-weight: 500; }
+    .project-toggle { display: grid; place-items: center; width: clamp(1.75rem, 5vw, 2.5rem); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); }
+    .project-toggle::after { content: "+"; font-size: 1.2rem; line-height: 1; }
+    .project[open] .project-toggle::after { content: "−"; }
     .project-content {
       display: grid;
       grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      grid-template-areas: "gallery overview" "gallery location";
-      grid-template-rows: auto 1fr;
+      grid-template-areas: "gallery location" "overview overview";
       align-items: start;
       gap: 1.2rem clamp(1.25rem, 3vw, 2.5rem);
       border-block-start: 1px solid var(--line);
-      padding: 1.2rem .25rem 1.5rem;
+      padding: var(--project-inset);
     }
-    .project-overview { grid-area: overview; }
+    .project-overview { grid-area: overview; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem); padding-block-start: 1.2rem; border-block-start: 1px solid var(--line); }
     .project-content h4 { margin: 0 0 .4rem; font-size: 1.1rem; }
     .project-overview p + p { margin-block-start: .5rem; }
-    .project-location { grid-area: location; border-block-start: 1px solid var(--line); padding-block-start: .85rem; }
-    .project-location iframe { display: block; width: 100%; height: 13rem; margin-block: .5rem; border: 1px solid var(--line); background: var(--panel); }
+    .project-location { grid-area: location; padding: 1rem; border-radius: .6rem; background: var(--panel); }
+    .project-location iframe { display: block; width: 100%; height: 13rem; margin-block: .5rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--paper); }
     .project-location iframe[hidden] { display: none; }
     .project-gallery { grid-area: gallery; min-width: 0; }
     .credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
@@ -118,6 +120,7 @@ layout: null
       list-style: none;
       margin: 0;
       padding: 0;
+      border-radius: .6rem;
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
@@ -147,7 +150,9 @@ layout: null
     .project-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
     .project-filters[hidden] { display: none; }
     .project-filters button, .image-viewer button { padding-inline: .75rem; }
-    .project-filters button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 650; }
+    .project-filters button { border-radius: 999px; padding-inline: .95rem; }
+    .project-filters button:hover { background: var(--panel); }
+    .project-filters button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--paper); font-weight: 650; }
     .image-viewer { width: min(70rem, calc(100% - 1.5rem)); max-height: 95dvh; padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); color: var(--ink); }
     .image-viewer::backdrop { background: rgb(0 0 0 / .8); }
     .image-viewer img { display: block; width: 100%; height: min(72dvh, 50rem); object-fit: contain; background: var(--panel); }
@@ -171,7 +176,8 @@ layout: null
       .shell { width: calc(100% - 2rem); }
       .intro-grid { grid-template-columns: 1fr; }
       .top { justify-content: flex-start; }
-      .project-content { grid-template-columns: minmax(0, 1fr); grid-template-areas: "overview" "gallery" "location"; grid-template-rows: auto; }
+      .project-content { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gallery" "overview" "location"; }
+      .project-overview { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 480px) {
@@ -180,10 +186,13 @@ layout: null
 
     @media print {
       :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #243e31; --line: #bbb; --panel: #fff; }
-      .top, .project-filters, .project-gallery, .project-location, .project-toggle, .image-viewer, footer { display: none; }
+      .top, .project-filters, .project-cover, .project-gallery, .project-location, .project-toggle, .image-viewer, footer { display: none; }
       .project::details-content { content-visibility: visible; }
       .project-content { display: block; border: 0; padding-block: 0 .7rem; }
-      .project-overview h4 { display: none; }
+      .project { border: 0; }
+      .project-summary { display: block; padding: .4rem 0; }
+      .project-overview { display: block; border: 0; padding: 0; }
+      .project-overview > div + div { margin-block-start: .5rem; }
       .shell { width: 100%; }
       .intro { padding-block: 0 1rem; }
       h1 { font-size: 36pt; }
@@ -236,6 +245,7 @@ layout: null
           <div class="project-list">
             <details class="project" name="cv-projects" data-project-types="healthcare">
               <summary class="project-summary">
+                <img class="project-cover" src="images/cv-hospital.jpg" alt="" loading="lazy" decoding="async">
                 <h3 class="project-title">
                   <span class="meta">Healthcare · Queensland</span>
                   <span>New Toowoomba Hospital</span>
@@ -244,8 +254,16 @@ layout: null
               </summary>
               <div class="project-content">
                 <div class="project-overview">
-                  <h4>Project overview</h4>
-                  <p>Shell and Core Architectural Lead for design development, tender and construction documentation. Led the architectural team and coordinated the structure and façade with consultants and the builder.</p>
+                  <div>
+                    <h4>Project overview</h4>
+                    <p>The New Toowoomba Hospital was designed as a new tertiary healthcare facility on the heritage-listed Baillie Henderson site in the regional city of Toowoomba, approximately 130 kilometres west of Brisbane. The design comprised approximately 80,000 square metres of clinical and non-clinical accommodation distributed across eight storeys.</p>
+                    <p>The project formed part of the Queensland Government’s commitment to more than $10 billion in hospital and health infrastructure investment under the Capacity Expansion Program, aimed at increasing healthcare capacity and improving services across the state.</p>
+                  </div>
+                  <div>
+                    <h4>My role</h4>
+                    <p>I am the Shell and Core Architectural Lead, responsible for overseeing the design development, tender, and construction documentation phases of the project. I coordinated closely with all consultants across disciplines to ensure design integration and technical alignment.</p>
+                    <p>I led a team of four architects through the design development and construction phases, managing workflow, reviewing deliverables, and maintaining programme targets. During construction, I reviewed shop drawings and contractor submissions, responded to RFIs, and worked closely with the builder to resolve site issues and ensure the design intent was maintained.</p>
+                  </div>
                 </div>
                 <div class="project-gallery" role="group" aria-label="New Toowoomba Hospital images">
                   <ul id="cv-hospital-slides" tabindex="0" aria-label="Swipe or scroll through images">
@@ -276,6 +294,7 @@ layout: null
             </details>
             <details class="project" name="cv-projects" data-project-types="healthcare">
               <summary class="project-summary">
+                <img class="project-cover" src="images/cv-helipad.jpg" alt="" loading="lazy" decoding="async">
                 <h3 class="project-title">
                   <span class="meta">Healthcare · New South Wales</span>
                   <span>Port Macquarie Helipad</span>
@@ -284,8 +303,16 @@ layout: null
               </summary>
               <div class="project-content">
                 <div class="project-overview">
-                  <h4>Project overview</h4>
-                  <p>Project Architect for a rooftop helipad above an operating emergency department. Led tender and construction documentation and coordinated with consultants on site.</p>
+                  <div>
+                    <h4>Project overview</h4>
+                    <p>NBRS was engaged to relocate the existing ground-level helipad at Port Macquarie Base Hospital to a state-of-the-art rooftop helipad positioned above the current Emergency Department. The former helipad was located to the east of the hospital site, surrounded by at-grade parking and separated from the Emergency Department, operating theatres and inpatient (IPU) wards. This separation compromised the efficiency and safety of patient transfers.</p>
+                    <p>The relocation delivered a new helipad constructed on Level 4 above the Emergency Department on Level 2. To ensure seamless patient transfer from the helipad to the emergency treatment areas, a dedicated passenger/bed lift was designed, along with an enclosed pedestrian link and patient transfer corridor. These improvements enhance control, safety and response times, enabling clinical staff to commence treatment more quickly.</p>
+                  </div>
+                  <div>
+                    <h4>My role</h4>
+                    <p>I joined the project shortly after the completion of the initial Design Development (DD) phase and was appointed as Project Architect to lead the project through tender documentation, construction and site attendance. My role involved managing a team of four to develop and coordinate the documentation from DD through to tender and into construction. I also attended user group meetings and coordinated closely with the consultant team.</p>
+                    <p>Constructing the project above an operational Emergency Department and integrating it with the existing hospital presented significant challenges. These complexities were successfully addressed through close collaboration with the broader consultant team and the builder.</p>
+                  </div>
                 </div>
                 <div class="project-gallery" role="group" aria-label="Port Macquarie Helipad images">
                   <ul id="cv-helipad-slides" tabindex="0" aria-label="Swipe or scroll through images">
@@ -326,6 +353,7 @@ layout: null
             </details>
             <details class="project" name="cv-projects" data-project-types="hospitality">
               <summary class="project-summary">
+                <img class="project-cover" src="images/cv-moxy.jpg" alt="" loading="lazy" decoding="async">
                 <h3 class="project-title">
                   <span class="meta">Hospitality · New South Wales</span>
                   <span>Moxy Hotel Pitt Street</span>
@@ -334,8 +362,15 @@ layout: null
               </summary>
               <div class="project-content">
                 <div class="project-overview">
-                  <h4>Project overview</h4>
-                  <p>Project Architect leading design development and tender documentation, coordinating consultant services and supporting the builder during construction.</p>
+                  <div>
+                    <h4>Project overview</h4>
+                    <p>Moxy's new 35-storey hotel will be located on Pitt St in the heart of the CBD. The development will contain: Over 300 hotel rooms, multiple retail spaces, restaurants, rooftop bar, hotel offices and EOT facilities.</p>
+                  </div>
+                  <div>
+                    <h4>My role</h4>
+                    <p>I was the Project Architect responsible for leading the design development and tender documentation phases of the project. My role included coordinating all consultant services to ensure full integration with the architectural design, managing documentation deliverables, and maintaining programme deadlines. I attended and facilitated client and consultant meetings to ensure the design responded to operational and stakeholder requirements. During construction, I undertook regular site visits to monitor progress, respond to RFIs, and assist in resolving on-site issues to maintain design integrity and project quality.</p>
+                    <p>I worked closely with a multidisciplinary team based in both Sydney and Spain to deliver the documentation, coordinating across time zones to maintain consistency, accuracy, and alignment with project objectives.</p>
+                  </div>
                 </div>
                 <div class="project-gallery" role="group" aria-label="Moxy Hotel Pitt Street images">
                   <ul id="cv-moxy-slides" tabindex="0" aria-label="Swipe or scroll through images">
@@ -381,6 +416,7 @@ layout: null
             </details>
             <details class="project" name="cv-projects" data-project-types="healthcare aged-care">
               <summary class="project-summary">
+                <img class="project-cover" src="images/cv-blayney.jpg" alt="" loading="lazy" decoding="async">
                 <h3 class="project-title">
                   <span class="meta">Health and aged care · Blayney</span>
                   <span>Blayney Health One &amp; RAC</span>
@@ -389,8 +425,19 @@ layout: null
               </summary>
               <div class="project-content">
                 <div class="project-overview">
-                  <h4>Project overview</h4>
-                  <p>Led design development and tender documentation for the residential aged care component. Worked with clinical user groups and consultants to coordinate the design.</p>
+                  <div>
+                    <h4>Project overview</h4>
+                    <p>The facility provides residential aged care accommodation for residents with high-level care needs, including individuals living with dementia who have been assessed as suitable for a Multi-Purpose Service (MPS). In addition, Blayney MPS offers respite care for both low- and high-care residents.</p>
+                    <p>Inpatient services deliver low-level acute care, including palliative care. Emergency services support patient stabilisation and clinical management in preparation for admission or transfer.</p>
+                    <p>Imaging services comprise general X-ray facilities, with a visiting radiographer from Cowra Health Service attending onsite two days per week.</p>
+                    <p>The project also integrates community health, outpatient and ambulatory care, and hospital services delivered by Western NSW Local Health District (LHD).</p>
+                  </div>
+                  <div>
+                    <h4>My role</h4>
+                    <p>I was the Architect responsible for the Residential Aged Care (RAC) component of the project, overseeing the design, documentation and coordination of this portion of the works from Design Development through to Tender.</p>
+                    <p>My role included leading and mentoring a team to deliver comprehensive Design Development and Tender documentation, ensuring alignment with user group requirements, operational workflows and relevant health planning guidelines. I regularly attended and facilitated user group meetings—both in person and online during COVID-19 outbreaks—to capture stakeholder feedback and translate operational needs into practical, compliant design outcomes.</p>
+                    <p>I worked closely with consultants to coordinate services, resolve design interfaces and maintain programme milestones, while ensuring the RAC component was fully integrated with the broader project objectives.</p>
+                  </div>
                 </div>
                 <div class="project-gallery" role="group" aria-label="Blayney Health One &amp; RAC images">
                   <ul id="cv-blayney-slides" tabindex="0" aria-label="Swipe or scroll through images">
@@ -421,6 +468,7 @@ layout: null
             </details>
             <details class="project" name="cv-projects" data-project-types="education">
               <summary class="project-summary">
+                <img class="project-cover" src="images/cv-hurlstone.jpg" alt="" loading="lazy" decoding="async">
                 <h3 class="project-title">
                   <span class="meta">Education · Glenfield</span>
                   <span>Hurlstone Agricultural High School</span>
@@ -429,8 +477,17 @@ layout: null
               </summary>
               <div class="project-content">
                 <div class="project-overview">
-                  <h4>Project overview</h4>
-                  <p>Helped deliver the boarding facilities and farm hub upgrade, working from early master planning through design development and tender documentation.</p>
+                  <div>
+                    <h4>Project overview</h4>
+                    <p>Hurlstone Agricultural High School is one of NSW’s four agricultural high schools and is the state’s only selective co-educational agricultural high school catering for both boarders and day students.</p>
+                    <p>The school is located on a 157-hectare site in Glenfield, approximately 40 km from the Sydney CBD and an eight-minute walk from Glenfield Station. The site is divided into two precincts by Roy Watts Road.</p>
+                    <p>The boarding facilities upgrade has delivered two new dormitory buildings providing accommodation for 180 students, along with dormitory monitor rooms, senior and junior common rooms, bathrooms and associated amenities, overnight accommodation for staff, and permanent staff residences.</p>
+                    <p>The new farm hub has delivered a dairy shed and milking parlour, a co-located learning space, calf, beef, pig, and chicken sheds, commodity and storage sheds, new farm equipment and irrigation systems, the relocation of the existing sheep shed, and expanded hydroponic facilities.</p>
+                  </div>
+                  <div>
+                    <h4>My role</h4>
+                    <p>As part of a small project team, I was involved from the early master planning phase through to design development and tender documentation. My role included undertaking site visits, coordinating consultants across multiple disciplines, and contributing to the preparation and review of design and tender documentation to ensure alignment with the overall project vision and delivery requirements.</p>
+                  </div>
                 </div>
                 <div class="project-gallery" role="group" aria-label="Hurlstone Agricultural High School images">
                   <ul id="cv-hurlstone-slides" tabindex="0" aria-label="Swipe or scroll through images">
@@ -461,6 +518,7 @@ layout: null
             </details>
             <details class="project" name="cv-projects" data-project-types="aged-care">
               <summary class="project-summary">
+                <img class="project-cover" src="images/cv-glenaeon.jpg" alt="" loading="lazy" decoding="async">
                 <h3 class="project-title">
                   <span class="meta">Retirement living · Belrose</span>
                   <span>Glenaeon</span>
@@ -469,8 +527,19 @@ layout: null
               </summary>
               <div class="project-content">
                 <div class="project-overview">
-                  <h4>Project overview</h4>
-                  <p>Reviewed the master plan for a renewal that included 60 independent living apartments. Coordinated approvals, tender and construction documentation, and reviewed shop drawings on site.</p>
+                  <div>
+                    <h4>Project overview</h4>
+                    <p>Set beneath a leafy canopy and open to fresh ocean breezes, Glenaeon Retirement Village is a 30-year-old community comprising 221 independent living units, 51 serviced apartments, and a range of community facilities.</p>
+                    <p>The proposed renewal project will deliver 60 new premium independent living apartments (ILAs) within the 207 Forest Way precinct. The development includes a selection of two- and three-bedroom apartments, thoughtfully designed to provide flexibility, comfort, and sustainable living while embracing the best of indoor–outdoor living.</p>
+                    <p>Eastern-facing apartments will also enjoy scenic views towards the Northern Beaches coastline.</p>
+                  </div>
+                  <div>
+                    <h4>My role</h4>
+                    <p>Whilst working on this project, my key tasks and responsibilities included reviewing the original masterplan against site-specific requirements and identifying any discrepancies, constraints, or compliance issues requiring resolution.</p>
+                    <p>I was responsible for preparing and coordinating documentation across all project stages, including Development Application submissions (including future Section 4.55 modifications), detailed Tender documentation, and comprehensive Construction documentation packages.</p>
+                    <p>I worked closely with the consultant team to ensure thorough coordination of services, resolving conflicts and technical interfaces to maintain design integrity and programme efficiency.</p>
+                    <p>My role also involved regular site attendance to monitor construction progress, respond to site queries and RFIs in a timely manner, and provide design clarification where required. In addition, I carefully reviewed shop drawings and technical submissions to ensure alignment with the design intent, relevant standards, and project specifications.</p>
+                  </div>
                 </div>
                 <div class="project-gallery" role="group" aria-label="Glenaeon images">
                   <ul id="cv-glenaeon-slides" tabindex="0" aria-label="Swipe or scroll through images">
@@ -501,6 +570,7 @@ layout: null
             </details>
             <details class="project" name="cv-projects" data-project-types="aged-care">
               <summary class="project-summary">
+                <img class="project-cover" src="images/cv-grove.jpg" alt="" loading="lazy" decoding="async">
                 <h3 class="project-title">
                   <span class="meta">Retirement living and aged care · Randwick</span>
                   <span>The Grove</span>
@@ -509,8 +579,16 @@ layout: null
               </summary>
               <div class="project-content">
                 <div class="project-overview">
-                  <h4>Project overview</h4>
-                  <p>Prepared planning, tender and construction documentation for retirement apartments and a residential care facility. Coordinated consultants and resolved technical queries during construction.</p>
+                  <div>
+                    <h4>Project overview</h4>
+                    <p>The project comprises 79 retirement living apartments, ranging from one to three bedrooms, and a 113-room residential care facility. Community facilities include a chapel, day care centre, multi-purpose hall, swimming pool, exercise rooms, allied health suites, and a café.</p>
+                    <p>The site forms part of the curtilage of the historic Brigidine Convent, with more than 50% of the land covered by magnificent fig trees. It is located in the centre of The Spot village.</p>
+                    <p>Sustainable design considerations balance resident comfort with enhanced as-built and operational energy efficiency. These initiatives include a predominantly north/northeast orientation for the majority of apartments; landscaped roof terraces; material selection based on environmental performance; the provision of natural light and ventilation to almost all habitable and circulation areas; and water storage and reuse for landscape irrigation.</p>
+                  </div>
+                  <div>
+                    <h4>My role</h4>
+                    <p>I was responsible for the preparation and coordination of Development Application drawings, including demolition plans, tender documentation, and detailed construction documentation. My role also included preparing and lodging Section 96 modification applications (now Section 4.55), managing consultant coordination across all disciplines, and ensuring compliance with planning and authority requirements. During construction, I attended site meetings to monitor progress, respond to RFIs, and resolve technical and buildability matters to support successful project delivery.</p>
+                  </div>
                 </div>
                 <div class="project-gallery" role="group" aria-label="The Grove images">
                   <ul id="cv-grove-slides" tabindex="0" aria-label="Swipe or scroll through images">
