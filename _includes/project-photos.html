@@ -1,0 +1,18 @@
+{%- assign photo_folder = '/assets/images/projects/' | append: include.folder | append: '/' -%}
+{%- assign project_photos = site.static_files | sort_natural: 'name' -%}
+{%- assign image_extensions = '.jpg,.jpeg,.png,.webp,.avif,.gif' | split: ',' -%}
+{%- for photo in project_photos -%}
+  {%- assign extension = photo.extname | downcase -%}
+  {%- if image_extensions contains extension -%}
+    {%- assign expected_path = photo_folder | append: photo.name -%}
+    {%- unless photo.path == expected_path -%}{%- continue -%}{%- endunless -%}
+    {%- assign filename = photo.name | url_encode | replace: '+', '%20' -%}
+    {%- assign photo_url = photo_folder | append: filename | relative_url -%}
+    {%- assign description = photo.basename | replace: '-', ' ' | replace: '_', ' ' -%}
+    <li>
+      <a href="{{ photo_url | escape }}">
+        <img src="{{ photo_url | escape }}" alt="{{ description | escape }}" loading="lazy" decoding="async">
+      </a>
+    </li>
+  {%- endif -%}
+{%- endfor -%}

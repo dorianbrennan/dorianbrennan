@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en-AU">
 <head>
@@ -7,6 +10,9 @@
   <title>Dorian Brennan · Architect CV</title>
   <link rel="icon" href="../favicon-32x32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&amp;display=swap" rel="stylesheet">
   <script>
     try {
       const theme = localStorage.getItem('theme');
@@ -26,7 +32,7 @@
       --accent: #275e47;
       --line: #c8d1c7;
       --panel: #e9eee6;
-      font-family: system-ui, sans-serif;
+      font-family: 'Manrope', system-ui, sans-serif;
     }
 
     :root[data-theme="dark"] {
@@ -56,7 +62,7 @@
     a { color: var(--accent); text-underline-offset: .22em; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     h1, h2, h3, p, figure { margin: 0; }
-    h1, h2 { font-family: Georgia, serif; font-weight: 400; }
+    h1, h2, h3 { font-weight: 600; }
     h2 { font-size: clamp(1.85rem, 3vw, 2.5rem); line-height: 1.15; }
     h3 { font-size: 1.05rem; line-height: 1.35; }
     p { color: var(--muted); }
@@ -217,6 +223,7 @@
                     <img src="images/cv-hospital-3.jpg" width="760" height="501" alt="Hospital floor plan" loading="lazy" decoding="async">
                   </a>
                 </li>
+                {% include project-photos.html folder="new-toowoomba-hospital" %}
               </ul>
               <div class="gallery-controls" hidden>
                 <button type="button" aria-label="Previous image" aria-controls="cv-hospital-slides" data-step="-1">←</button>
@@ -259,6 +266,7 @@
                       <img src="images/cv-helipad-5.jpg" width="760" height="614" alt="Additional helipad section" loading="lazy" decoding="async">
                     </a>
                   </li>
+                  {% include project-photos.html folder="port-macquarie-helipad" %}
                 </ul>
                 <div class="gallery-controls" hidden>
                   <button type="button" aria-label="Previous image" aria-controls="cv-helipad-slides" data-step="-1">←</button>
@@ -302,6 +310,7 @@
                       <img src="images/cv-moxy-6.jpg" width="760" height="608" alt="Façade section" loading="lazy" decoding="async">
                     </a>
                   </li>
+                  {% include project-photos.html folder="moxy-hotel-pitt-street" %}
                 </ul>
                 <div class="gallery-controls" hidden>
                   <button type="button" aria-label="Previous image" aria-controls="cv-moxy-slides" data-step="-1">←</button>
@@ -330,6 +339,7 @@
                       <img src="images/cv-blayney-3.jpg" width="524" height="760" alt="Wall section" loading="lazy" decoding="async">
                     </a>
                   </li>
+                  {% include project-photos.html folder="blayney-health-one" %}
                 </ul>
                 <div class="gallery-controls" hidden>
                   <button type="button" aria-label="Previous image" aria-controls="cv-blayney-slides" data-step="-1">←</button>
@@ -358,6 +368,7 @@
                       <img src="images/cv-hurlstone-3.jpg" width="760" height="547" alt="Wall section" loading="lazy" decoding="async">
                     </a>
                   </li>
+                  {% include project-photos.html folder="hurlstone-agricultural-high-school" %}
                 </ul>
                 <div class="gallery-controls" hidden>
                   <button type="button" aria-label="Previous image" aria-controls="cv-hurlstone-slides" data-step="-1">←</button>
@@ -386,6 +397,7 @@
                       <img src="images/cv-glenaeon-3.jpg" width="760" height="453" alt="Site elevations" loading="lazy" decoding="async">
                     </a>
                   </li>
+                  {% include project-photos.html folder="glenaeon" %}
                 </ul>
                 <div class="gallery-controls" hidden>
                   <button type="button" aria-label="Previous image" aria-controls="cv-glenaeon-slides" data-step="-1">←</button>
@@ -414,6 +426,7 @@
                       <img src="images/cv-grove-2.jpg" width="638" height="760" alt="Alternate restoration view" loading="lazy" decoding="async">
                     </a>
                   </li>
+                  {% include project-photos.html folder="the-grove" %}
                 </ul>
                 <div class="gallery-controls" hidden>
                   <button type="button" aria-label="Previous image" aria-controls="cv-grove-slides" data-step="-1">←</button>
