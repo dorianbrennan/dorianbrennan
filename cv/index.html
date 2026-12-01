@@ -165,28 +165,29 @@ layout: null
     .meta { color: var(--accent); }
     .credential-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-areas: "registration education" "registration practice";
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: .85rem;
-      align-items: start;
     }
-    .credential-panel { padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--line); border-radius: .85rem; }
-    .credential-registration { grid-area: registration; background: var(--panel); }
-    .credential-education { grid-area: education; }
-    .credential-practice { grid-area: practice; }
-    .credential-panel h3 { font-size: 1.15rem; }
-    .credential-panel ul { margin: .65rem 0 0; color: var(--muted); }
-    .credential-panel ul + h3 { margin-block-start: 1.15rem; }
-    .credential-records, .credential-tools { padding: 0; list-style: none; }
-    .credential-records li { display: grid; gap: .15rem; padding-block: .65rem; }
+    .credential-panel {
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: var(--panel);
+    }
+    .credential-registration { grid-row: span 2; }
+    .credential-panel h3 {
+      padding-block-end: .65rem;
+      border-block-end: 1px solid var(--line);
+      font-size: clamp(1.15rem, 2vw, 1.35rem);
+      font-weight: 700;
+    }
+    .credential-records { margin: 0; padding: 0; list-style: none; }
+    .credential-records li { display: grid; gap: .15rem; padding-block: .55rem; }
+    .credential-records li:has(span) { padding-block: .75rem; }
     .credential-records li + li { border-block-start: 1px solid var(--line); }
     .credential-records li:last-child { padding-block-end: 0; }
-    .credential-records strong { color: var(--ink); font-weight: 650; }
-    .credential-records span { font-size: .875rem; }
-    .credential-tools { display: flex; flex-wrap: wrap; gap: .4rem; }
-    .credential-tools li { padding: .25rem .65rem; border: 1px solid var(--line); border-radius: 999px; font-size: .875rem; }
-    .credential-topics { padding-inline-start: 1.1rem; }
-    .credential-topics li + li { margin-block-start: .25rem; }
+    .credential-records strong { color: var(--ink); font-weight: 600; }
+    .credential-records span { color: var(--muted); font-size: .875rem; }
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding-block: 1.4rem 2.5rem; border-top: 1px solid var(--line); }
 
     @media screen and (min-width: 761px) {
@@ -199,7 +200,8 @@ layout: null
       .top { justify-content: flex-start; }
       .project-content { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gallery" "overview" "location"; }
       .project-overview { grid-template-columns: minmax(0, 1fr); }
-      .credential-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "registration" "education" "practice"; }
+      .credential-grid { grid-template-columns: minmax(0, 1fr); }
+      .credential-registration { grid-row: auto; }
     }
 
     @media (max-width: 480px) {
@@ -220,7 +222,8 @@ layout: null
       h1 { font-size: 36pt; }
       h2 { font-size: 20pt; }
       .section { gap: .45rem; padding-block: .8rem; }
-      .credential-panel { padding: .65rem; }
+      .credential-grid { display: block; }
+      .credential-panel { margin-block-end: .45rem; padding: .65rem; }
       .project, article, .credential-panel { break-inside: avoid; }
     }
   </style>
@@ -679,33 +682,37 @@ layout: null
               <li><strong>Working with Children Check</strong><span>Service NSW · 2021–present</span></li>
             </ul>
           </div>
-          <div class="credential-panel credential-education">
+          <div class="credential-panel">
             <h3 id="education">Education</h3>
             <ul class="credential-records" role="list">
               <li><strong>Advanced Diploma of Architectural Technologies</strong><span>TAFE Sydney · 2008</span></li>
               <li><strong>Diploma of Architectural Technologies</strong><span>TAFE Sydney · 2006–2008</span></li>
             </ul>
           </div>
-          <div class="credential-panel credential-practice">
+          <div class="credential-panel">
             <h3 id="skills">Design and documentation</h3>
-            <ul class="credential-tools" role="list">
-              <li>Revit BIM</li>
-              <li>dRofus</li>
-              <li>Adobe Creative Suite</li>
-              <li>Revizto</li>
-              <li>Aconex</li>
+            <ul class="credential-records" role="list">
+              <li><strong>Revit BIM</strong></li>
+              <li><strong>dRofus</strong></li>
+              <li><strong>Adobe Creative Suite</strong></li>
+              <li><strong>Revizto</strong></li>
+              <li><strong>Aconex</strong></li>
             </ul>
+          </div>
+          <div class="credential-panel">
             <h3>Specialisation</h3>
-            <ul class="credential-topics">
-              <li>Construction Documentation &amp; Delivery</li>
-              <li>Healthcare &amp; Clinical Planning</li>
-              <li>Stakeholder Facilitation</li>
+            <ul class="credential-records" role="list">
+              <li><strong>Construction Documentation &amp; Delivery</strong></li>
+              <li><strong>Healthcare &amp; Clinical Planning</strong></li>
+              <li><strong>Stakeholder Facilitation</strong></li>
             </ul>
+          </div>
+          <div class="credential-panel">
             <h3>Compliance</h3>
-            <ul class="credential-topics">
-              <li>NCC / BCA</li>
-              <li>AusHFG / Health Planning Guidelines</li>
-              <li>Australian Standards</li>
+            <ul class="credential-records" role="list">
+              <li><strong>NCC / BCA</strong></li>
+              <li><strong>AusHFG / Health Planning Guidelines</strong></li>
+              <li><strong>Australian Standards</strong></li>
             </ul>
           </div>
         </div>
