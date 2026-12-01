@@ -1,0 +1,7 @@
+<div class="project-location">
+  <h4>Location</h4>
+  <p>{{ include.location | escape }}</p>
+  {% assign map_query = include.query | url_encode %}
+  <iframe title="Map showing {{ include.query | escape }}" data-map-src="https://maps.google.com/maps?q={{ map_query }}&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query={{ map_query }}">Open in Google Maps ↗</a>
+</div>
