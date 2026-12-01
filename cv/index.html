@@ -115,7 +115,6 @@ layout: null
     .project-location iframe { display: block; width: 100%; height: 13rem; margin-block: .5rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--paper); }
     .project-location iframe[hidden] { display: none; }
     .project-gallery { grid-area: gallery; min-width: 0; }
-    .credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
     .project-gallery ul {
       display: flex;
       list-style: none;
@@ -164,9 +163,30 @@ layout: null
     .timeline article:first-child { padding-top: .15rem; }
     .timeline p + p { margin-top: .35rem; }
     .meta { color: var(--accent); }
-    .credential-grid { margin-top: 0; }
-    .credential-grid ul { padding-left: 1.15em; margin: .5rem 0 0; color: var(--muted); }
-    .credential-grid li + li, .credential-grid ul + h3 { margin-top: .65rem; }
+    .credential-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: "registration education" "registration practice";
+      gap: .85rem;
+      align-items: start;
+    }
+    .credential-panel { padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--line); border-radius: .85rem; }
+    .credential-registration { grid-area: registration; background: var(--panel); }
+    .credential-education { grid-area: education; }
+    .credential-practice { grid-area: practice; }
+    .credential-panel h3 { font-size: 1.15rem; }
+    .credential-panel ul { margin: .65rem 0 0; color: var(--muted); }
+    .credential-panel ul + h3 { margin-block-start: 1.15rem; }
+    .credential-records, .credential-tools { padding: 0; list-style: none; }
+    .credential-records li { display: grid; gap: .15rem; padding-block: .65rem; }
+    .credential-records li + li { border-block-start: 1px solid var(--line); }
+    .credential-records li:last-child { padding-block-end: 0; }
+    .credential-records strong { color: var(--ink); font-weight: 650; }
+    .credential-records span { font-size: .875rem; }
+    .credential-tools { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .credential-tools li { padding: .25rem .65rem; border: 1px solid var(--line); border-radius: 999px; font-size: .875rem; }
+    .credential-topics { padding-inline-start: 1.1rem; }
+    .credential-topics li + li { margin-block-start: .25rem; }
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding-block: 1.4rem 2.5rem; border-top: 1px solid var(--line); }
 
     @media screen and (min-width: 761px) {
@@ -179,10 +199,11 @@ layout: null
       .top { justify-content: flex-start; }
       .project-content { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gallery" "overview" "location"; }
       .project-overview { grid-template-columns: minmax(0, 1fr); }
+      .credential-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "registration" "education" "practice"; }
     }
 
     @media (max-width: 480px) {
-      .credential-grid, .timeline article { grid-template-columns: 1fr; }
+      .timeline article { grid-template-columns: 1fr; }
     }
 
     @media print {
@@ -199,7 +220,8 @@ layout: null
       h1 { font-size: 36pt; }
       h2 { font-size: 20pt; }
       .section { gap: .45rem; padding-block: .8rem; }
-      .project, article, .credential-grid > div { break-inside: avoid; }
+      .credential-panel { padding: .65rem; }
+      .project, article, .credential-panel { break-inside: avoid; }
     }
   </style>
 </head>
@@ -647,42 +669,40 @@ layout: null
       <section class="section" id="credentials" aria-labelledby="credentials-heading">
         <h2 id="credentials-heading">Credentials</h2>
         <div class="credential-grid">
-          <div>
+          <div class="credential-panel credential-registration">
             <h3>Registration and checks</h3>
-            <ul>
-              <li>Registered Architect NSW · No. 11475<br>NSW Architects Registration Board · 2021–present</li>
-              <li>Registered Architect QLD · No. 6600<br>Board of Architects of Queensland · 2026–present</li>
-              <li>Design Practitioner NSW · No. DEP0004026<br>Design and Building Practitioner Registration — NSW · 2024–2025</li>
-              <li>White Card<br>SafeWork NSW · 2005–present</li>
-              <li>Working with Children Check<br>Service NSW · 2021–present</li>
+            <ul class="credential-records" role="list">
+              <li><strong>Registered Architect NSW · No. 11475</strong><span>NSW Architects Registration Board · 2021–present</span></li>
+              <li><strong>Registered Architect QLD · No. 6600</strong><span>Board of Architects of Queensland · 2026–present</span></li>
+              <li><strong>Design Practitioner NSW · No. DEP0004026</strong><span>Design and Building Practitioner Registration — NSW · 2024–2025</span></li>
+              <li><strong>White Card</strong><span>SafeWork NSW · 2005–present</span></li>
+              <li><strong>Working with Children Check</strong><span>Service NSW · 2021–present</span></li>
             </ul>
           </div>
-          <div>
+          <div class="credential-panel credential-education">
             <h3 id="education">Education</h3>
-            <ul>
-              <li>Advanced Diploma of Architectural Technologies<br>TAFE Sydney · 2008</li>
-              <li>Diploma of Architectural Technologies<br>TAFE Sydney · 2006–2008</li>
+            <ul class="credential-records" role="list">
+              <li><strong>Advanced Diploma of Architectural Technologies</strong><span>TAFE Sydney · 2008</span></li>
+              <li><strong>Diploma of Architectural Technologies</strong><span>TAFE Sydney · 2006–2008</span></li>
             </ul>
           </div>
-          <div>
+          <div class="credential-panel credential-practice">
             <h3 id="skills">Design and documentation</h3>
-            <ul>
+            <ul class="credential-tools" role="list">
               <li>Revit BIM</li>
               <li>dRofus</li>
               <li>Adobe Creative Suite</li>
               <li>Revizto</li>
               <li>Aconex</li>
             </ul>
-          </div>
-          <div>
             <h3>Specialisation</h3>
-            <ul>
+            <ul class="credential-topics">
               <li>Construction Documentation &amp; Delivery</li>
               <li>Healthcare &amp; Clinical Planning</li>
               <li>Stakeholder Facilitation</li>
             </ul>
             <h3>Compliance</h3>
-            <ul>
+            <ul class="credential-topics">
               <li>NCC / BCA</li>
               <li>AusHFG / Health Planning Guidelines</li>
               <li>Australian Standards</li>
