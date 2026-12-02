@@ -79,14 +79,23 @@ layout: null
     h1 { font-size: clamp(2.35rem, 6vw, 4.75rem); line-height: .98; letter-spacing: -.055em; margin-block: .6rem 1rem; }
     .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.5rem 3rem; align-items: end; }
     .role { font-size: clamp(1.15rem, 2.5vw, 1.5rem); color: var(--ink); }
+    .profile-lead { max-width: 48ch; margin-block: .7rem .85rem; color: var(--ink); font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 650; }
     .profile { max-width: 58ch; margin-top: .6rem; }
     .registration { display: grid; justify-items: start; align-content: center; gap: .3rem; padding: 1rem 1.25rem; background: var(--panel); border-left: 2px solid var(--accent); }
+    .intro-aside { display: grid; gap: .5rem; }
+    .profile-actions { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+    .profile-actions a, .profile-actions button { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font: inherit; font-size: .9rem; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+    .profile-actions button { padding: 0; background: none; border: 0; cursor: pointer; }
+    .profile-actions button[hidden] { display: none; }
+    .profile-actions :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .registration p { color: var(--ink); font-weight: 650; }
     .section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; padding-block: clamp(1.8rem, 4vw, 3rem); border-top: 1px solid var(--line); }
     #experience + #projects { border-top: 0; }
     #projects > div { min-width: 0; }
     .project-list { display: grid; gap: .7rem; }
     .project { --project-inset: clamp(.75rem, 2vw, 1.25rem); border: 1px solid var(--line); border-radius: .85rem; }
+    .project-featured { border-color: var(--accent); border-inline-start-width: 3px; }
+    .project-featured .project-summary { background: var(--panel); }
     .project[open] { border-color: var(--accent); }
     .project-summary { display: grid; grid-template-columns: clamp(3.5rem, 12vw, 8rem) minmax(0, 1fr) auto; align-items: center; gap: clamp(.65rem, 2.5vw, 1.5rem); padding: var(--project-inset); border-radius: .8rem; cursor: pointer; }
     .project-summary::-webkit-details-marker { display: none; }
@@ -94,6 +103,11 @@ layout: null
     .project-summary:hover, .project[open] .project-summary { background: var(--panel); }
     .project[open] .project-summary { border-end-start-radius: 0; border-end-end-radius: 0; }
     .project-cover { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .4rem; }
+    .project-heading { min-width: 0; overflow-wrap: anywhere; }
+    .project-role { margin-block-start: .28rem; font-size: .875rem; color: var(--muted); }
+    .project-cue { display: grid; justify-items: center; gap: .25rem; color: var(--accent); font-size: .8rem; font-weight: 650; }
+    .project-label-close, .project[open] .project-label-open { display: none; }
+    .project[open] .project-label-close { display: inline; }
     .project-title { font-size: clamp(1.2rem, 2.5vw, 1.55rem); }
     .project-title .meta { display: block; margin-block-end: .2rem; font-weight: 500; }
     .project-toggle { display: grid; place-items: center; width: clamp(1.75rem, 5vw, 2.5rem); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); }
@@ -206,17 +220,19 @@ layout: null
 
     @media (max-width: 480px) {
       .timeline article { grid-template-columns: 1fr; }
+      .project-summary { grid-template-columns: clamp(3rem, 14vw, 4.5rem) minmax(0, 1fr); }
+      .project-cue { grid-column: 2; justify-self: start; display: flex; flex-direction: row-reverse; align-items: center; gap: .35rem; }
+      .project-toggle { width: 1.25rem; }
+      .project-toggle::after { font-size: .95rem; }
     }
 
     @media print {
       :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #243e31; --line: #bbb; --panel: #fff; }
-      .top, .project-filters, .project-cover, .project-gallery, .project-location, .project-toggle, .image-viewer, footer { display: none; }
-      .project::details-content { content-visibility: visible; }
-      .project-content { display: block; border: 0; padding-block: 0 .7rem; }
+      @page { size: A4; margin: 14mm; }
+      .top, .profile-actions, .project-filters, .project-cover, .project-content, .project-cue, .image-viewer, footer { display: none !important; }
+      .project[hidden] { display: block !important; }
       .project { border: 0; }
       .project-summary { display: block; padding: .4rem 0; }
-      .project-overview { display: block; border: 0; padding: 0; }
-      .project-overview > div + div { margin-block-start: .5rem; }
       .shell { width: 100%; }
       .intro { padding-block: 0 1rem; }
       h1 { font-size: 36pt; }
@@ -247,13 +263,20 @@ layout: null
         <div class="intro-grid">
           <div>
             <p class="role">Associate — Health Architect at Jacobs</p>
+            <p class="profile-lead">Registered architect leading shell and core delivery for New Toowoomba Hospital.</p>
             <p class="profile">An accomplished Architect and Design Practitioner with over 18 years of experience, specialising in Building Information Modelling (BIM). I have led and contributed to numerous award-winning projects across Australia, delivering outcomes across a broad range of sectors including health, hospitality, integrated communities, residential, mixed-use, education, sport, public, and justice.</p>
             <p class="profile">As a project lead and BIM specialist, I bring extensive expertise across all project stages, from conceptual design through to construction. I am committed to innovation and design excellence, demonstrated through a hands-on approach to project leadership, technical coordination, and team training. My multidisciplinary skill set and depth of experience enable me to contribute effectively to complex, high-profile projects that successfully balance client objectives with community outcomes.</p>
           </div>
-          <div class="registration">
-            <p>Registered architect</p>
-            <a href="https://www.architects.nsw.gov.au/architects-register/architect/16872">New South Wales · 11475</a>
-            <a href="https://www.boaq.qld.gov.au/Web/Contact_Management/Profile.aspx?ID=105180&amp;WebsiteKey=8a232f6d-4c23-4e48-80ff-669c5b50d302">Queensland · 6600</a>
+          <div class="intro-aside">
+            <div class="registration">
+              <p>Registered architect</p>
+              <a href="https://www.architects.nsw.gov.au/architects-register/architect/16872">New South Wales · 11475</a>
+              <a href="https://www.boaq.qld.gov.au/Web/Contact_Management/Profile.aspx?ID=105180&amp;WebsiteKey=8a232f6d-4c23-4e48-80ff-669c5b50d302">Queensland · 6600</a>
+            </div>
+            <div class="profile-actions">
+              <a href="https://linkedin.com/in/dorian-brennan-54583525">LinkedIn</a>
+              <button class="print-cv" type="button" hidden>Print / save CV</button>
+            </div>
           </div>
         </div>
       </header>
@@ -291,14 +314,21 @@ layout: null
             <button type="button" data-filter="hospitality" aria-pressed="false">Hospitality</button>
           </div>
           <div class="project-list">
-            <details class="project" name="cv-projects" data-project-types="healthcare">
+            <details class="project project-featured" name="cv-projects" data-project-types="healthcare">
               <summary class="project-summary">
                 <img class="project-cover" src="images/cv-hospital.jpg" alt="" loading="lazy" decoding="async">
-                <h3 class="project-title">
-                  <span class="meta">Healthcare · Queensland</span>
-                  <span>New Toowoomba Hospital</span>
-                </h3>
-                <span class="project-toggle" aria-hidden="true"></span>
+                <div class="project-heading">
+                  <h3 class="project-title">
+                    <span class="meta">Healthcare · Queensland</span>
+                    <span>New Toowoomba Hospital</span>
+                  </h3>
+                  <p class="project-role">Architectural Lead · Shell and core · 80,000 m² hospital</p>
+                </div>
+                <span class="project-cue" aria-hidden="true">
+                  <span class="project-label-open">View project</span>
+                  <span class="project-label-close">Close project</span>
+                  <span class="project-toggle"></span>
+                </span>
               </summary>
               <div class="project-content">
                 <div class="project-overview">
@@ -343,11 +373,18 @@ layout: null
             <details class="project" name="cv-projects" data-project-types="healthcare">
               <summary class="project-summary">
                 <img class="project-cover" src="images/cv-helipad.jpg" alt="" loading="lazy" decoding="async">
-                <h3 class="project-title">
-                  <span class="meta">Healthcare · New South Wales</span>
-                  <span>Port Macquarie Helipad</span>
-                </h3>
-                <span class="project-toggle" aria-hidden="true"></span>
+                <div class="project-heading">
+                  <h3 class="project-title">
+                    <span class="meta">Healthcare · New South Wales</span>
+                    <span>Port Macquarie Helipad</span>
+                  </h3>
+                  <p class="project-role">Project Architect · Rooftop helipad above an operational emergency department</p>
+                </div>
+                <span class="project-cue" aria-hidden="true">
+                  <span class="project-label-open">View project</span>
+                  <span class="project-label-close">Close project</span>
+                  <span class="project-toggle"></span>
+                </span>
               </summary>
               <div class="project-content">
                 <div class="project-overview">
@@ -402,11 +439,18 @@ layout: null
             <details class="project" name="cv-projects" data-project-types="hospitality">
               <summary class="project-summary">
                 <img class="project-cover" src="images/cv-moxy.jpg" alt="" loading="lazy" decoding="async">
-                <h3 class="project-title">
-                  <span class="meta">Hospitality · New South Wales</span>
-                  <span>Moxy Hotel Pitt Street</span>
-                </h3>
-                <span class="project-toggle" aria-hidden="true"></span>
+                <div class="project-heading">
+                  <h3 class="project-title">
+                    <span class="meta">Hospitality · New South Wales</span>
+                    <span>Moxy Hotel Pitt Street</span>
+                  </h3>
+                  <p class="project-role">Project Architect · Design development and tender for a 35-storey hotel</p>
+                </div>
+                <span class="project-cue" aria-hidden="true">
+                  <span class="project-label-open">View project</span>
+                  <span class="project-label-close">Close project</span>
+                  <span class="project-toggle"></span>
+                </span>
               </summary>
               <div class="project-content">
                 <div class="project-overview">
@@ -465,11 +509,18 @@ layout: null
             <details class="project" name="cv-projects" data-project-types="healthcare aged-care">
               <summary class="project-summary">
                 <img class="project-cover" src="images/cv-blayney.jpg" alt="" loading="lazy" decoding="async">
-                <h3 class="project-title">
-                  <span class="meta">Health and aged care · Blayney</span>
-                  <span>Blayney Health One &amp; RAC</span>
-                </h3>
-                <span class="project-toggle" aria-hidden="true"></span>
+                <div class="project-heading">
+                  <h3 class="project-title">
+                    <span class="meta">Health and aged care · Blayney</span>
+                    <span>Blayney Health One &amp; RAC</span>
+                  </h3>
+                  <p class="project-role">Architect · Residential aged care design and tender documentation</p>
+                </div>
+                <span class="project-cue" aria-hidden="true">
+                  <span class="project-label-open">View project</span>
+                  <span class="project-label-close">Close project</span>
+                  <span class="project-toggle"></span>
+                </span>
               </summary>
               <div class="project-content">
                 <div class="project-overview">
@@ -517,11 +568,18 @@ layout: null
             <details class="project" name="cv-projects" data-project-types="education">
               <summary class="project-summary">
                 <img class="project-cover" src="images/cv-hurlstone.jpg" alt="" loading="lazy" decoding="async">
-                <h3 class="project-title">
-                  <span class="meta">Education · Glenfield</span>
-                  <span>Hurlstone Agricultural High School</span>
-                </h3>
-                <span class="project-toggle" aria-hidden="true"></span>
+                <div class="project-heading">
+                  <h3 class="project-title">
+                    <span class="meta">Education · Glenfield</span>
+                    <span>Hurlstone Agricultural High School</span>
+                  </h3>
+                  <p class="project-role">Project team · Master planning to tender for the boarding and farm upgrades</p>
+                </div>
+                <span class="project-cue" aria-hidden="true">
+                  <span class="project-label-open">View project</span>
+                  <span class="project-label-close">Close project</span>
+                  <span class="project-toggle"></span>
+                </span>
               </summary>
               <div class="project-content">
                 <div class="project-overview">
@@ -567,11 +625,18 @@ layout: null
             <details class="project" name="cv-projects" data-project-types="aged-care">
               <summary class="project-summary">
                 <img class="project-cover" src="images/cv-glenaeon.jpg" alt="" loading="lazy" decoding="async">
-                <h3 class="project-title">
-                  <span class="meta">Retirement living · Belrose</span>
-                  <span>Glenaeon</span>
-                </h3>
-                <span class="project-toggle" aria-hidden="true"></span>
+                <div class="project-heading">
+                  <h3 class="project-title">
+                    <span class="meta">Retirement living · Belrose</span>
+                    <span>Glenaeon</span>
+                  </h3>
+                  <p class="project-role">Architectural documentation · Planning, tender and construction for retirement living</p>
+                </div>
+                <span class="project-cue" aria-hidden="true">
+                  <span class="project-label-open">View project</span>
+                  <span class="project-label-close">Close project</span>
+                  <span class="project-toggle"></span>
+                </span>
               </summary>
               <div class="project-content">
                 <div class="project-overview">
@@ -619,11 +684,18 @@ layout: null
             <details class="project" name="cv-projects" data-project-types="aged-care">
               <summary class="project-summary">
                 <img class="project-cover" src="images/cv-grove.jpg" alt="" loading="lazy" decoding="async">
-                <h3 class="project-title">
-                  <span class="meta">Retirement living and aged care · Randwick</span>
-                  <span>The Grove</span>
-                </h3>
-                <span class="project-toggle" aria-hidden="true"></span>
+                <div class="project-heading">
+                  <h3 class="project-title">
+                    <span class="meta">Retirement living and aged care · Randwick</span>
+                    <span>The Grove</span>
+                  </h3>
+                  <p class="project-role">Architectural documentation · Retirement apartments and residential care</p>
+                </div>
+                <span class="project-cue" aria-hidden="true">
+                  <span class="project-label-open">View project</span>
+                  <span class="project-label-close">Close project</span>
+                  <span class="project-toggle"></span>
+                </span>
               </summary>
               <div class="project-content">
                 <div class="project-overview">
@@ -759,6 +831,10 @@ layout: null
     systemTheme.addEventListener('change', updateThemeToggle);
     updateThemeToggle();
     themeToggle.hidden = false;
+
+    const printCV = document.querySelector('.print-cv');
+    printCV.addEventListener('click', () => window.print());
+    printCV.hidden = false;
 
     const filters = document.querySelector('.project-filters');
     const projects = document.querySelectorAll('.project');
