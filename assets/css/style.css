@@ -839,6 +839,15 @@ body.page-story footer a:hover {
         font-size: 56px !important;
     }
 
+    /* Keep the compact masthead below the nav even when its height changes. */
+    .page-writing-index nav {
+        position: sticky;
+    }
+
+    .page-writing-index #main {
+        scroll-margin-top: var(--nav-height, 100px);
+    }
+
     .writing-index {
         padding-top: 24px;
     }
