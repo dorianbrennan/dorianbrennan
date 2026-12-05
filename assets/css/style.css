@@ -879,3 +879,36 @@ body.page-story footer a:hover {
         gap: 48px;
     }
 }
+
+/* Leave more reading space on wide, shallow touch displays. */
+@media screen and (orientation: landscape) and (min-width: 720px) and (max-height: 800px) and (any-pointer: coarse) {
+    body > nav {
+        position: sticky;
+    }
+
+    body > nav .container {
+        padding-top: max(4px, env(safe-area-inset-top, 0px));
+        padding-bottom: 4px;
+    }
+
+    body > nav a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding-block: 0;
+    }
+
+    body > #main.container {
+        margin-top: 12px;
+        scroll-margin-top: var(--nav-height, 53px);
+    }
+
+    .writing-index {
+        padding-top: 20px;
+    }
+
+    .writing-index .script-title {
+        font-size: clamp(48px, 6vw, 60px) !important;
+        margin-top: 0 !important;
+    }
+}

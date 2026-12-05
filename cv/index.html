@@ -226,6 +226,11 @@ layout: null
       .project-toggle::after { font-size: .95rem; }
     }
 
+    /* Match the compact navigation on wide, shallow touch displays. */
+    @media screen and (orientation: landscape) and (min-width: 720px) and (max-height: 800px) and (any-pointer: coarse) {
+      .top { padding-block: 4px; }
+    }
+
     @media print {
       :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #243e31; --line: #bbb; --panel: #fff; }
       @page { size: A4; margin: 14mm; }
