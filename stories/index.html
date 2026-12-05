@@ -3,27 +3,23 @@ layout: default
 title: Shadow Evidence
 body_class: page-story
 ---
-<section id="stories">
+<section id="stories" class="writing-index">
     <h1 class="script-title">Shadow Evidence</h1>
-    <p class="intro" style="text-align: center; margin-bottom: 0.25rem;">Stories that explore the strange and the familiar.</p>
-    <div class="title-underline">
-        <span>Stories that explore the strange and the familiar.</span>
-    </div>
-    
+    <p class="writing-intro">Stories that explore the strange and the familiar.</p>
+
     {% assign sorted_stories = site.stories | sort: "date" | reverse %}
     {% for story in sorted_stories %}
-    <div class="story-item">
-        <a class="row-link" href="{{ story.url | relative_url }}" aria-label="{{ story.title }}"></a>
+    <div class="story-item index-entry">
         <div class="story-header">
-            <h3 class="post-title story-title">
-                <a class="story-title-link" href="{{ story.url | relative_url }}">{{ story.title }}</a>
-            </h3>
-            <p class="post-date">{{ story.reading_time }}</p>
+            <h2 class="post-title story-title">
+                <a class="entry-link" href="{{ story.url | relative_url }}">{{ story.title }}</a>
+            </h2>
+            {% if story.reading_time %}<p class="post-date">{{ story.reading_time }}</p>{% endif %}
         </div>
         <div class="post-excerpt story-content">
             {{ story.excerpt }}
         </div>
-        <a href="{{ story.url | relative_url }}" class="read-more">Continue reading →</a>
+        <span class="read-more" aria-hidden="true">Continue reading →</span>
     </div>
     {% endfor %}
 </section>

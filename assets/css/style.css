@@ -52,24 +52,31 @@ body {
     line-height: 1.2 !important;
 }
 
-/* Additional specificity for blog and stories pages */
-#blog .script-title,
-#stories .script-title {
-    font-family: 'Tangerine', cursive !important;
-    font-size: 72px !important;
-    font-weight: 700 !important;
-    text-align: center !important;
+/* Shared Blog and Stories masthead */
+.writing-index .script-title {
+    font-size: clamp(36px, 11vw, 72px) !important;
+    margin-top: 2.5rem !important;
+    letter-spacing: normal !important;
 }
 
-/* Give the blog title a bit more breathing room below the fixed nav */
-#blog .script-title {
-    margin-top: 3.25rem !important;
+.writing-intro {
+    text-align: center;
+    margin: 0 auto 2rem;
 }
 
-#stories .script-title {
-    margin-top: 3.25rem !important;
-    padding-top: 0 !important;
-    line-height: 1.2 !important;
+.writing-intro::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 2px;
+    margin: 0.65rem auto 0;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+nav a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
 }
 
 /* Navigation */
@@ -462,7 +469,9 @@ body.page-about main {
 .post-title {
     font-size: 20px;
     font-weight: 400;
+    margin-top: 0;
     margin-bottom: 8px;
+    letter-spacing: normal;
 }
 
 .post-title a {
@@ -488,27 +497,43 @@ body.page-about main {
     font-size: 15px;
 }
 
+/* Blog previews and single-link index entries */
+#blog .post-image img {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin: 1rem 0;
+    border-radius: 4px;
+}
+
+.index-entry .entry-link {
+    position: static;
+}
+
+.index-entry .read-more {
+    pointer-events: none;
+}
+
+.index-entry .entry-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+}
+
+.index-entry .entry-link:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.index-entry:hover .entry-link,
+.index-entry .entry-link:focus-visible,
+#stories .index-entry:hover .read-more {
+    color: var(--accent-hover);
+}
+
 /* Stories */
-#stories .intro {
-    margin-bottom: 32px;
-    font-size: inherit;
-    line-height: inherit;
-}
-
-#stories .title-underline {
-    width: fit-content;
-    margin: 0 auto 2rem auto;
-    border-bottom: 2px solid #7fa8c9;
-    border-radius: 2px;
-    font-size: 18px;
-    line-height: 1.8;
-}
-
-#stories .title-underline span {
-    visibility: hidden;
-    line-height: 1;
-}
-
 #stories .story-item {
     padding: 8px 0;
     border-bottom: 1px solid var(--border);
@@ -535,25 +560,6 @@ body.page-about main {
     margin-bottom: 8px;
     letter-spacing: normal;
     transition: color 0.2s;
-}
-
-#stories .story-title-link {
-    color: inherit;
-    text-decoration: none;
-    position: relative;
-    z-index: 2;
-}
-
-#stories .story-title-link:hover,
-#stories .story-title-link:focus-visible {
-    color: #6a96b8;
-}
-
-#stories .story-item:hover .story-title,
-#stories .story-item:focus-within .story-title,
-#stories .story-item .row-link:hover ~ .story-header .story-title,
-#stories .story-item .row-link:focus-visible ~ .story-header .story-title {
-    color: #6a96b8;
 }
 
 #stories .story-content {
@@ -750,44 +756,21 @@ body.page-story footer a:hover {
     color: #6a96b8;
 }
 
-/* Stories index: blue hover for links */
-body.page-story #stories a:hover {
-    color: #6a96b8;
-}
-
-/* Story-specific accent color override */
+/* Story links retain their blue accent with separate light/dark text colours. */
+#stories,
 .story-full {
-    --accent: #7fa8c9;
-    --accent-hover: #6a96b8;
+    --accent: #35658a;
+    --accent-hover: #244e70;
 }
 
-.story-item {
-    --accent: #7fa8c9;
-    --accent-hover: #6a96b8;
+[data-theme="dark"] #stories,
+[data-theme="dark"] .story-full {
+    --accent: #9fc4e0;
+    --accent-hover: #c4dff1;
 }
 
-/* Apply story accent to all story page elements */
-.story-full .post-header .post-date,
-.story-full a.link,
-.story-full-content a,
-.story-full .read-more,
-.story-item .read-more {
-    color: #7fa8c9;
-}
-
-.story-full a.link:hover,
-.story-full-content a:hover,
-.story-full .read-more:hover,
-.story-item .read-more:hover {
-    color: #6a96b8;
-}
-
-.story-full-content a {
-    border-bottom-color: #7fa8c9;
-}
-
-.story-full-content a:hover {
-    border-bottom-color: #6a96b8;
+.story-full .post-header .post-date {
+    color: var(--accent);
 }
 
 /* Story blockquotes with blue accent */
@@ -854,6 +837,19 @@ body.page-story #stories a:hover {
 
     .script-title {
         font-size: 56px !important;
+    }
+
+    .writing-index {
+        padding-top: 24px;
+    }
+
+    .writing-index .script-title {
+        font-size: clamp(36px, 11vw, 62px) !important;
+        margin-top: 0.5rem !important;
+    }
+
+    .writing-intro {
+        margin-bottom: 1.25rem;
     }
 
     .home-header {

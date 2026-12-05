@@ -1,0 +1,86 @@
+{
+  "/assets/images/blog/2026-05-07-Cocodona250.jpeg": {
+    "400": {
+      "url": "/assets/images/blog/previews/2026-05-07-Cocodona250-400.jpg",
+      "width": 400,
+      "height": 331
+    },
+    "800": {
+      "url": "/assets/images/blog/previews/2026-05-07-Cocodona250-800.jpg",
+      "width": 800,
+      "height": 662
+    }
+  },
+  "/assets/images/blog/2026-07-08-UTA22.jpeg": {
+    "400": {
+      "url": "/assets/images/blog/previews/2026-07-08-UTA22-400.jpg",
+      "width": 400,
+      "height": 274
+    },
+    "800": {
+      "url": "/assets/images/blog/previews/2026-07-08-UTA22-800.jpg",
+      "width": 800,
+      "height": 548
+    }
+  },
+  "/assets/images/blog/Books-2025.jpeg": {
+    "400": {
+      "url": "/assets/images/blog/previews/Books-2025-400.jpg",
+      "width": 400,
+      "height": 400
+    },
+    "800": {
+      "url": "/assets/images/blog/previews/Books-2025-800.jpg",
+      "width": 800,
+      "height": 800
+    }
+  },
+  "/assets/images/blog/Clips.jpeg": {
+    "400": {
+      "url": "/assets/images/blog/previews/Clips-400.jpg",
+      "width": 400,
+      "height": 223
+    },
+    "800": {
+      "url": "/assets/images/blog/previews/Clips-800.jpg",
+      "width": 800,
+      "height": 447
+    }
+  },
+  "/assets/images/blog/NASA-Spell.jpeg": {
+    "400": {
+      "url": "/assets/images/blog/previews/NASA-Spell-400.jpg",
+      "width": 400,
+      "height": 148
+    },
+    "800": {
+      "url": "/assets/images/blog/previews/NASA-Spell-800.jpg",
+      "width": 800,
+      "height": 296
+    }
+  },
+  "/assets/images/blog/Pyramids.jpeg": {
+    "400": {
+      "url": "/assets/images/blog/previews/Pyramids-400.jpg",
+      "width": 400,
+      "height": 268
+    },
+    "800": {
+      "url": "/assets/images/blog/previews/Pyramids-800.jpg",
+      "width": 800,
+      "height": 536
+    }
+  },
+  "/assets/images/blog/Yosemite-Valley.jpeg": {
+    "400": {
+      "url": "/assets/images/blog/previews/Yosemite-Valley-400.jpg",
+      "width": 400,
+      "height": 222
+    },
+    "800": {
+      "url": "/assets/images/blog/previews/Yosemite-Valley-800.jpg",
+      "width": 800,
+      "height": 444
+    }
+  }
+}

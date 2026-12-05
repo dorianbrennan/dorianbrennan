@@ -39,8 +39,8 @@
         <div class="container">
             <ul>
                 <li><a href="{{ '/' | relative_url }}">Home</a></li>
-                <li><a href="{{ '/blog/' | relative_url }}">Blog</a></li>
-                <li><a href="{{ '/stories/' | relative_url }}">Stories</a></li>
+                <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% elsif page.collection == 'posts' %} aria-current="location"{% endif %}>Blog</a></li>
+                <li><a href="{{ '/stories/' | relative_url }}"{% if page.url == '/stories/' %} aria-current="page"{% elsif page.collection == 'stories' %} aria-current="location"{% endif %}>Stories</a></li>
                 <li><a href="{{ '/about/' | relative_url }}">About</a></li>
             </ul>
             <button class="theme-toggle" id="themeToggle">◐</button>
