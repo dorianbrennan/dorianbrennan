@@ -887,7 +887,8 @@ body.page-story footer a:hover {
     }
 
     body > nav .container {
-        padding-top: max(4px, env(safe-area-inset-top, 0px));
+        /* In a browser tab the viewport already starts below browser chrome. */
+        padding-top: 4px;
         padding-bottom: 4px;
     }
 
@@ -910,5 +911,12 @@ body.page-story footer a:hover {
     .writing-index .script-title {
         font-size: clamp(48px, 6vw, 60px) !important;
         margin-top: 0 !important;
+    }
+}
+
+/* Keep the system inset when the site is opened without browser chrome. */
+@media screen and (orientation: landscape) and (min-width: 720px) and (max-height: 800px) and (any-pointer: coarse) and ((display-mode: standalone) or (display-mode: fullscreen)) {
+    body > nav .container {
+        padding-top: max(4px, env(safe-area-inset-top, 0px));
     }
 }
