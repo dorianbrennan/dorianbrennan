@@ -4,6 +4,7 @@ description: Architect, writer, thinker, and creator.
 url: "https://dorianbrennan.com"
 baseurl: ""
 timezone: Australia/Sydney
+share_image: "/assets/images/site-share.jpg"
 
 # Author info
 author:
@@ -28,6 +29,7 @@ exclude:
   - LICENSE
   - node_modules
   - vendor
+  - scripts
 
 # Collections
 collections:

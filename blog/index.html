@@ -18,7 +18,7 @@ body_class: page-writing-index
                 {% assign previews = site.data.blog_previews[post.image] %}
                 {% if previews %}
                 <img src="{{ previews['400'].url | relative_url }}"
-                     srcset="{{ previews['400'].url | relative_url }} 400w, {{ previews['800'].url | relative_url }} 800w"
+                     {% if previews['800'] %}srcset="{{ previews['400'].url | relative_url }} {{ previews['400'].width }}w, {{ previews['800'].url | relative_url }} {{ previews['800'].width }}w"{% endif %}
                      sizes="(max-width: 448px) calc(100vw - 48px), 400px"
                      width="{{ previews['400'].width }}" height="{{ previews['400'].height }}"
                      alt="{{ post.image_alt | default: '' | escape }}" decoding="async"{% unless forloop.first %} loading="lazy"{% endunless %}>

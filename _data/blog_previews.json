@@ -9,7 +9,8 @@
       "url": "/assets/images/blog/previews/2026-05-07-Cocodona250-800.jpg",
       "width": 800,
       "height": 662
-    }
+    },
+    "source_sha256": "58790dd5711935bed61a3895e5f1d1d4c4ccc9832cac8b7c7dd29c2dd64fe9f0"
   },
   "/assets/images/blog/2026-07-08-UTA22.jpeg": {
     "400": {
@@ -21,7 +22,34 @@
       "url": "/assets/images/blog/previews/2026-07-08-UTA22-800.jpg",
       "width": 800,
       "height": 548
-    }
+    },
+    "source_sha256": "0493ea1e9e37500e8fec512ab51e71b91b664fdf7750c8fb9789f03e16518794"
+  },
+  "/assets/images/blog/2026-12-06-Books.jpeg": {
+    "400": {
+      "url": "/assets/images/blog/previews/43e906d152557e26-400.jpg",
+      "width": 400,
+      "height": 400
+    },
+    "800": {
+      "url": "/assets/images/blog/previews/43e906d152557e26-800.jpg",
+      "width": 800,
+      "height": 800
+    },
+    "source_sha256": "d279339b57163b96c9c6497e489d8f588938ce638093fb01e40a07db18815701"
+  },
+  "/assets/images/blog/2026-12-06-Gather-1.jpeg": {
+    "400": {
+      "url": "/assets/images/blog/previews/3d9c223be9f2c857-400.jpg",
+      "width": 400,
+      "height": 281
+    },
+    "800": {
+      "url": "/assets/images/blog/previews/3d9c223be9f2c857-800.jpg",
+      "width": 800,
+      "height": 563
+    },
+    "source_sha256": "d1a65f2d4cf93d9bb3e7829505216e2e69bf2d8e5cf860654897c4b2d79cca53"
   },
   "/assets/images/blog/Books-2025.jpeg": {
     "400": {
@@ -33,7 +61,8 @@
       "url": "/assets/images/blog/previews/Books-2025-800.jpg",
       "width": 800,
       "height": 800
-    }
+    },
+    "source_sha256": "9a6b57e5e6e74f38600f1fa04891f38eb27c6bff34211495f5ae13a5a50cdf92"
   },
   "/assets/images/blog/Clips.jpeg": {
     "400": {
@@ -45,7 +74,8 @@
       "url": "/assets/images/blog/previews/Clips-800.jpg",
       "width": 800,
       "height": 447
-    }
+    },
+    "source_sha256": "a403788766d46d0013707015e6daa6c1a7358fdc515ea3964899302ce829e83f"
   },
   "/assets/images/blog/NASA-Spell.jpeg": {
     "400": {
@@ -57,7 +87,8 @@
       "url": "/assets/images/blog/previews/NASA-Spell-800.jpg",
       "width": 800,
       "height": 296
-    }
+    },
+    "source_sha256": "5de55cf3cc3359edb3a908f825a0e66fd1ff608258042080bcfb415df0598abf"
   },
   "/assets/images/blog/Pyramids.jpeg": {
     "400": {
@@ -69,7 +100,8 @@
       "url": "/assets/images/blog/previews/Pyramids-800.jpg",
       "width": 800,
       "height": 536
-    }
+    },
+    "source_sha256": "a27802644ac552a627c870be87afe478f7398807d9da592ab677db9aafefc1a4"
   },
   "/assets/images/blog/Yosemite-Valley.jpeg": {
     "400": {
@@ -81,6 +113,7 @@
       "url": "/assets/images/blog/previews/Yosemite-Valley-800.jpg",
       "width": 800,
       "height": 444
-    }
+    },
+    "source_sha256": "52f14857210c525ff8fe27a19f375424cd7eb6745a1a9208c68b9081f29eca0c"
   }
 }

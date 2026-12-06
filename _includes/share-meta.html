@@ -1,0 +1,45 @@
+{% assign share_title = page.title | default: site.title %}
+{% assign share_description = page.description | default: page.excerpt | default: site.description | markdownify | strip_html | normalize_whitespace | truncate: 200 %}
+{% assign share_type = 'website' %}
+{% if page.collection == 'posts' or page.collection == 'stories' %}
+    {% assign share_type = 'article' %}
+{% endif %}
+{% assign share_url = page.url | replace: 'index.html', '' | absolute_url %}
+{% assign share_image = page.share_image | default: page.image %}
+{% assign share_alt = page.share_image_alt | default: page.image_alt | default: share_title %}
+{% if share_image and share_image == page.image %}
+    {% assign share_previews = site.data.blog_previews[page.image] %}
+    {% assign optimized_cover = share_previews['800'] %}
+    {% if optimized_cover.url contains '.jpg' %}
+        {% assign share_image = optimized_cover.url %}
+    {% endif %}
+{% endif %}
+{% assign initial_image_character = share_image | slice: 0 %}
+{% if initial_image_character == '/' %}
+    {% assign local_cover = site.static_files | where: 'path', share_image | first %}
+    {% if local_cover == nil and page.collection == 'stories' %}
+        {% assign story_basename = share_image | split: '/' | last %}
+        {% assign story_cover_path = '/assets/images/story/' | append: story_basename %}
+        {% assign local_cover = site.static_files | where: 'path', story_cover_path | first %}
+    {% endif %}
+    {% assign share_image = local_cover.path %}
+{% endif %}
+{% unless share_image %}
+    {% assign share_image = site.share_image %}
+    {% assign share_alt = site.title %}
+{% endunless %}
+{% assign share_image_url = share_image | absolute_url %}
+<meta name="description" content="{{ share_description | escape }}">
+<link rel="canonical" href="{{ share_url | escape }}">
+<meta property="og:type" content="{{ share_type }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ share_title | escape }}">
+<meta property="og:description" content="{{ share_description | escape }}">
+<meta property="og:url" content="{{ share_url | escape }}">
+<meta property="og:image" content="{{ share_image_url | escape }}">
+<meta property="og:image:alt" content="{{ share_alt | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ share_title | escape }}">
+<meta name="twitter:description" content="{{ share_description | escape }}">
+<meta name="twitter:image" content="{{ share_image_url | escape }}">
+<meta name="twitter:image:alt" content="{{ share_alt | escape }}">
