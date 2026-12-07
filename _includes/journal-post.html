@@ -1,0 +1,16 @@
+{% assign item = include.item %}
+<article class="journal-post" aria-labelledby="journal-title-{{ item.url | slugify }}">
+    <time class="eyebrow" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %B %Y' }}</time>
+    <h2 id="journal-title-{{ item.url | slugify }}">{{ item.title | escape }}</h2>
+    {% assign body = item.content %}
+    {% if item.image %}
+        {% assign sizes = site.data.blog_previews[item.image] %}
+        {% if sizes['400'] %}
+            {% capture original %}<img src="{{ item.image | relative_url }}"{% endcapture %}
+            {% capture responsive %}<img src="{{ sizes['400'].url | relative_url }}" {% if sizes['800'] %}srcset="{{ sizes['400'].url | relative_url }} {{ sizes['400'].width }}w, {{ sizes['800'].url | relative_url }} {{ sizes['800'].width }}w" sizes="(max-width: 660px) 30vw, 234px" {% endif %}width="{{ sizes['400'].width }}" height="{{ sizes['400'].height }}"{% endcapture %}
+            {% assign body = body | replace_first: original, responsive %}
+        {% endif %}
+    {% endif %}
+    <div class="journal-content">{{ body | replace: '<img ', '<img loading="lazy" decoding="async" ' }}</div>
+    <a class="editorial-link journal-permalink" href="{{ item.url | relative_url }}" aria-label="Permalink for {{ item.title | escape }}">Permalink</a>
+</article>

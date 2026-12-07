@@ -14,7 +14,7 @@
         // Create a fresh meta tag
         const metaThemeColor = document.createElement('meta');
         metaThemeColor.setAttribute('name', 'theme-color');
-        metaThemeColor.setAttribute('content', theme === 'dark' ? '#13151a' : '#ffffff');
+        metaThemeColor.setAttribute('content', theme === 'dark' ? '#141f30' : '#f5f7fb');
         document.head.appendChild(metaThemeColor);
     }
     

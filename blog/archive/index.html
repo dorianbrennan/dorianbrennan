@@ -1,0 +1,17 @@
+---
+layout: default
+title: Blog archive
+body_class: page-journal
+---
+<section class="journal" aria-labelledby="archive-title">
+    <header class="journal-header">
+        <p class="eyebrow">The Considered Frame</p>
+        <h1 id="archive-title">Post archive</h1>
+        <div class="journal-tools"><a class="editorial-link" href="{{ '/blog/' | relative_url }}">Back to the blog</a><a class="editorial-link" href="{{ '/feed.xml' | relative_url }}">RSS</a></div>
+    </header>
+    <ul class="journal-archive">
+        {% for post in site.posts %}
+        <li><a href="{{ post.url | relative_url }}"><span>{{ post.title | escape }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time></a></li>
+        {% endfor %}
+    </ul>
+</section>

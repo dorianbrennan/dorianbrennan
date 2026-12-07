@@ -1,40 +1,32 @@
 ---
 layout: default
 title: The Considered Frame
-body_class: page-writing-index
+body_class: page-journal
 ---
-<section id="blog" class="writing-index">
-    <h1 class="script-title">The Considered Frame</h1>
-    <p class="writing-intro">Essays and thoughts on technology, writing, and life.</p>
-
-    <ul class="post-list">
-        {% for post in site.posts %}
-        <li class="post-item index-entry" style="border-bottom-color: rgba(45, 122, 95, 0.2);">
-            <h2 class="post-title"><a class="entry-link" href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-            <div class="post-date" style="color: var(--accent);">{{ post.date | date: "%B %d, %Y" }}</div>
-            
-            {% if post.image %}
-            <div class="post-image">
-                {% assign previews = site.data.blog_previews[post.image] %}
-                {% if previews %}
-                <img src="{{ previews['400'].url | relative_url }}"
-                     {% if previews['800'] %}srcset="{{ previews['400'].url | relative_url }} {{ previews['400'].width }}w, {{ previews['800'].url | relative_url }} {{ previews['800'].width }}w"{% endif %}
-                     sizes="(max-width: 448px) calc(100vw - 48px), 400px"
-                     width="{{ previews['400'].width }}" height="{{ previews['400'].height }}"
-                     alt="{{ post.image_alt | default: '' | escape }}" decoding="async"{% unless forloop.first %} loading="lazy"{% endunless %}>
-                {% else %}
-                <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: '' | escape }}"
-                     decoding="async"{% unless forloop.first %} loading="lazy"{% endunless %}>
-                {% endif %}
-            </div>
-            {% endif %}
-            
-            <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 75 }}</p>
-        </li>
+<section class="journal" aria-labelledby="journal-title">
+    <header class="journal-header">
+        <p class="eyebrow">The blog</p>
+        <h1 id="journal-title">The Considered Frame</h1>
+        <p class="editorial-intro">Notes on architecture, technology, books and whatever else catches my eye.</p>
+        <div class="journal-tools">
+            <a class="editorial-link" href="{{ '/blog/archive/' | relative_url }}">Post archive</a>
+            <a class="editorial-link" href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        </div>
+    </header>
+    <div id="journal-feed">
+        {% for post in site.posts limit:3 %}
+            {% include journal-post.html item=post %}
         {% endfor %}
-    </ul>
-    
-    <div style="margin-top: 3rem; text-align: center;">
-        <a href="{{ '/feed.xml' | relative_url }}" class="link">RSS Feed</a>
     </div>
+    {% if site.posts.size > 3 %}
+    <div class="journal-more">
+        <button class="journal-more-button" type="button" aria-controls="journal-feed" hidden>Load older posts</button>
+        <span class="visually-hidden" id="journal-status" role="status" aria-live="polite"></span>
+        <noscript><a class="editorial-link" href="{{ '/blog/archive/' | relative_url }}">Browse older posts</a></noscript>
+    </div>
+    {% for post in site.posts offset:3 %}
+        <template data-journal-post>{% include journal-post.html item=post %}</template>
+    {% endfor %}
+    <script src="{{ '/assets/js/journal.js' | relative_url }}" defer></script>
+    {% endif %}
 </section>

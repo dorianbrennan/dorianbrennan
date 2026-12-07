@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,7 @@
             const stored = localStorage.getItem('theme');
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
             const theme = stored || (prefersDark ? 'dark' : 'light');
-            const color = theme === 'dark' ? '#13151a' : '#ffffff';
+            const color = theme === 'dark' ? '#141f30' : '#f5f7fb';
             
             // Set theme immediately
             document.documentElement.setAttribute('data-theme', theme);
@@ -32,19 +32,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}">
 </head>
 {% assign body_class = page.body_class | default: layout.body_class %}
 <body{% if body_class %} class="{{ body_class }}"{% endif %}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <nav>
+    <nav class="site-nav" aria-label="Main navigation">
         <div class="container">
+            <a class="site-name" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.author.name | escape }}</a>
             <ul>
-                <li><a href="{{ '/' | relative_url }}">Home</a></li>
-                <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% elsif page.collection == 'posts' %} aria-current="location"{% endif %}>Blog</a></li>
+                <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% elsif page.collection == 'posts' or page.url == '/blog/archive/' %} aria-current="location"{% endif %}>Blog</a></li>
                 <li><a href="{{ '/stories/' | relative_url }}"{% if page.url == '/stories/' %} aria-current="page"{% elsif page.collection == 'stories' %} aria-current="location"{% endif %}>Stories</a></li>
-                <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+                <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
             </ul>
-            <button class="theme-toggle" id="themeToggle">◐</button>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light or dark mode">◐</button>
         </div>
     </nav>
     <main class="container" id="main">

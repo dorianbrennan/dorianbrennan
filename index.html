@@ -2,60 +2,55 @@
 layout: default
 body_class: page-home
 ---
-<section id="home">
-    <div class="home-header">
-        <div class="home-text">
-            <h1>Hello, I'm {{ site.author.name }}</h1>
-            <div class="intro">
-                <p>{{ site.author.bio }}</p>
-            </div>
+<section class="editorial-home" aria-labelledby="home-title">
+    <div class="editorial-hero">
+        <div>
+            <p class="eyebrow">Architect · Photographer · Writer</p>
+            <h1 id="home-title">{{ site.author.name | escape }}</h1>
+            <p class="editorial-intro">I’m an architect in Sydney. I write about design, technology, photography, books and the ideas that connect them.</p>
         </div>
-        <div class="home-photo">
-            <img id="profilePhoto" 
-                 src="{{ '/assets/images/photo-light.jpg' | relative_url }}" 
-                 data-light="{{ '/assets/images/photo-light.jpg' | relative_url }}"
-                 data-dark="{{ '/assets/images/photo-dark.jpg' | relative_url }}"
-                 alt="{{ site.author.name }}"
-                 loading="lazy">
-        </div>
+        <img class="editorial-portrait" id="profilePhoto"
+             src="{{ '/assets/images/photo-light.jpg' | relative_url }}"
+             data-light="{{ '/assets/images/photo-light.jpg' | relative_url }}"
+             data-dark="{{ '/assets/images/photo-dark.jpg' | relative_url }}"
+             alt="{{ site.author.name | escape }}" width="164" height="144" decoding="async">
     </div>
-
-    <div class="home-columns">
-        <div class="home-column">
-            <h2>Recent Writing</h2>
-            {% if site.posts.size > 0 %}
-                {% for post in site.posts limit:3 %}
-                <div class="home-post-item">
-                    <a class="row-link" href="{{ post.url | relative_url }}" aria-label="{{ post.title }}"></a>
-                    <div class="home-post-title">
-                        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-                    </div>
-                    <div class="home-post-date">{{ post.date | date: "%B %d, %Y" }}</div>
+    <div class="editorial-columns">
+        <section class="editorial-section" aria-labelledby="home-blog">
+            <div class="editorial-section-heading">
+                <h2 id="home-blog">From the blog</h2><a class="editorial-link" href="{{ '/blog/' | relative_url }}">All posts</a>
+            </div>
+            {% assign latest = site.posts.first %}
+            {% if latest %}
+            {% assign display_cover = site.data.blog_previews[latest.image]['400'] %}
+            <a class="editorial-feature{% if latest.image %} has-cover{% endif %}" href="{{ latest.url | relative_url }}">
+                {% if latest.image %}
+                <img src="{{ display_cover.url | default: latest.image | relative_url }}" alt="" width="120" height="120" loading="lazy" decoding="async">
+                {% endif %}
+                <div>
+                    <p class="eyebrow">{{ latest.date | date: '%B %Y' }}</p>
+                    <h3>{{ latest.title | escape }}</h3>
+                    <p class="editorial-summary">{{ latest.excerpt | strip_html | truncatewords: 15 }}</p>
                 </div>
-                {% endfor %}
-            {% else %}
-                <p class="no-content">No posts yet. Check back soon!</p>
+            </a>
             {% endif %}
-        </div>
-
-        <div class="home-column">
-            <h2>Recent Stories</h2>
-            {% assign recent_stories = site.stories | sort: "date" | reverse %}
-            {% if site.stories.size > 0 %}
-                {% for story in recent_stories limit:3 %}
-                <div class="home-post-item">
-                    <a class="row-link" href="{{ story.url | relative_url }}" aria-label="{{ story.title }}"></a>
-                    <div class="home-post-title">
-                        <a href="{{ story.url | relative_url }}">{{ story.title }}</a>
-                    </div>
-                    <div class="home-post-date">
-                        {{ story.date | date: "%B %d, %Y" }}{% if story.reading_time %} · {{ story.reading_time }}{% endif %}
-                    </div>
-                </div>
+            <div class="editorial-rows">
+                {% for post in site.posts offset:1 limit:2 %}
+                <a href="{{ post.url | relative_url }}"><h3>{{ post.title | escape }}</h3><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time></a>
                 {% endfor %}
-            {% else %}
-                <p class="no-content">No stories yet. Check back soon!</p>
-            {% endif %}
-        </div>
+            </div>
+        </section>
+        <section class="editorial-section" aria-labelledby="home-stories">
+            <div class="editorial-section-heading">
+                <h2 id="home-stories">Short fiction</h2><a class="editorial-link" href="{{ '/stories/' | relative_url }}">All stories</a>
+            </div>
+            <div class="editorial-rows">
+                {% assign latest_stories = site.stories | sort: 'date' | reverse %}
+                {% for story in latest_stories limit:3 %}
+                <a href="{{ story.url | relative_url }}"><h3>{{ story.title | escape }}</h3><time datetime="{{ story.date | date: '%Y-%m-%d' }}">{{ story.date | date: '%B %Y' }}{% if story.reading_time %} · {{ story.reading_time | escape }}{% endif %}</time></a>
+                {% endfor %}
+            </div>
+            <p class="editorial-cv">Looking for my architecture work? <a class="editorial-link" href="{{ '/cv/' | relative_url }}">View CV</a></p>
+        </section>
     </div>
 </section>
