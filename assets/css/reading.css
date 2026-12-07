@@ -88,3 +88,32 @@ body.page-about > #main.container { padding-top: 0; }
     :root { --reading-title: clamp(30px, 5.3vw, 52px); }
     .reading-header h1, #about .reading-header h1 { margin-bottom: 5px; }
 }
+
+/* A wide touch viewport can be a short, unfolded phone rather than a desktop. */
+@media screen and (orientation: landscape) and (min-width: 720px) and (max-height: 800px) and (any-pointer: coarse) {
+    :root {
+        --reading-title: clamp(34px, 4.65vw, 49px);
+        --reading-heading: clamp(27px, 3.65vw, 37px);
+        --reading-text: 17px;
+    }
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+    .page-home .editorial-home .editorial-hero {
+        min-height: 0;
+        padding-block: 18px;
+    }
+    .page-home .editorial-home .editorial-hero h1 {
+        font-size: clamp(39px, 5.25vw, 54px);
+    }
+    .editorial-home .editorial-intro {
+        font-size: 17px;
+    }
+    .journal-header {
+        padding-block: 14px;
+    }
+    .journal-post {
+        padding-block: 17px 23px;
+    }
+}
