@@ -7,10 +7,10 @@
         {% assign sizes = site.data.blog_previews[item.image] %}
         {% if sizes['400'] %}
             {% capture original %}<img src="{{ item.image | relative_url }}"{% endcapture %}
-            {% capture responsive %}<img src="{{ sizes['400'].url | relative_url }}" {% if sizes['800'] %}srcset="{{ sizes['400'].url | relative_url }} {{ sizes['400'].width }}w, {{ sizes['800'].url | relative_url }} {{ sizes['800'].width }}w" sizes="(max-width: 660px) 30vw, 234px" {% endif %}width="{{ sizes['400'].width }}" height="{{ sizes['400'].height }}"{% endcapture %}
+            {% capture responsive %}<img src="{{ sizes['400'].url | relative_url }}" {% if sizes['800'] %}srcset="{{ sizes['400'].url | relative_url }} {{ sizes['400'].width }}w, {{ sizes['800'].url | relative_url }} {{ sizes['800'].width }}w" sizes="(max-width: 325px) 156px, (max-width: 660px) 49vw, 234px" {% endif %}width="{{ sizes['400'].width }}" height="{{ sizes['400'].height }}"{% endcapture %}
             {% assign body = body | replace_first: original, responsive %}
         {% endif %}
     {% endif %}
-    <div class="journal-content">{{ body | replace: '<img ', '<img loading="lazy" decoding="async" ' }}</div>
+    <div class="journal-content reading-copy">{{ body | replace: '<img ', '<img loading="lazy" decoding="async" ' }}</div>
     <a class="editorial-link journal-permalink" href="{{ item.url | relative_url }}" aria-label="Permalink for {{ item.title | escape }}">Permalink</a>
 </article>

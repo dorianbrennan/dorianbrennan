@@ -4,10 +4,15 @@ title: About
 body_class: page-about
 ---
 
-<section id="about">
-    <h1>About</h1>
-    
-    <div class="intro">
+<section id="about" class="reading-page" aria-labelledby="about-title">
+    <header class="journal-header reading-header about-heading">
+        <div>
+            <p class="eyebrow">{{ site.author.name | escape }}</p>
+            <h1 id="about-title">About</h1>
+        </div>
+        {% include editorial-portrait.html %}
+    </header>
+    <div class="reading-copy about-copy">
         <p>I'm an <a href="https://www.architects.nsw.gov.au/architects-register/architect/16872" class="link">architect</a>, photographer, and writer exploring how design shapes the way we experience the world.</p>
         
         <p>This site is a space for testing ideas, collecting images, and letting thoughts unfold. I write about architecture and space, technology, photography, and the books that influence how we think.</p>

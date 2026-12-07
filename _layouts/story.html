@@ -1,21 +1,21 @@
 ---
 layout: default
-body_class: page-story
+body_class: page-story page-reading
 ---
-<article class="story-full">
-    <header class="post-header">
+<article class="story-full reading-page">
+    <header class="journal-header reading-header">
         <h1>{{ page.title }}</h1>
         {% if page.date %}
-        <p class="post-date" style="font-size: 0.9em; margin-top: 0.5em;">
+        <p class="eyebrow">
             Published: {{ page.date | date: "%B %-d, %Y" }}
         </p>
         {% endif %}
         {% if page.reading_time %}
-        <p class="post-date">{{ page.reading_time }}</p>
+        <p class="eyebrow">{{ page.reading_time }}</p>
         {% endif %}
     </header>
     
-    <div class="story-full-content">
+    <div class="story-full-content reading-copy">
         {{ content }}
     </div>
     <div class="back-link">

@@ -9,11 +9,7 @@ body_class: page-home
             <h1 id="home-title">{{ site.author.name | escape }}</h1>
             <p class="editorial-intro">I’m an architect in Sydney. I write about design, technology, photography, books and the ideas that connect them.</p>
         </div>
-        <img class="editorial-portrait" id="profilePhoto"
-             src="{{ '/assets/images/photo-light.jpg' | relative_url }}"
-             data-light="{{ '/assets/images/photo-light.jpg' | relative_url }}"
-             data-dark="{{ '/assets/images/photo-dark.jpg' | relative_url }}"
-             alt="{{ site.author.name | escape }}" width="164" height="144" decoding="async">
+        {% include editorial-portrait.html %}
     </div>
     <div class="editorial-columns">
         <section class="editorial-section" aria-labelledby="home-blog">
