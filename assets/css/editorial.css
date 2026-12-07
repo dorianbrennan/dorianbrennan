@@ -137,8 +137,6 @@ html[data-theme="dark"] body .story-full-content blockquote { background-color: 
 .editorial-rows h3 { font-size: 16px; font-weight: 600; line-height: 1.25; margin: 0; }
 .editorial-rows time, .journal-archive time { color: var(--text-secondary); font-size: 13px; }
 .editorial-rows a:hover h3, .editorial-feature:hover h3, .journal-archive a:hover span { text-decoration: underline; text-underline-offset: .22em; }
-.editorial-cv { border-top: 1px solid var(--border); margin: 6px 0 0; padding-top: 12px; font-size: 14px; }
-.editorial-cv a { margin-inline-start: .3em; }
 
 .journal-header { padding: 32px 0 24px; border-bottom: 1px solid var(--border); }
 .journal-header h1 { font-size: clamp(39px, 7vw, 76px); margin-bottom: 10px; }
