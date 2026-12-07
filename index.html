@@ -26,7 +26,9 @@ body_class: page-home
                 <div>
                     <p class="eyebrow">{{ latest.date | date: '%B %Y' }}</p>
                     <h3>{{ latest.title | escape }}</h3>
-                    <p class="editorial-summary">{{ latest.excerpt | strip_html | truncatewords: 15 }}</p>
+                    {% if latest.home_summary %}
+                    <p class="editorial-summary">{{ latest.home_summary | escape }}</p>
+                    {% endif %}
                 </div>
             </a>
             {% endif %}

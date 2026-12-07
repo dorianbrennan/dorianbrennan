@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}">
+    {% if page.body_class == 'page-home' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">{% endif %}
 </head>
 {% assign body_class = page.body_class | default: layout.body_class %}
 <body{% if body_class %} class="{{ body_class }}"{% endif %}>

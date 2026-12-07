@@ -2,6 +2,7 @@
 layout: post
 title: The Books I Kept Company With in 2026
 date: 2026-12-06
+home_summary: "A year of reading, from Joe Abercrombie to Five Decembers."
 excerpt: It’s that time of year again when I look back at all the books I read and listened to. This year I tried more new authors and picked up books on topics I’d usually pass over.
 image: /assets/images/blog/2026-12-06-Books.jpeg
 ---
