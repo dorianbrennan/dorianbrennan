@@ -11,9 +11,6 @@ sitemap: false
   <title>Dorian Brennan · Architect CV</title>
   <link rel="icon" href="../favicon-32x32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&amp;display=swap" rel="stylesheet">
   <script>
     try {
       const theme = localStorage.getItem('theme');
@@ -25,36 +22,38 @@ sitemap: false
     }
   </script>
   <style>
+    @font-face { font-family: Manrope; src: url("../assets/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+    @font-face { font-family: Manrope; src: url("../assets/fonts/manrope-latin-ext.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02FF, U+1D00-1DBF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
     :root {
       color-scheme: light;
-      --paper: #f7f6f0;
-      --ink: #202a24;
-      --muted: #4e5c54;
-      --accent: #275e47;
-      --line: #c8d1c7;
-      --panel: #e9eee6;
+      --paper: #f5f7fb;
+      --ink: #172639;
+      --muted: #495e76;
+      --accent: #315983;
+      --line: #cbd6e4;
+      --panel: #e9eff7;
       font-family: 'Manrope', system-ui, sans-serif;
     }
 
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --paper: #13151a;
-      --ink: #eff2f5;
-      --muted: #bfc7d1;
-      --accent: #91d9bd;
-      --line: #454e5b;
-      --panel: #20252e;
+      --paper: #141f30;
+      --ink: #eef3fa;
+      --muted: #bac9da;
+      --accent: #a9cafa;
+      --line: #34465e;
+      --panel: #1d2b40;
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme]) {
         color-scheme: dark;
-        --paper: #13151a;
-        --ink: #eff2f5;
-        --muted: #bfc7d1;
-        --accent: #91d9bd;
-        --line: #454e5b;
-        --panel: #20252e;
+        --paper: #141f30;
+        --ink: #eef3fa;
+        --muted: #bac9da;
+        --accent: #a9cafa;
+        --line: #34465e;
+        --panel: #1d2b40;
       }
     }
 
@@ -63,7 +62,8 @@ sitemap: false
     a { color: var(--accent); text-underline-offset: .22em; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     h1, h2, h3, p, figure { margin: 0; }
-    h1, h2, h3 { font-weight: 600; }
+    h1, h2 { font-weight: 360; }
+    h3 { font-weight: 520; }
     h2 { font-size: clamp(1.85rem, 3vw, 2.5rem); line-height: 1.15; }
     h3 { font-size: 1.05rem; line-height: 1.35; }
     p { color: var(--muted); }
@@ -74,29 +74,39 @@ sitemap: false
     .top a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
     .theme-toggle { align-self: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); font-size: 18px; cursor: pointer; }
     .theme-toggle:hover { color: var(--accent); }
-    .intro { padding-block: clamp(2rem, 6vw, 4.75rem); }
+    .intro { padding-block: clamp(1.5rem, 4.2vw, 3.75rem) clamp(1.1rem, 3.5vw, 2.5rem); }
     .location, .meta { font-size: .875rem; }
     .location { color: var(--accent); font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
-    h1 { font-size: clamp(2.35rem, 6vw, 4.75rem); line-height: .98; letter-spacing: -.055em; margin-block: .6rem 1rem; }
-    .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.5rem 3rem; align-items: end; }
+    h1 { font-size: clamp(2.15rem, 6vw, 4.25rem); line-height: 1.03; letter-spacing: -.045em; margin-block: .6rem 1rem; }
     .role { font-size: clamp(1.15rem, 2.5vw, 1.5rem); color: var(--ink); }
-    .profile-lead { max-width: 48ch; margin-block: .7rem .85rem; color: var(--ink); font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 650; }
-    .profile { max-width: 58ch; margin-top: .6rem; }
-    .registration { display: grid; justify-items: start; align-content: center; gap: .3rem; padding: 1rem 1.25rem; background: var(--panel); border-left: 2px solid var(--accent); }
+    .profile-lead { max-width: 54ch; margin-block: .5rem .95rem; font-size: clamp(1rem, 2vw, 1.15rem); font-weight: 400; }
+    .profile { max-width: 69ch; }
+    .profile + .profile { margin-top: .65rem; }
+    .registration { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem 1rem; font-size: .9rem; }
     .intro-aside { display: grid; gap: .5rem; }
     .profile-actions { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
     .profile-actions a, .profile-actions button { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font: inherit; font-size: .9rem; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
     .profile-actions button { padding: 0; background: none; border: 0; cursor: pointer; }
     .profile-actions button[hidden] { display: none; }
     .profile-actions :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .registration p { color: var(--ink); font-weight: 650; }
+    .registration p { color: var(--ink); font-weight: 600; }
+    .registration a { display: inline-flex; min-height: 36px; align-items: center; }
     .section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; padding-block: clamp(1.8rem, 4vw, 3rem); border-top: 1px solid var(--line); }
     #experience + #projects { border-top: 0; }
     #projects > div { min-width: 0; }
     .project-list { display: grid; gap: .7rem; }
     .project { --project-inset: clamp(.75rem, 2vw, 1.25rem); border: 1px solid var(--line); border-radius: .85rem; }
-    .project-featured { border-color: var(--accent); border-inline-start-width: 3px; }
-    .project-featured .project-summary { background: var(--panel); }
+    .project-featured { border: 0; margin-block-end: .6rem; }
+    .project-featured .project-summary { grid-template-columns: minmax(0, 1fr) auto; gap: .7rem 1rem; padding: 0 0 1rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .project-featured .project-summary:hover, .project-featured[open] .project-summary { background: none; }
+    .project-featured .project-summary:hover .project-title > span:last-child { text-decoration: underline; text-underline-offset: .18em; }
+    .project-featured .feature-image { grid-column: 1 / -1; width: 100%; height: auto; border-radius: .5rem; background: var(--panel); }
+    .project-featured .project-title { font-size: clamp(1.45rem, 3.4vw, 2rem); font-weight: 400; }
+    .project-featured .feature-caption { display: block; margin-top: .2rem; }
+    .project-featured .project-role { max-width: 70ch; }
+    .project:not(.project-featured) { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .project:not(.project-featured) .project-summary { border-radius: .4rem; padding-inline: .5rem; }
+    .project-list { row-gap: .4rem; }
     .project[open] { border-color: var(--accent); }
     .project-summary { display: grid; grid-template-columns: clamp(3.5rem, 12vw, 8rem) minmax(0, 1fr) auto; align-items: center; gap: clamp(.65rem, 2.5vw, 1.5rem); padding: var(--project-inset); border-radius: .8rem; cursor: pointer; }
     .project-summary::-webkit-details-marker { display: none; }
@@ -205,13 +215,8 @@ sitemap: false
     .credential-records span { color: var(--muted); font-size: .875rem; }
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding-block: 1.4rem 2.5rem; border-top: 1px solid var(--line); }
 
-    @media screen and (min-width: 761px) {
-      .profile { max-width: none; }
-    }
-
     @media (max-width: 760px) {
       .shell { width: calc(100% - 2rem); }
-      .intro-grid { grid-template-columns: 1fr; }
       .top { justify-content: flex-start; }
       .project-content { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gallery" "overview" "location"; }
       .project-overview { grid-template-columns: minmax(0, 1fr); }
@@ -223,6 +228,8 @@ sitemap: false
       .timeline article { grid-template-columns: 1fr; }
       .project-summary { grid-template-columns: clamp(3rem, 14vw, 4.5rem) minmax(0, 1fr); }
       .project-cue { grid-column: 2; justify-self: start; display: flex; flex-direction: row-reverse; align-items: center; gap: .35rem; }
+      .project-featured .project-summary { grid-template-columns: minmax(0, 1fr); }
+      .project-featured .project-cue { grid-column: 1; }
       .project-toggle { width: 1.25rem; }
       .project-toggle::after { font-size: .95rem; }
     }
@@ -233,9 +240,9 @@ sitemap: false
     }
 
     @media print {
-      :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #243e31; --line: #bbb; --panel: #fff; }
+      :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #315983; --line: #bbb; --panel: #fff; }
       @page { size: A4; margin: 14mm; }
-      .top, .profile-actions, .project-filters, .project-cover, .project-content, .project-cue, .image-viewer, footer { display: none !important; }
+      .top, .profile-actions, .project-filters, .project-cover, .feature-image, .feature-caption, .project-content, .project-cue, .image-viewer, footer { display: none !important; }
       .project[hidden] { display: block !important; }
       .project { border: 0; }
       .project-summary { display: block; padding: .4rem 0; }
@@ -266,14 +273,9 @@ sitemap: false
       <header class="intro" id="profile">
         <p class="location">Sydney, Australia</p>
         <h1>Dorian Brennan</h1>
-        <div class="intro-grid">
-          <div>
-            <p class="role">Associate — Health Architect at Jacobs</p>
-            <p class="profile-lead">Registered architect leading shell and core delivery for New Toowoomba Hospital.</p>
-            <p class="profile">An accomplished Architect and Design Practitioner with over 18 years of experience, specialising in Building Information Modelling (BIM). I have led and contributed to numerous award-winning projects across Australia, delivering outcomes across a broad range of sectors including health, hospitality, integrated communities, residential, mixed-use, education, sport, public, and justice.</p>
-            <p class="profile">As a project lead and BIM specialist, I bring extensive expertise across all project stages, from conceptual design through to construction. I am committed to innovation and design excellence, demonstrated through a hands-on approach to project leadership, technical coordination, and team training. My multidisciplinary skill set and depth of experience enable me to contribute effectively to complex, high-profile projects that successfully balance client objectives with community outcomes.</p>
-          </div>
-          <div class="intro-aside">
+        <p class="role">Associate — Health Architect at Jacobs</p>
+        <p class="profile-lead">Registered architect leading shell and core delivery for New Toowoomba Hospital.</p>
+        <div class="intro-aside">
             <div class="registration">
               <p>Registered architect</p>
               <a href="https://www.architects.nsw.gov.au/architects-register/architect/16872">New South Wales · 11475</a>
@@ -283,7 +285,6 @@ sitemap: false
               <a href="https://linkedin.com/in/dorian-brennan-54583525">LinkedIn</a>
               <button class="print-cv" type="button" hidden>Print / save CV</button>
             </div>
-          </div>
         </div>
       </header>
 
@@ -322,13 +323,17 @@ sitemap: false
           <div class="project-list">
             <details class="project project-featured" name="cv-projects" data-project-types="healthcare">
               <summary class="project-summary">
-                <img class="project-cover" src="images/cv-hospital.jpg" alt="" loading="lazy" decoding="async">
+                <img class="feature-image" src="images/nth-external-1-1280.jpg"
+                  srcset="images/nth-external-1-640.jpg 640w, images/nth-external-1-1280.jpg 1280w, images/nth-external-1.jpg 2048w"
+                  sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1168px) calc(100vw - 48px), 1120px"
+                  width="1280" height="720" alt="Artist impression of the New Toowoomba Hospital exterior and emergency entrance" loading="lazy" decoding="async">
                 <div class="project-heading">
                   <h3 class="project-title">
-                    <span class="meta">Healthcare · Queensland</span>
+                    <span class="meta">Featured project · Healthcare · Queensland</span>
                     <span>New Toowoomba Hospital</span>
                   </h3>
-                  <p class="project-role">Architectural Lead · Shell and core · 80,000 m² hospital</p>
+                  <p class="project-role"><strong>My role:</strong> Lead shell and core delivery for the 80,000 m² hospital, coordinating structure and façade design with consultants and the builder.</p>
+                  <span class="meta feature-caption">Exterior · Artist impression</span>
                 </div>
                 <span class="project-cue" aria-hidden="true">
                   <span class="project-label-open">View project</span>
@@ -351,6 +356,21 @@ sitemap: false
                 </div>
                 <div class="project-gallery" role="group" aria-label="New Toowoomba Hospital images">
                   <ul id="cv-hospital-slides" tabindex="0" aria-label="Swipe or scroll through images">
+                    <li>
+                      <a href="images/nth-external-1.jpg">
+                        <img src="images/nth-external-1-preview.jpg" width="640" height="360" alt="Artist impression of the New Toowoomba Hospital exterior" loading="lazy" decoding="async">
+                      </a>
+                    </li>
+                    <li>
+                      <a href="images/nth-external-2.jpg">
+                        <img src="images/nth-external-2-preview.jpg" width="640" height="360" alt="Artist impression of the New Toowoomba Hospital entrance hall" loading="lazy" decoding="async">
+                      </a>
+                    </li>
+                    <li>
+                      <a href="images/nth-facade-mockup.jpg">
+                        <img src="images/nth-facade-mockup-preview.jpg" width="480" height="640" alt="Full-scale mock-up showing the hospital’s façade materials and colours" loading="lazy" decoding="async">
+                      </a>
+                    </li>
                     <li>
                       <a href="../assets/images/projects/NTH-Image1.jpg">
                         <img src="images/cv-hospital.jpg" width="1200" height="568" alt="Hospital rendering" loading="lazy" decoding="async">
@@ -744,6 +764,14 @@ sitemap: false
               </div>
             </details>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="professional-profile" aria-labelledby="professional-profile-heading">
+        <h2 id="professional-profile-heading">Professional profile</h2>
+        <div>
+          <p class="profile">An accomplished Architect and Design Practitioner with over 18 years of experience, specialising in Building Information Modelling (BIM). I have led and contributed to numerous award-winning projects across Australia, delivering outcomes across a broad range of sectors including health, hospitality, integrated communities, residential, mixed-use, education, sport, public, and justice.</p>
+          <p class="profile">As a project lead and BIM specialist, I bring extensive expertise across all project stages, from conceptual design through to construction. I am committed to innovation and design excellence, demonstrated through a hands-on approach to project leadership, technical coordination, and team training. My multidisciplinary skill set and depth of experience enable me to contribute effectively to complex, high-profile projects that successfully balance client objectives with community outcomes.</p>
         </div>
       </section>
 
