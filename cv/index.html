@@ -84,11 +84,6 @@ sitemap: false
     .profile + .profile { margin-top: .65rem; }
     .registration { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem 1rem; font-size: .9rem; }
     .intro-aside { display: grid; gap: .5rem; }
-    .profile-actions { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
-    .profile-actions a, .profile-actions button { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font: inherit; font-size: .9rem; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
-    .profile-actions button { padding: 0; background: none; border: 0; cursor: pointer; }
-    .profile-actions button[hidden] { display: none; }
-    .profile-actions :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .registration p { color: var(--ink); font-weight: 600; }
     .registration a { display: inline-flex; min-height: 36px; align-items: center; }
     .section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; padding-block: clamp(1.8rem, 4vw, 3rem); border-top: 1px solid var(--line); }
@@ -259,7 +254,7 @@ sitemap: false
     @media print {
       :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #315983; --line: #bbb; --panel: #fff; }
       @page { size: A4; margin: 14mm; }
-      .top, .profile-actions, .project-filters, .project-cover, .feature-image, .feature-caption, .project-content, .project-cue, .image-viewer, footer { display: none !important; }
+      .top, .project-filters, .project-cover, .feature-image, .feature-caption, .project-content, .project-cue, .image-viewer, footer { display: none !important; }
       .project[hidden] { display: block !important; }
       .project { border: 0; }
       .project-summary { display: block; padding: .4rem 0; }
@@ -297,10 +292,6 @@ sitemap: false
               <p>Registered architect</p>
               <a href="https://www.architects.nsw.gov.au/architects-register/architect/16872">New South Wales · 11475</a>
               <a href="https://www.boaq.qld.gov.au/Web/Contact_Management/Profile.aspx?ID=105180&amp;WebsiteKey=8a232f6d-4c23-4e48-80ff-669c5b50d302">Queensland · 6600</a>
-            </div>
-            <div class="profile-actions">
-              <a href="https://linkedin.com/in/dorian-brennan-54583525">LinkedIn</a>
-              <button class="print-cv" type="button" hidden>Print / save CV</button>
             </div>
         </div>
       </header>
@@ -881,9 +872,6 @@ sitemap: false
     updateThemeToggle();
     themeToggle.hidden = false;
 
-    const printCV = document.querySelector('.print-cv');
-    printCV.addEventListener('click', () => window.print());
-    printCV.hidden = false;
 
     const filters = document.querySelector('.project-filters');
     const projects = document.querySelectorAll('.project');
