@@ -8,8 +8,6 @@
 }
 body > nav.site-nav .site-name, .site-nav a[aria-current]:not(.site-name) { font-weight: 600; }
 .editorial-hero h1 { font-weight: var(--reading-title-weight); letter-spacing: -.052em; }
-.editorial-section-heading h2, .editorial-feature h3 { font-weight: 360; }
-.editorial-rows h3 { font-weight: 500; }
 .editorial-intro { font-weight: var(--reading-text-weight); }
 .eyebrow, .editorial-link { font-weight: 600; }
 body.page-reading > #main.container { max-width: 803px; }
@@ -116,4 +114,16 @@ body.page-about > #main.container { padding-top: 0; }
     .journal-post {
         padding-block: 17px 23px;
     }
+}
+
+/* Keep Blog and Stories on the same, slightly smaller reading scale.
+   Scope this to the writing pages so the homepage and About are unaffected. */
+:is(.page-journal, .page-reading) .reading-header h1 {
+    font-size: calc(var(--reading-title) - 7px);
+}
+:is(.page-journal, .page-reading) .reading-page h2 {
+    font-size: calc(var(--reading-heading) - 5px);
+}
+:is(.page-journal, .page-reading) :is(.reading-copy, .reading-header .editorial-intro) {
+    font-size: max(16px, calc(var(--reading-text) - 2px));
 }

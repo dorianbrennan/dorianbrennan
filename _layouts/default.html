@@ -29,9 +29,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}">
-    {% if page.body_class == 'page-home' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">{% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}?v=writing-20261214">
+    <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v=writing-20261214">
+    {% if page.body_class == 'page-home' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=writing-20261214">{% endif %}
 </head>
 {% assign body_class = page.body_class | default: layout.body_class %}
 <body{% if body_class %} class="{{ body_class }}"{% endif %}>

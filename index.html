@@ -11,43 +11,37 @@ body_class: page-home
         </div>
         {% include editorial-portrait.html %}
     </div>
-    <div class="editorial-columns">
-        <section class="editorial-section" aria-labelledby="home-blog">
-            <div class="editorial-section-heading">
-                <h2 id="home-blog">From the blog</h2><a class="editorial-link" href="{{ '/blog/' | relative_url }}">All posts</a>
-            </div>
-            {% assign latest = site.posts.first %}
-            {% if latest %}
-            {% assign display_cover = site.data.blog_previews[latest.image]['400'] %}
-            <a class="editorial-feature{% if latest.image %} has-cover{% endif %}" href="{{ latest.url | relative_url }}">
-                {% if latest.image %}
-                <img src="{{ display_cover.url | default: latest.image | relative_url }}" alt="" width="120" height="120" loading="lazy" decoding="async">
+    <section class="selected-writing" aria-labelledby="selected-writing-title">
+        <h2 id="selected-writing-title">Selected writing</h2>
+        {% assign latest = site.posts.first %}
+        {% if latest %}
+        {% assign display_cover = site.data.blog_previews[latest.image]['400'] %}
+        <a class="writing-entry{% if latest.image %} has-cover{% endif %}" href="{{ latest.url | relative_url }}">
+            <div>
+                <p class="eyebrow">From the blog</p>
+                <h3>{{ latest.title | escape }}</h3>
+                {% assign summary = latest.home_summary | default: latest.description | default: latest.excerpt %}
+                {% if summary %}
+                <p class="writing-summary">{{ summary | strip_html | normalize_whitespace | truncatewords: 25 | escape }}</p>
                 {% endif %}
-                <div>
-                    <p class="eyebrow">{{ latest.date | date: '%B %Y' }}</p>
-                    <h3>{{ latest.title | escape }}</h3>
-                    {% if latest.home_summary %}
-                    <p class="editorial-summary">{{ latest.home_summary | escape }}</p>
-                    {% endif %}
-                </div>
-            </a>
+            </div>
+            {% if latest.image %}
+            <img src="{{ display_cover.url | default: latest.image | relative_url }}" alt="" width="88" height="88" loading="lazy" decoding="async">
             {% endif %}
-            <div class="editorial-rows">
-                {% for post in site.posts offset:1 limit:2 %}
-                <a href="{{ post.url | relative_url }}"><h3>{{ post.title | escape }}</h3><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time></a>
-                {% endfor %}
+        </a>
+        {% endif %}
+        {% assign selected_story = site.stories | sort: 'date' | last %}
+        {% if selected_story %}
+        <a class="writing-entry" href="{{ selected_story.url | relative_url }}">
+            <div>
+                <p class="eyebrow">Short fiction</p>
+                <h3>{{ selected_story.title | escape }}</h3>
+                {% assign story_summary = selected_story.home_summary | default: selected_story.excerpt %}
+                {% if story_summary %}
+                <p class="writing-summary">{{ story_summary | strip_html | normalize_whitespace | truncatewords: 21 | escape }}</p>
+                {% endif %}
             </div>
-        </section>
-        <section class="editorial-section" aria-labelledby="home-stories">
-            <div class="editorial-section-heading">
-                <h2 id="home-stories">Short fiction</h2><a class="editorial-link" href="{{ '/stories/' | relative_url }}">All stories</a>
-            </div>
-            <div class="editorial-rows">
-                {% assign latest_stories = site.stories | sort: 'date' | reverse %}
-                {% for story in latest_stories limit:3 %}
-                <a href="{{ story.url | relative_url }}"><h3>{{ story.title | escape }}</h3><time datetime="{{ story.date | date: '%Y-%m-%d' }}">{{ story.date | date: '%B %Y' }}{% if story.reading_time %} · {{ story.reading_time | escape }}{% endif %}</time></a>
-                {% endfor %}
-            </div>
-        </section>
-    </div>
+        </a>
+        {% endif %}
+    </section>
 </section>
