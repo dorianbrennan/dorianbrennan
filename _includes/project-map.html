@@ -2,6 +2,8 @@
   <h4>Location</h4>
   <p>{{ include.location | escape }}</p>
   {% assign map_query = include.query | url_encode %}
-  <iframe title="Map showing {{ include.query | escape }}" data-map-src="https://maps.google.com/maps?q={{ map_query }}&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query={{ map_query }}">Open in Google Maps ↗</a>
+  <a class="location-link" href="https://maps.apple.com/search?query={{ map_query }}">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    Open in Apple Maps <span aria-hidden="true">↗</span>
+  </a>
 </div>

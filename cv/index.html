@@ -126,8 +126,8 @@ sitemap: false
     .project[open] .project-toggle::after { content: "−"; }
     .project-content {
       display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      grid-template-areas: "gallery location" "overview overview";
+      grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem);
+      grid-template-areas: "gallery gallery" "overview location";
       align-items: start;
       gap: 1.2rem clamp(1.25rem, 3vw, 2.5rem);
       border-block-start: 1px solid var(--line);
@@ -136,41 +136,51 @@ sitemap: false
     .project-overview { grid-area: overview; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem); padding-block-start: 1.2rem; border-block-start: 1px solid var(--line); }
     .project-content h4 { margin: 0 0 .4rem; font-size: 1.1rem; }
     .project-overview p + p { margin-block-start: .5rem; }
-    .project-location { grid-area: location; padding: 1rem; border-radius: .6rem; background: var(--panel); }
-    .project-location iframe { display: block; width: 100%; height: 13rem; margin-block: .5rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--paper); }
-    .project-location iframe[hidden] { display: none; }
+    .project-location { grid-area: location; padding: 1.1rem; margin-block-start: 1.2rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); }
+    .location-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .35rem; min-height: 44px; font-size: .875rem; font-weight: 620; }
     .project-gallery { grid-area: gallery; min-width: 0; }
     .project-gallery ul {
       display: flex;
       list-style: none;
       margin: 0;
       padding: 0;
-      border-radius: .6rem;
+      border-radius: .8rem;
+      background: #111a27;
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
     }
+    .project-gallery ul::-webkit-scrollbar { display: none; }
     .project-gallery li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-    .project-gallery a { display: block; }
-    .project-gallery a:focus-visible { outline-offset: -2px; }
-    .project-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
-    .gallery-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-block: .6rem; }
-    .gallery-thumbnails { display: flex; flex: 1 1 12rem; gap: .4rem; overflow-x: auto; padding: .2rem; }
-    .gallery-thumbnails button { flex: 0 0 4.5rem; padding: 0; overflow: hidden; }
-    .gallery-thumbnails img { aspect-ratio: 3 / 2; object-fit: cover; }
-    .gallery-thumbnails button[aria-current="true"] { outline: 2px solid var(--accent); }
-    .gallery-fullscreen { padding-inline: .65rem; }
+    .project-gallery a { display: block; cursor: zoom-in; }
+    .project-gallery a:focus-visible { outline-offset: -3px; }
+    .project-gallery ul img { display: block; width: 100%; height: clamp(11rem, 49vw, 31rem); object-fit: contain; }
+    .gallery-controls { display: grid; gap: .55rem; padding-block: .6rem .15rem; }
+    .gallery-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; }
+    .gallery-caption { flex: 1 1 12rem; font-size: .85rem; font-weight: 500; }
+    .gallery-navigation { display: flex; align-items: center; gap: .3rem; }
+    .gallery-counter, .viewer-position { min-width: 3.4em; text-align: center; font-size: .85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .gallery-thumbnails { display: flex; gap: .5rem; overflow-x: auto; padding: .25rem; scrollbar-width: thin; }
+    .gallery-thumbnails button { flex: 0 0 clamp(3.75rem, 10vw, 5.5rem); padding: 0; overflow: hidden; }
+    .gallery-thumbnails img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .gallery-thumbnails button[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .gallery-fullscreen { padding-inline: .8rem; }
     .gallery-controls[hidden] { display: none; }
     .gallery-controls button, .project-filters button, .image-viewer button {
       min-width: 44px;
       min-height: 44px;
       border: 1px solid var(--line);
-      border-radius: .3rem;
+      border-radius: .55rem;
       background: var(--paper);
       color: var(--accent);
       font: inherit;
       cursor: pointer;
     }
+    .gallery-controls button:hover:not(:disabled) { background: var(--panel); }
+    .gallery-controls button:disabled { opacity: .48; cursor: default; }
+    @media (prefers-reduced-motion: reduce) { .project-gallery ul { scroll-behavior: auto; } }
     button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .project-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
     .project-filters[hidden] { display: none; }
@@ -178,12 +188,18 @@ sitemap: false
     .project-filters button { border-radius: 999px; padding-inline: .95rem; }
     .project-filters button:hover { background: var(--panel); }
     .project-filters button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--paper); font-weight: 650; }
-    .image-viewer { width: min(70rem, calc(100% - 1.5rem)); max-height: 95dvh; padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); color: var(--ink); }
-    .image-viewer::backdrop { background: rgb(0 0 0 / .8); }
-    .image-viewer img { display: block; width: 100%; height: min(72dvh, 50rem); object-fit: contain; }
-    .viewer-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .65rem; }
+    .image-viewer { width: min(76rem, calc(100% - 1rem)); max-height: 95dvh; padding: .65rem; border: 1px solid #35445a; border-radius: .85rem; background: #111a27; color: #eef3fa; }
+    .image-viewer::backdrop { background: rgb(8 13 21 / .92); }
+    .image-viewer img { display: block; width: 100%; height: min(72dvh, 52rem); object-fit: contain; touch-action: pan-y pinch-zoom; }
+    .viewer-controls { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .5rem; margin-top: .55rem; }
+    .viewer-caption { color: inherit; font-size: .875rem; padding-inline: .25rem; }
+    .viewer-navigation { display: flex; align-items: center; gap: .3rem; }
+    .image-viewer button { background: #1d2b40; border-color: #425570; color: #eef3fa; }
     .viewer-controls button:disabled { opacity: .45; cursor: default; }
-    .viewer-controls form { margin-left: auto; }
+    @media (max-width: 560px) {
+      .viewer-controls { grid-template-columns: 1fr auto; }
+      .viewer-caption { grid-column: 1 / -1; }
+    }
     .timeline article { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
     .timeline article:first-child { padding-top: .15rem; }
     .timeline p + p { margin-top: .35rem; }
@@ -218,7 +234,8 @@ sitemap: false
     @media (max-width: 760px) {
       .shell { width: calc(100% - 2rem); }
       .top { justify-content: flex-start; }
-      .project-content { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gallery" "overview" "location"; }
+      .project-content { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gallery" "location" "overview"; }
+      .project-location { margin-block-start: 0; }
       .project-overview { grid-template-columns: minmax(0, 1fr); }
       .credential-grid { grid-template-columns: minmax(0, 1fr); }
       .credential-registration { grid-row: auto; }
@@ -357,8 +374,8 @@ sitemap: false
                 <div class="project-gallery" role="group" aria-label="New Toowoomba Hospital images">
                   <ul id="cv-hospital-slides" tabindex="0" aria-label="Swipe or scroll through images">
                     <li>
-                      <a href="images/nth-external-1.jpg">
-                        <img src="images/nth-external-1-640.jpg" width="640" height="360" alt="Artist impression of the New Toowoomba Hospital exterior" loading="lazy" decoding="async">
+                      <a href="../assets/images/projects/NTH-Image1.jpg">
+                        <img src="images/cv-hospital.jpg" width="1200" height="568" alt="Aerial artist impression of New Toowoomba Hospital" loading="lazy" decoding="async">
                       </a>
                     </li>
                     <li>
@@ -369,11 +386,6 @@ sitemap: false
                     <li>
                       <a href="images/nth-facade-mockup.jpg">
                         <img src="images/nth-facade-mockup-preview.jpg" width="480" height="640" alt="Full-scale mock-up showing the hospital’s façade materials and colours" loading="lazy" decoding="async">
-                      </a>
-                    </li>
-                    <li>
-                      <a href="../assets/images/projects/NTH-Image1.jpg">
-                        <img src="images/cv-hospital.jpg" width="1200" height="568" alt="Hospital rendering" loading="lazy" decoding="async">
                       </a>
                     </li>
                     <li>
@@ -833,9 +845,12 @@ sitemap: false
   <dialog class="image-viewer" aria-label="Project image viewer">
     <img alt="">
     <div class="viewer-controls">
+      <p class="viewer-caption"></p>
+      <div class="viewer-navigation">
       <button type="button" data-viewer-step="-1" aria-label="Previous image">←</button>
       <span class="viewer-position" aria-live="polite"></span>
       <button type="button" data-viewer-step="1" aria-label="Next image">→</button>
+      </div>
       <form method="dialog"><button autofocus>Close</button></form>
     </div>
   </dialog>
@@ -873,17 +888,12 @@ sitemap: false
     const filters = document.querySelector('.project-filters');
     const projects = document.querySelectorAll('.project');
     projects.forEach((project) => {
-      const map = project.querySelector('[data-map-src]');
       project.addEventListener('toggle', () => {
         if (!project.open) return;
 
         projects.forEach((other) => {
           if (other !== project && other.open) other.open = false;
         });
-        if (map && !map.hasAttribute('src')) {
-          map.src = map.dataset.mapSrc;
-          map.hidden = false;
-        }
       });
     });
 
@@ -905,6 +915,7 @@ sitemap: false
     const viewer = document.querySelector('.image-viewer');
     const viewerImage = viewer.querySelector('img');
     const viewerPosition = viewer.querySelector('.viewer-position');
+    const viewerCaption = viewer.querySelector('.viewer-caption');
     const viewerButtons = viewer.querySelectorAll('[data-viewer-step]');
     let images = [];
     let currentImage = 0;
@@ -915,6 +926,7 @@ sitemap: false
       currentImage = index;
       viewerImage.alt = images[index].querySelector('img').alt;
       viewerImage.src = images[index].href;
+      viewerCaption.textContent = viewerImage.alt;
       viewerPosition.textContent = `${index + 1} / ${images.length}`;
       viewerButtons[0].disabled = index === 0;
       viewerButtons[1].disabled = index === images.length - 1;
@@ -929,10 +941,38 @@ sitemap: false
       showImage(currentImage + (event.key === 'ArrowLeft' ? -1 : 1));
     });
 
+    let touchStart = null;
+    viewerImage.addEventListener('touchstart', (event) => {
+      touchStart = event.touches.length === 1 ? [event.touches[0].clientX, event.touches[0].clientY] : null;
+    }, { passive: true });
+    viewerImage.addEventListener('touchcancel', () => { touchStart = null; });
+    viewerImage.addEventListener('touchend', (event) => {
+      if (!touchStart || event.touches.length || event.changedTouches.length !== 1) return;
+      const dx = event.changedTouches[0].clientX - touchStart[0];
+      const dy = event.changedTouches[0].clientY - touchStart[1];
+      touchStart = null;
+      if (Math.abs(dx) > 52 && Math.abs(dx) > 1.5 * Math.abs(dy)) showImage(currentImage + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
     document.querySelectorAll('.project-gallery').forEach((gallery) => {
       const strip = gallery.querySelector('ul');
       const controls = gallery.querySelector('.gallery-controls');
       const links = Array.from(strip.querySelectorAll('a'));
+      if (!links.length) return;
+      const steps = Array.from(controls.querySelectorAll('[data-step]'));
+      const toolbar = document.createElement('div');
+      toolbar.className = 'gallery-toolbar';
+      const caption = document.createElement('p');
+      caption.className = 'gallery-caption';
+      const navigation = document.createElement('div');
+      navigation.className = 'gallery-navigation';
+      const counter = document.createElement('span');
+      counter.className = 'gallery-counter';
+      counter.setAttribute('role', 'status');
+      counter.setAttribute('aria-label', 'Image number');
+      navigation.append(steps[0], counter, steps[1]);
+      toolbar.append(caption, navigation);
+      controls.append(toolbar);
       let activeIndex = 0;
       const showSlide = (index) => {
         const nextIndex = Math.max(0, Math.min(links.length - 1, index));
@@ -962,15 +1002,40 @@ sitemap: false
         thumbnails.append(button);
         return button;
       });
-      controls.prepend(thumbnails);
-      thumbnailButtons[0].setAttribute('aria-current', 'true');
+      controls.append(thumbnails);
+      function updateControls() {
+        caption.textContent = links[activeIndex].querySelector('img').alt;
+        counter.textContent = `${activeIndex + 1} / ${links.length}`;
+        steps[0].disabled = activeIndex === 0;
+        steps[1].disabled = activeIndex === links.length - 1;
+        const active = thumbnailButtons[activeIndex];
+        active.setAttribute('aria-current', 'true');
+        const rail = thumbnails.getBoundingClientRect();
+        const selected = active.getBoundingClientRect();
+        if (selected.right > rail.right) thumbnails.scrollLeft += selected.right - rail.right + 4;
+        if (selected.left < rail.left) thumbnails.scrollLeft -= rail.left - selected.left + 4;
+      }
+      updateControls();
       strip.addEventListener('scroll', () => {
         if (!strip.clientWidth) return;
         const index = Math.round(strip.scrollLeft / strip.clientWidth);
         if (!thumbnailButtons[index] || index === activeIndex) return;
         thumbnailButtons[activeIndex].removeAttribute('aria-current');
         activeIndex = index;
-        thumbnailButtons[activeIndex].setAttribute('aria-current', 'true');
+        updateControls();
+      });
+      strip.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        showSlide(activeIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+      });
+      gallery.closest('.project').addEventListener('toggle', () => {
+        if (!gallery.closest('.project').open) return;
+        thumbnailButtons[activeIndex].removeAttribute('aria-current');
+        activeIndex = 0;
+        strip.scrollTo({ left: 0, behavior: 'instant' });
+        thumbnails.scrollLeft = 0;
+        updateControls();
       });
       controls.hidden = false;
 
@@ -983,9 +1048,9 @@ sitemap: false
       const fullscreen = document.createElement('button');
       fullscreen.type = 'button';
       fullscreen.className = 'gallery-fullscreen';
-      fullscreen.textContent = 'View full screen';
+      fullscreen.textContent = 'Full screen';
       fullscreen.addEventListener('click', () => openViewer(activeIndex));
-      controls.append(fullscreen);
+      navigation.append(fullscreen);
       links.forEach((link, index) => {
         link.addEventListener('click', (event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
