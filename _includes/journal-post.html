@@ -7,7 +7,7 @@
         {% assign sizes = site.data.blog_previews[item.image] %}
         {% if sizes['400'] %}
             {% capture original %}<img src="{{ item.image | relative_url }}"{% endcapture %}
-            {% capture responsive %}<img src="{{ sizes['400'].url | relative_url }}" {% if sizes['800'] %}srcset="{{ sizes['400'].url | relative_url }} {{ sizes['400'].width }}w, {{ sizes['800'].url | relative_url }} {{ sizes['800'].width }}w" sizes="(max-width: 660px) calc(100vw - 40px), (max-width: 860px) 52vw, 475px" {% endif %}data-image-full="{{ item.image | relative_url }}" width="{{ sizes['400'].width }}" height="{{ sizes['400'].height }}"{% endcapture %}
+            {% capture responsive %}<img src="{{ sizes['400'].url | relative_url }}" {% if sizes['800'] %}srcset="{{ sizes['400'].url | relative_url }} {{ sizes['400'].width }}w, {{ sizes['800'].url | relative_url }} {{ sizes['800'].width }}w{% if sizes['1440'] %}, {{ sizes['1440'].url | relative_url }} {{ sizes['1440'].width }}w{% endif %}" sizes="(max-width: 660px) calc(100vw - 40px), (max-width: 860px) 52vw, 475px" {% endif %}data-image-full="{{ item.image | relative_url }}" width="{{ sizes['400'].width }}" height="{{ sizes['400'].height }}"{% endcapture %}
             {% assign body = body | replace_first: original, responsive %}
         {% endif %}
     {% endif %}

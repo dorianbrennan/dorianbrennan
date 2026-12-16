@@ -12,7 +12,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "assets/images/blog/previews"
 MANIFEST = ROOT / "_data/blog_previews.json"
-WIDTHS = (400, 800)
+WIDTHS = (400, 800, 1440)
+PREVIEW_VERSION = 2
 RASTER = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 
 
@@ -60,7 +61,7 @@ def resize(path, source_hash):
         image = image.convert("RGBA" if preserve_alpha else "RGB")
         colour = {"icc_profile": profile} if profile else {}
         for target in WIDTHS:
-            if sizes.get("400", {}).get("width") == image.width:
+            if any(size["width"] == image.width for size in sizes.values()):
                 break
             preview = image.copy()
             if preview.width > target:
@@ -94,14 +95,14 @@ def main():
         previous = existing.get(source, {})
         variants_exist = all(
             (DEST / Path(unquote(entry["url"])).name).is_file()
-            for name, entry in previous.items() if name in {"400", "800"}
+            for name, entry in previous.items() if name in {str(width) for width in WIDTHS}
         )
-        if previous.get("400") and previous.get("source_sha256") == source_hash and variants_exist:
+        if previous.get("400") and previous.get("source_sha256") == source_hash and previous.get("preview_version") == PREVIEW_VERSION and variants_exist:
             generated[source] = previous
             continue
         sizes = resize(path, source_hash)
         if sizes:
-            generated[source] = {**sizes, "source_sha256": source_hash}
+            generated[source] = {**sizes, "source_sha256": source_hash, "preview_version": PREVIEW_VERSION}
     MANIFEST.write_text(json.dumps(generated, indent=2) + "\n")
 
 
