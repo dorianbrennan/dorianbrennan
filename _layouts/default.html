@@ -32,6 +32,7 @@
     <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}?v=writing-20261214">
     <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v=writing-20261214">
     {% if page.body_class == 'page-home' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=writing-20261214">{% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/image-viewer.css' | relative_url }}?v=20261216">
 </head>
 {% assign body_class = page.body_class | default: layout.body_class %}
 <body{% if body_class %} class="{{ body_class }}"{% endif %}>
@@ -56,5 +57,10 @@
         </div>
     </footer>
     <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+    <dialog class="image-viewer" id="imageViewer" aria-label="Enlarged image">
+        <button type="button" class="image-viewer-close" aria-label="Close image" autofocus>×</button>
+        <img alt="">
+    </dialog>
+    <script src="{{ '/assets/js/image-viewer.js' | relative_url }}?v=20261216" defer></script>
 </body>
 </html>

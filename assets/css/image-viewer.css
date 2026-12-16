@@ -1,0 +1,66 @@
+/* Editorial lead images: keep the right-hand float on wider layouts. */
+.journal-content > p:first-child:has(> img:only-child) {
+    width: 55%;
+    max-width: 475px;
+}
+
+@media (max-width: 660px) {
+    .journal-content > p:first-child:has(> img:only-child) {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+img[data-image-zoom] { cursor: zoom-in; }
+img[data-image-zoom]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+html:has(.image-viewer[open]), body:has(.image-viewer[open]) {
+    overflow: hidden;
+}
+
+.image-viewer {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: max(52px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    border: 0;
+    background: transparent;
+}
+.image-viewer[open] { display: grid; place-items: center; }
+.image-viewer::backdrop { background: rgba(9, 15, 25, .92); }
+
+.image-viewer > img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - max(52px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom)));
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.image-viewer-close {
+    position: absolute;
+    top: max(5px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #8292a7;
+    border-radius: 50%;
+    background: #162335;
+    color: #fff;
+    font: 28px/1 system-ui, sans-serif;
+    cursor: pointer;
+}
+.image-viewer-close:focus-visible { outline: 2px solid #c6ddfd; outline-offset: 2px; }
