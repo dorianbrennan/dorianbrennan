@@ -64,3 +64,41 @@ html:has(.image-viewer[open]), body:has(.image-viewer[open]) {
     cursor: pointer;
 }
 .image-viewer-close:focus-visible { outline: 2px solid #c6ddfd; outline-offset: 2px; }
+
+/* Two-up portrait screenshots; landscape views use the full reading width. */
+.reading-copy .duo-app-title {
+    display: flex;
+    align-items: center;
+    gap: .65em;
+    margin: 1.5em 0 .65em;
+    font-weight: 600;
+}
+.duo-app-title > span {
+    display: block;
+    flex: 0 0 42px;
+    height: 42px;
+    border-radius: 10px;
+    background-size: cover;
+}
+.duo-shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+    margin-block: 1.35em 1.75em;
+}
+.duo-shots > figure { min-width: 0; margin: 0; text-align: center; }
+.duo-shots .duo-shot-wide { grid-column: 1 / -1; }
+.reading-copy .duo-shots img {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto;
+    margin: 0 auto;
+    transform: none;
+    border-radius: 0;
+}
+.reading-copy .duo-shots .duo-shot-wide img[alt*="front display"] { max-width: 330px !important; }
+.duo-shots figcaption { margin-top: .5em; font-size: .82em; color: var(--text); opacity: .78; }
+@media (max-width: 340px) {
+    .duo-shots { grid-template-columns: minmax(0, 1fr); }
+}
