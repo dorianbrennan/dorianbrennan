@@ -1,15 +1,14 @@
 ---
 layout: post
 title: "Gather and Roam: Building for the iPhone Duo"
-date: 2026-12-19 09:00:00 +1100
-published: false
+date: 2026-12-18 17:45:27 +1100
 permalink: /gather-and-roam/
 excerpt: "A look at how Gather and Roam work across the iPhone Duo’s screens, plus Gather on the Mac."
 ---
 
 I wanted to give a little update on the two apps I’ve been working on recently, Gather and Roam.
 
-<h3 class="duo-app-title"><span aria-hidden="true" style="background-image:url('{{ '/assets/images/blog/gather-roam-duo/gather-icon.png' | relative_url }}')"></span>Gather</h3>
+<h3 class="duo-app-title"><span><img src="https://dorianbrennan.com/assets/images/blog/gather-roam-duo/gather-icon.png" width="42" height="42" alt="" style="display:block;width:42px;height:42px;margin:0;border-radius:10px"></span>Gather</h3>
 
 I recently wrote [a post about Gather](/Gather/), but I wanted to share a few more images to give you a better idea of how the app looks and feels across the different screens on the iPhone Duo.
 
@@ -21,7 +20,7 @@ Most of my time was spent trying to get the app to look the way I wanted and the
 <figure class="duo-shot-wide"><img src="{{ '/assets/images/blog/gather-roam-duo/gather-landscape.webp' | relative_url }}" srcset="{{ '/assets/images/blog/gather-roam-duo/gather-landscape.webp' | relative_url }} 980w, {{ '/assets/images/blog/gather-roam-duo/gather-landscape-large.webp' | relative_url }} 1600w" sizes="(max-width: 800px) calc(100vw - 40px), 760px" data-image-full="{{ '/assets/images/blog/gather-roam-duo/gather-landscape-large.webp' | relative_url }}" width="980" height="706" loading="lazy" decoding="async" alt="Gather showing the article list beside the reader on the unfolded iPhone Duo"><figcaption>Unfolded landscape</figcaption></figure>
 </div>
 
-<h3 class="duo-app-title"><span aria-hidden="true" style="background-image:url('{{ '/assets/images/blog/gather-roam-duo/roam-icon.png' | relative_url }}')"></span>Roam</h3>
+<h3 class="duo-app-title"><span><img src="https://dorianbrennan.com/assets/images/blog/gather-roam-duo/roam-icon.png" width="42" height="42" alt="" style="display:block;width:42px;height:42px;margin:0;border-radius:10px"></span>Roam</h3>
 
 My second app, which I’m still very much testing, is a travel app I call Roam. For me, it will be a place to bring together all the activities I have planned for each trip, as well as somewhere to store documents like booking confirmations, tickets or even vouchers I may have. Getting this app to work the way I wanted on each screen also posed a bit of a challenge, but so far it seems to be working well.
 
