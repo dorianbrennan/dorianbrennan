@@ -32,7 +32,7 @@ My second app, which I’m still very much testing, is a travel app I call Roam.
 Both apps have light and dark modes, and I’ve also made Gather compatible with my Mac.
 
 <div class="duo-shots">
-<figure class="duo-shot-wide"><img src="{{ '/assets/images/blog/gather-roam-duo/gather-mac.webp' | relative_url }}" srcset="{{ '/assets/images/blog/gather-roam-duo/gather-mac.webp' | relative_url }} 980w, {{ '/assets/images/blog/gather-roam-duo/gather-mac-large.webp' | relative_url }} 1600w" sizes="(max-width: 800px) calc(100vw - 40px), 760px" data-image-full="{{ '/assets/images/blog/gather-roam-duo/gather-mac-large.webp' | relative_url }}" width="980" height="612" loading="lazy" decoding="async" alt="Gather on Mac showing feeds, the article list and the reader"><figcaption>Gather on Mac</figcaption></figure>
+<figure class="duo-shot-wide"><img src="{{ '/assets/images/blog/gather-roam-duo/gather-mac-dec18.jpg' | relative_url }}" srcset="{{ '/assets/images/blog/gather-roam-duo/gather-mac-dec18.jpg' | relative_url }} 980w, {{ '/assets/images/blog/gather-roam-duo/gather-mac-dec18-large.jpg' | relative_url }} 2048w" sizes="(max-width: 800px) calc(100vw - 40px), 760px" data-image-full="{{ '/assets/images/blog/gather-roam-duo/gather-mac-dec18-large.jpg' | relative_url }}" width="980" height="629" loading="lazy" decoding="async" alt="Gather on Mac showing feeds, the article list and the reader"><figcaption>Gather on Mac</figcaption></figure>
 </div>
 
 The next app I want to try my hand at is a nonogram puzzle. I’m not sure how this one will turn out, but I’m looking forward to continuing my little foray into app development.
