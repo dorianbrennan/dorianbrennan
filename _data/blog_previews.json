@@ -75,6 +75,25 @@
     "source_sha256": "d1a65f2d4cf93d9bb3e7829505216e2e69bf2d8e5cf860654897c4b2d79cca53",
     "preview_version": 2
   },
+  "/assets/images/blog/2026-12-06-Gather-2.jpeg": {
+    "400": {
+      "url": "/assets/images/blog/previews/6c452003330537c1-400.jpg",
+      "width": 400,
+      "height": 569
+    },
+    "800": {
+      "url": "/assets/images/blog/previews/6c452003330537c1-800.jpg",
+      "width": 800,
+      "height": 1137
+    },
+    "1440": {
+      "url": "/assets/images/blog/previews/6c452003330537c1-1440.jpg",
+      "width": 1440,
+      "height": 2047
+    },
+    "source_sha256": "52d1db8d23612223232543ee57b4ab86a76560183862b17f901d4b7f7a96563e",
+    "preview_version": 2
+  },
   "/assets/images/blog/Books-2025.jpeg": {
     "400": {
       "url": "/assets/images/blog/previews/523a08c3d4ecf01e-400.jpg",

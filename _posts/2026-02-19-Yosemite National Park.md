@@ -6,7 +6,7 @@ excerpt: Fantastic work by Robinsson Cravents on his latest artwork. This commis
 image: /assets/images/blog/Yosemite-Valley.jpeg
 ---
 
-<img src="{{ '/assets/images/blog/Yosemite-Valley.jpeg' | relative_url }}" alt="Yosemite">
+{% include article-image.html src="/assets/images/blog/Yosemite-Valley.jpeg" alt="Yosemite" %}
 
 Fantastic work by [Robinsson Cravents](https://cravents.com) on his latest [artwork](https://cravents.com/yosemite-autumnwinter). This commission features Yosemite National Park. He has released the Autumn and Winter pieces, with Summer and Spring to follow.
 

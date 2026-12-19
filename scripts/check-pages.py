@@ -2,17 +2,19 @@
 """Catch broken share images, thumbnail links and accidental build-tool exposure."""
 import json
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 
 class Page(HTMLParser):
-    def __init__(self, path):
+    def __init__(self, path=None):
         super().__init__()
         self.meta = {}
         self.images = []
-        self.feed(path.read_text(encoding="utf-8"))
+        if path is not None:
+            self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -38,16 +40,33 @@ def check(root):
     blog = Page(root / "blog/index.html")
     manifest_path = Path(__file__).resolve().parents[1] / "_data/blog_previews.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    previews = {size["url"] for entries in manifest.values() for width, size in entries.items() if width in {"400", "800"}}
-    for image in blog.images:
+    previews = {size["url"] for entries in manifest.values() for width, size in entries.items() if width in {"400", "800", "1440"}}
+    def check_blog_image(image, rss=False):
+        if not image.get("src"):
+            return  # The image viewer fills in its source on demand.
         urls = [image["src"]] + [
             variant.strip().split()[0]
             for variant in image.get("srcset", "").split(",") if variant.strip()
         ]
         for url in urls:
-            if url in previews:
+            parsed = urlsplit(url)
+            if rss:
+                assert parsed.scheme == "https" and parsed.netloc, f"RSS image needs an absolute URL: {url}"
+            if parsed.path in previews or parsed.netloc == "dorianbrennan.com":
                 assert asset(root, url).is_file(), f"Broken preview: {url}"
-            assert url not in manifest, f"Original cover used on blog index: {url}"
+            assert parsed.path not in manifest, f"Original used as inline preview: {url}"
+        if image.get("data-image-full"):
+            assert asset(root, image["data-image-full"]).is_file(), "Missing original image"
+
+    for image in blog.images:
+        check_blog_image(image)
+    channels = ET.parse(root / "feed.xml").findall("./channel/item")
+    assert channels, "No RSS items generated"
+    for item in channels:
+        body = Page()
+        body.feed(item.findtext("description") or "")
+        for image in body.images:
+            check_blog_image(image, rss=True)
 
     for page_path in root.rglob("*.html"):
         page = Page(page_path)

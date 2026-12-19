@@ -2,12 +2,11 @@
 
 GitHub Pages builds this Jekyll site from `main`. Publishing dates use Sydney time.
 
-## Publishing a blog cover
+## Publishing blog images
 
 Set `image:` in the post’s front matter to a local image under `/assets/`.
 Run the thumbnail generator before committing a new or changed cover. It
-creates smaller responsive copies and leaves the original used in the article
-untouched.
+creates smaller responsive copies and leaves the original untouched for zoom and sharing.
 
 One-time setup from the repository root:
 
@@ -16,7 +15,12 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r scripts/blog-previews-requirements.txt
 ```
 
-Before committing a new or changed cover:
+For a local inline photo, use the shared include:
+```liquid
+{% include article-image.html src="/assets/images/blog/example.jpg" alt="Describe the photo" %}
+```
+
+Before committing a new or changed cover or inline image:
 
 ```sh
 .venv/bin/python scripts/blog-previews.py

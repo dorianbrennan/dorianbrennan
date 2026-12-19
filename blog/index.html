@@ -24,9 +24,11 @@ body_class: page-journal
         <span class="visually-hidden" id="journal-status" role="status" aria-live="polite"></span>
         <noscript><a class="editorial-link" href="{{ '/blog/archive/' | relative_url }}">Browse older posts</a></noscript>
     </div>
-    {% for post in site.posts offset:3 %}
-        <template data-journal-post>{% include journal-post.html item=post %}</template>
-    {% endfor %}
-    <script src="{{ '/assets/js/journal.js' | relative_url }}" defer></script>
+    <div id="journal-older" hidden>
+        {%- for post in site.posts offset:3 %}
+        <span data-url="{{ post.url | relative_url | escape }}" data-id="journal-title-{{ post.url | slugify }}" data-title="{{ post.title | escape }}" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-date-label="{{ post.date | date: '%-d %B %Y' }}"></span>
+        {%- endfor %}
+    </div>
+    <script src="{{ '/assets/js/journal.js' | relative_url }}?v=older-posts-20261219" defer></script>
     {% endif %}
 </section>

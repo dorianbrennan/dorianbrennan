@@ -190,6 +190,8 @@ sitemap: false
     .image-viewer::backdrop { background: rgb(8 13 21 / .92); }
     .image-viewer img { display: block; width: 100%; height: min(72dvh, 52rem); object-fit: contain; touch-action: pan-y pinch-zoom; }
     .viewer-controls { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .5rem; margin-top: .55rem; }
+    .viewer-original { color: inherit; font-size: .875rem; text-decoration: underline; white-space: nowrap; }
+    .viewer-actions { display: flex; align-items: center; gap: .6rem; }
     .viewer-caption { color: inherit; font-size: .875rem; padding-inline: .25rem; }
     .viewer-navigation { display: flex; align-items: center; gap: .3rem; }
     .image-viewer button { background: #1d2b40; border-color: #425570; color: #eef3fa; }
@@ -369,7 +371,7 @@ sitemap: false
                 <div class="project-gallery" role="group" aria-label="New Toowoomba Hospital images">
                   <ul id="cv-hospital-slides" tabindex="0" aria-label="Swipe or scroll through images">
                     <li>
-                      <a href="../assets/images/projects/NTH-Image1.jpg">
+                      <a href="../assets/images/projects/NTH-Image1.jpg" data-viewer-src="images/fullscreen/nth-image1-2560.jpg">
                         <img src="images/cv-hospital.jpg" width="1200" height="568" alt="Aerial artist impression of New Toowoomba Hospital" loading="lazy" decoding="async">
                       </a>
                     </li>
@@ -384,7 +386,7 @@ sitemap: false
                       </a>
                     </li>
                     <li>
-                      <a href="../assets/images/projects/NTH-Image2.jpeg">
+                      <a href="../assets/images/projects/NTH-Image2.jpeg" data-viewer-src="images/fullscreen/nth-image2-2560.jpg">
                         <img src="images/cv-hospital-2.jpg" width="760" height="427" alt="Hospital project drawing" loading="lazy" decoding="async">
                       </a>
                     </li>
@@ -573,7 +575,7 @@ sitemap: false
                 <div class="project-gallery" role="group" aria-label="Blayney Health One &amp; RAC images">
                   <ul id="cv-blayney-slides" tabindex="0" aria-label="Swipe or scroll through images">
                     <li>
-                      <a href="../assets/images/projects/Blayney-Image%201.jpeg">
+                      <a href="../assets/images/projects/Blayney-Image%201.jpeg" data-viewer-src="images/fullscreen/blayney-image-1-2560.jpg">
                         <img src="images/cv-blayney.jpg" width="800" height="445" alt="Entrance view" loading="lazy" decoding="async">
                       </a>
                     </li>
@@ -697,7 +699,7 @@ sitemap: false
                       </a>
                     </li>
                     <li>
-                      <a href="../assets/images/projects/Glenaeon-Image%203.jpeg">
+                      <a href="../assets/images/projects/Glenaeon-Image%203.jpeg" data-viewer-src="images/fullscreen/glenaeon-image-3-2560.jpg">
                         <img src="images/cv-glenaeon-3.jpg" width="760" height="453" alt="Site elevations" loading="lazy" decoding="async">
                       </a>
                     </li>
@@ -845,7 +847,10 @@ sitemap: false
       <span class="viewer-position" aria-live="polite"></span>
       <button type="button" data-viewer-step="1" aria-label="Next image">→</button>
       </div>
-      <form method="dialog"><button autofocus>Close</button></form>
+      <div class="viewer-actions">
+        <a class="viewer-original" target="_blank" rel="noopener">Open original</a>
+        <form method="dialog"><button autofocus>Close</button></form>
+      </div>
     </div>
   </dialog>
   <script>
@@ -906,6 +911,7 @@ sitemap: false
     const viewer = document.querySelector('.image-viewer');
     const viewerImage = viewer.querySelector('img');
     const viewerPosition = viewer.querySelector('.viewer-position');
+    const viewerOriginal = viewer.querySelector('.viewer-original');
     const viewerCaption = viewer.querySelector('.viewer-caption');
     const viewerButtons = viewer.querySelectorAll('[data-viewer-step]');
     let images = [];
@@ -916,12 +922,20 @@ sitemap: false
 
       currentImage = index;
       viewerImage.alt = images[index].querySelector('img').alt;
-      viewerImage.src = images[index].href;
+      const imageLink = images[index];
+      viewerOriginal.href = imageLink.href;
+      viewerImage.src = imageLink.dataset.viewerSrc || imageLink.href;
       viewerCaption.textContent = viewerImage.alt;
       viewerPosition.textContent = `${index + 1} / ${images.length}`;
       viewerButtons[0].disabled = index === 0;
       viewerButtons[1].disabled = index === images.length - 1;
     }
+
+    viewerImage.addEventListener('error', () => {
+      const imageLink = images[currentImage];
+      if (imageLink && viewerImage.src !== imageLink.href) viewerImage.src = imageLink.href;
+    });
+    viewer.addEventListener('close', () => viewerImage.removeAttribute('src'));
 
     viewerButtons.forEach((button) => {
       button.addEventListener('click', () => showImage(currentImage + Number(button.dataset.viewerStep)));

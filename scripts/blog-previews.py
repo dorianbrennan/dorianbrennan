@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Generate responsive JPEG/WebP covers and Jekyll data from post front matter."""
+"""Generate responsive cover and inline image variants with Jekyll metadata."""
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
@@ -17,7 +18,10 @@ PREVIEW_VERSION = 2
 RASTER = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 
 
-def covers():
+# Inline images opt in through the article-image include.
+INLINE_IMAGE = re.compile(r'{%\s*include\s+article-image\.html\s+src="([^"]+)"')
+
+def sources():
     for post in sorted((ROOT / "_posts").rglob("*")):
         if post.suffix.lower() not in {".md", ".markdown", ".html"}:
             continue
@@ -29,10 +33,12 @@ def covers():
                 if line.strip() in {"---", "..."}:
                     break
                 front_matter.append(line)
+            body = handle.read()
         metadata = yaml.safe_load("".join(front_matter)) or {}
         source = metadata.get("image")
         if isinstance(source, str):
             yield source
+        yield from INLINE_IMAGE.findall(body)
 
 
 def source_file(source):
@@ -87,7 +93,7 @@ def main():
     DEST.mkdir(parents=True, exist_ok=True)
     existing = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     generated = {}
-    for source in sorted(set(covers())):
+    for source in sorted(set(sources())):
         path = source_file(source)
         if not path:
             continue

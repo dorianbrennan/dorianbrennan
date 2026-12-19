@@ -7,7 +7,7 @@ excerpt: It’s that time of year again when I look back at all the books I read
 image: /assets/images/blog/2026-12-06-Books.jpeg
 ---
 
-<img src="{{ '/assets/images/blog/2026-12-06-Books.jpeg' | relative_url }}" alt="Books of 2026">
+{% include article-image.html src="/assets/images/blog/2026-12-06-Books.jpeg" alt="Books of 2026" %}
 
 It’s that time of year again when I look back at all the books I read and listened to. This year I tried more new authors and picked up books on topics I’d usually pass over.
 
