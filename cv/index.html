@@ -185,14 +185,18 @@ sitemap: false
     .project-filters button { border-radius: 999px; padding-inline: .95rem; }
     .project-filters button:hover { background: var(--panel); }
     .project-filters button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--paper); font-weight: 650; }
-    .image-viewer { width: min(76rem, calc(100% - 1rem)); max-height: 95dvh; padding: .65rem; border: 1px solid #35445a; border-radius: .85rem; background: #111a27; color: #eef3fa; }
-    .image-viewer::backdrop { background: rgb(8 13 21 / .92); }
+    .image-viewer { width: min(76rem, calc(100% - 1rem)); max-height: 95dvh; padding: .65rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--paper); color: var(--ink); }
+    .image-viewer::backdrop { background: rgb(27 45 67 / .30); }
+    :root[data-theme="dark"] .image-viewer::backdrop { background: rgb(8 13 21 / .86); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) .image-viewer::backdrop { background: rgb(8 13 21 / .86); }
+    }
     .image-viewer img { display: block; width: 100%; height: min(72dvh, 52rem); object-fit: contain; touch-action: pan-y pinch-zoom; }
     .viewer-controls { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .5rem; margin-top: .55rem; }
     .viewer-actions { display: flex; align-items: center; gap: .6rem; }
     .viewer-caption { color: inherit; font-size: .875rem; padding-inline: .25rem; }
     .viewer-navigation { display: flex; align-items: center; gap: .3rem; }
-    .image-viewer button { background: #1d2b40; border-color: #425570; color: #eef3fa; }
+    .image-viewer button { background: var(--panel); border-color: var(--line); color: var(--ink); }
     .viewer-controls button:disabled { opacity: .45; cursor: default; }
     @media (max-width: 560px) {
       .viewer-controls { grid-template-columns: 1fr auto; }
