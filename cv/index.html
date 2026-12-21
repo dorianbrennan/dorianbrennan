@@ -90,7 +90,6 @@ sitemap: false
     .registration p { color: var(--ink); font-weight: 600; }
     .registration a { display: inline-flex; min-height: 36px; align-items: center; }
     .section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; padding-block: clamp(1.8rem, 4vw, 3rem); border-top: 1px solid var(--line); }
-    #experience + #projects { border-top: 0; }
     #projects > div { min-width: 0; }
     .project-list { display: grid; gap: .7rem; }
     .project { --project-inset: clamp(.75rem, 2vw, 1.25rem); border: 1px solid var(--line); border-radius: .85rem; }
@@ -258,10 +257,31 @@ sitemap: false
       .top { padding-block: 4px; }
     }
 
+
+    /* Projects-first CV. Keep the original photo proportions in every layout. */
+    .intro-copy { min-width: 0; }
+    .all-projects-link { display: inline-flex; min-height: 44px; align-items: center; justify-self: start; font-size: .9rem; }
+    .feature-details { display: grid; gap: .9rem; min-width: 0; }
+    .project-featured .project-summary { grid-template-columns: minmax(0, 1fr); }
+    .project-featured .project-cue { grid-column: auto; justify-self: start; display: flex; flex-direction: row-reverse; align-items: center; gap: .5rem; }
+    .project-featured .feature-image { display: block; grid-column: auto; background: none; }
+    .project-featured .project-role { font-size: 1rem; margin-top: .6rem; }
+    .project-featured .feature-caption { margin-top: .65rem; }
+    @media screen and (min-width: 761px) {
+      .intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(14rem,20rem); align-items: end; gap: clamp(1.25rem, 3vw, 3rem); }
+      .intro .profile-lead { margin-bottom: .4rem; }
+      .intro-aside { gap: .25rem; }
+      .intro-aside .portfolio-download { grid-row: 1; }
+      .intro-aside .registration { gap: 0 .65rem; }
+      .intro-aside .registration p { flex-basis: 100%; }
+      .project-featured .project-summary { grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center; }
+      .feature-details { padding-inline-end: clamp(.5rem, 2vw, 1.5rem); }
+    }
+
     @media print {
       :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #315983; --line: #bbb; --panel: #fff; }
       @page { size: A4; margin: 14mm; }
-      .top, .project-filters, .project-cover, .feature-image, .feature-caption, .project-content, .project-cue, .image-viewer, footer { display: none !important; }
+      .top, .project-filters, .project-cover, .feature-image, .feature-caption, .project-content, .project-cue, .all-projects-link, .image-viewer, footer { display: none !important; }
       .project[hidden] { display: block !important; }
       .project { border: 0; }
       .project-summary { display: block; padding: .4rem 0; }
@@ -281,8 +301,8 @@ sitemap: false
     <header class="top">
       <strong>Curriculum vitae</strong>
       <nav aria-label="CV sections">
+        <a href="#projects" data-all-projects>Projects</a>
         <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
         <a href="#credentials">Credentials</a>
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>☾</button>
       </nav>
@@ -290,10 +310,12 @@ sitemap: false
 
     <main>
       <header class="intro" id="profile">
+        <div class="intro-copy">
         <p class="location">Sydney, Australia</p>
         <h1>Dorian Brennan</h1>
         <p class="role">Associate — Health Architect at Jacobs</p>
         <p class="profile-lead">Registered architect leading shell and core delivery for New Toowoomba Hospital.</p>
+        </div>
         <div class="intro-aside">
             <div class="registration">
               <p>Registered architect</p>
@@ -301,30 +323,9 @@ sitemap: false
               <a href="https://www.boaq.qld.gov.au/Web/Contact_Management/Profile.aspx?ID=105180&amp;WebsiteKey=8a232f6d-4c23-4e48-80ff-669c5b50d302">Queensland · 6600</a>
             </div>
             <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20261215-roles" download="Dorian Brennan - Architecture Portfolio.pdf">Download portfolio <span>(PDF)</span></a>
+            <a class="all-projects-link" href="#projects" data-all-projects>View all 7 projects</a>
         </div>
       </header>
-
-      <section class="section" id="experience" aria-labelledby="experience-heading">
-        <h2 id="experience-heading">Experience</h2>
-        <div class="timeline">
-          <article>
-            <p class="meta">2024–present</p>
-            <div><h3>Associate — Health Architect</h3><p>Jacobs, Sydney</p><p>Lead the architectural delivery of the shell and core for New Toowoomba Hospital, coordinating structural and façade design with consultants and the builder.</p></div>
-          </article>
-          <article>
-            <p class="meta">2022–2024</p>
-            <div><h3>Associate Architect</h3><p>NBRS, Sydney</p><p>Delivered healthcare projects from concept design through construction, working with health planners, consultants and builders.</p></div>
-          </article>
-          <article>
-            <p class="meta">2016–2022</p>
-            <div><h3>Associate Architect</h3><p>PTW, Sydney</p><p>Coordinated design and documentation across residential, aged care, education and mixed-use projects.</p></div>
-          </article>
-          <article>
-            <p class="meta">2008–2016</p>
-            <div><h3>Senior Architectural Technician</h3><p>PTW, Sydney</p><p>Produced architectural drawings and coordinated consultant information for residential and mixed-use projects.</p></div>
-          </article>
-        </div>
-      </section>
 
       <section class="section" id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Selected projects</h2>
@@ -341,8 +342,9 @@ sitemap: false
               <summary class="project-summary">
                 <img class="feature-image" src="images/nth-external-1-1280.jpg"
                   srcset="images/nth-external-1-640.jpg 640w, images/nth-external-1-1280.jpg 1280w, images/nth-external-1.jpg 2048w"
-                  sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1168px) calc(100vw - 48px), 1120px"
+                  sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1168px) calc((100vw - 48px) * .60), 672px"
                   width="1280" height="720" alt="Artist impression of the New Toowoomba Hospital exterior and emergency entrance" loading="lazy" decoding="async">
+                <div class="feature-details">
                 <div class="project-heading">
                   <h3 class="project-title">
                     <span class="meta">Featured project · Healthcare · Queensland</span>
@@ -356,6 +358,7 @@ sitemap: false
                   <span class="project-label-close">Close project</span>
                   <span class="project-toggle"></span>
                 </span>
+                </div>
               </summary>
               <div class="project-content">
                 <div class="project-overview">
@@ -776,6 +779,28 @@ sitemap: false
         </div>
       </section>
 
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <div class="timeline">
+          <article>
+            <p class="meta">2024–present</p>
+            <div><h3>Associate — Health Architect</h3><p>Jacobs, Sydney</p><p>Lead the architectural delivery of the shell and core for New Toowoomba Hospital, coordinating structural and façade design with consultants and the builder.</p></div>
+          </article>
+          <article>
+            <p class="meta">2022–2024</p>
+            <div><h3>Associate Architect</h3><p>NBRS, Sydney</p><p>Delivered healthcare projects from concept design through construction, working with health planners, consultants and builders.</p></div>
+          </article>
+          <article>
+            <p class="meta">2016–2022</p>
+            <div><h3>Associate Architect</h3><p>PTW, Sydney</p><p>Coordinated design and documentation across residential, aged care, education and mixed-use projects.</p></div>
+          </article>
+          <article>
+            <p class="meta">2008–2016</p>
+            <div><h3>Senior Architectural Technician</h3><p>PTW, Sydney</p><p>Produced architectural drawings and coordinated consultant information for residential and mixed-use projects.</p></div>
+          </article>
+        </div>
+      </section>
+
       <section class="section" id="professional-profile" aria-labelledby="professional-profile-heading">
         <h2 id="professional-profile-heading">Professional profile</h2>
         <div>
@@ -908,6 +933,12 @@ sitemap: false
       });
     });
     filters.hidden = false;
+    document.querySelectorAll('[data-all-projects]').forEach((link) => {
+      link.addEventListener('click', () => {
+        filters.querySelector('[data-filter="all"]').click();
+        projects.forEach((project) => { project.open = false; });
+      });
+    });
 
     const viewer = document.querySelector('.image-viewer');
     const viewerImage = viewer.querySelector('img');
