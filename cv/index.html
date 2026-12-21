@@ -89,9 +89,11 @@ sitemap: false
     .section { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.3rem; padding-block: clamp(1.8rem, 4vw, 3rem); border-top: 1px solid var(--line); }
     .project-index { border-block: 1px solid var(--line); padding-block: .55rem; margin-bottom: 2rem; }
     .project-index-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; }
-    .project-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .55rem; font-size: .75rem; color: var(--muted); }
-    .project-filter select { min-height: 44px; max-width: 100%; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: .3rem; background: var(--paper); color: var(--ink); font: inherit; }
-    .project-filter select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .project-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .18rem .35rem; }
+    .project-filter button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 650 .75rem/1.3 Manrope, system-ui, sans-serif; cursor: pointer; }
+    .project-filter button span { display: block; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: inherit; }
+    .project-filter button:hover span { background: var(--panel); color: var(--ink); }
+    .project-filter button[aria-pressed="true"] span { background: var(--accent); border-color: var(--accent); color: var(--paper); }
     .project-filter[hidden], .project[hidden], .project-index li[hidden] { display: none; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .project-index ol { display: flex; flex-wrap: wrap; gap: 0 1.05rem; list-style: none; margin: 0; padding: 0; }
@@ -244,15 +246,12 @@ sitemap: false
         <div class="project-index">
           <div class="project-index-header">
             <h2 id="projects-heading" class="eyebrow">Selected projects</h2>
-            <div class="project-filter" hidden>
-              <label for="project-category">Filter by type</label>
-              <select id="project-category">
-                <option value="all">All projects</option>
-                <option value="healthcare">Healthcare</option>
-                <option value="aged-care">Aged care &amp; retirement living</option>
-                <option value="education">Education</option>
-                <option value="hospitality">Hospitality</option>
-              </select>
+            <div class="project-filter" role="group" aria-label="Filter projects by type" hidden>
+              <button type="button" data-filter="all" aria-pressed="true"><span>All</span></button>
+              <button type="button" data-filter="wellness" aria-pressed="false"><span>Wellness</span></button>
+              <button type="button" data-filter="aged-care" aria-pressed="false"><span>Aged care &amp; retirement living</span></button>
+              <button type="button" data-filter="education" aria-pressed="false"><span>Education</span></button>
+              <button type="button" data-filter="hospitality" aria-pressed="false"><span>Hospitality</span></button>
               <span class="visually-hidden" id="project-count" role="status"></span>
             </div>
           </div>
@@ -269,7 +268,7 @@ sitemap: false
           </nav>
         </div>
         <div class="project-list">
-          <article class="project" id="toowoomba" data-project-types="healthcare" aria-labelledby="toowoomba-title">
+          <article class="project" id="toowoomba" data-project-types="wellness" aria-labelledby="toowoomba-title">
             <a class="project-hero" href="images/nth-external-1.jpg">
               <img src="images/nth-external-1-1280.jpg"
                   srcset="images/nth-external-1-640.jpg 640w, images/nth-external-1-1280.jpg 1280w, images/nth-external-1.jpg 2048w"
@@ -277,7 +276,7 @@ sitemap: false
                   width="1280" height="720" alt="Artist impression of the New Toowoomba Hospital exterior and emergency entrance" fetchpriority="high" decoding="async">
             </a>
             <header class="project-heading">
-              <p class="project-kicker">01 / 07 &nbsp;·&nbsp; Healthcare · Queensland</p>
+              <p class="project-kicker">01 / 07 &nbsp;·&nbsp; Wellness · Queensland</p>
               <h3 class="project-title" id="toowoomba-title">New Toowoomba Hospital</h3>
               <p class="project-role">Shell and Core Architectural Lead</p>
             </header>
@@ -332,12 +331,12 @@ sitemap: false
             </div>
             {% include project-map.html location="Toowoomba, QLD" query="Baillie Henderson Hospital, Toowoomba QLD" %}
           </article>
-          <article class="project" id="port-macquarie" data-project-types="healthcare" aria-labelledby="port-macquarie-title">
+          <article class="project" id="port-macquarie" data-project-types="wellness" aria-labelledby="port-macquarie-title">
             <a class="project-hero" href="../assets/images/projects/PortMac-Image%201.jpeg">
               <img src="images/cv-helipad.jpg" width="800" height="533" alt="Helipad overview" loading="lazy" decoding="async">
             </a>
             <header class="project-heading">
-              <p class="project-kicker">02 / 07 &nbsp;·&nbsp; Healthcare · New South Wales</p>
+              <p class="project-kicker">02 / 07 &nbsp;·&nbsp; Wellness · New South Wales</p>
               <h3 class="project-title" id="port-macquarie-title">Port Macquarie Helipad</h3>
               <p class="project-role">Project Architect</p>
             </header>
@@ -386,12 +385,12 @@ sitemap: false
             </div>
             {% include project-map.html location="Port Macquarie, NSW" query="Port Macquarie Base Hospital, Port Macquarie NSW" %}
           </article>
-          <article class="project" id="blayney" data-project-types="healthcare aged-care" aria-labelledby="blayney-title">
+          <article class="project" id="blayney" data-project-types="wellness aged-care" aria-labelledby="blayney-title">
             <a class="project-hero" href="../assets/images/projects/Blayney-Image%201.jpeg" data-viewer-src="images/fullscreen/blayney-image-1-2560.jpg">
               <img src="images/cv-blayney.jpg" width="800" height="445" alt="Entrance view" loading="lazy" decoding="async">
             </a>
             <header class="project-heading">
-              <p class="project-kicker">03 / 07 &nbsp;·&nbsp; Health and aged care · Blayney</p>
+              <p class="project-kicker">03 / 07 &nbsp;·&nbsp; Wellness and aged care · Blayney</p>
               <h3 class="project-title" id="blayney-title">Blayney Health One &amp; RAC</h3>
               <p class="project-role">Architect</p>
             </header>
@@ -749,14 +748,16 @@ sitemap: false
     themeToggle.hidden = false;
 
 
-    const projectFilter = document.querySelector('#project-category');
+    const projectFilter = document.querySelector('.project-filter');
+    const filterButtons = Array.from(projectFilter.querySelectorAll('button[data-filter]'));
     const projectCount = document.querySelector('#project-count');
     const projectEntries = Array.from(document.querySelectorAll('.project-index a'), (link) => ({
       link,
       project: document.getElementById(link.hash.slice(1)),
     }));
-    function updateProjectFilter() {
-      const selected = projectFilter.value;
+    function updateProjectFilter(button) {
+      const selected = button.dataset.filter;
+      filterButtons.forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
       let count = 0;
       projectEntries.forEach(({ link, project }) => {
         const matches = selected === 'all' || project.dataset.projectTypes.split(' ').includes(selected);
@@ -766,9 +767,8 @@ sitemap: false
       });
       projectCount.textContent = 'Showing ' + count + ' of ' + projectEntries.length + ' projects';
     }
-    projectFilter.value = 'all';
-    projectFilter.addEventListener('change', updateProjectFilter);
-    projectFilter.closest('.project-filter').hidden = false;
+    filterButtons.forEach((button) => button.addEventListener('click', () => updateProjectFilter(button)));
+    projectFilter.hidden = false;
 
     const viewer = document.querySelector('.image-viewer');
     const viewerImage = viewer.querySelector('img');
