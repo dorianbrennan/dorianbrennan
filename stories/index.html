@@ -12,11 +12,9 @@ body_class: page-story page-reading
 
     {% assign sorted_stories = site.stories | sort: "date" | reverse %}
     {% for story in sorted_stories %}
-    {% assign story_words = story.content | markdownify | strip_html | normalize_whitespace | number_of_words %}
-    {% assign story_minutes = story_words | plus: 219 | divided_by: 220 | at_least: 1 %}
     <article class="journal-post story-entry index-entry">
         <p class="eyebrow">
-            <time datetime="{{ story.date | date: '%Y-%m-%d' }}">{{ story.date | date: '%-d %B %Y' }}</time> · {% if story.reading_time %}{{ story.reading_time | escape }}{% else %}{{ story_minutes }} min read{% endif %}
+            <time datetime="{{ story.date | date: '%Y-%m-%d' }}">{{ story.date | date: '%-d %B %Y' }}</time>{% if story.reading_time %} · {{ story.reading_time | escape }}{% endif %}
         </p>
         <h2><a class="entry-link" href="{{ story.url | relative_url }}">{{ story.title | escape }}</a></h2>
         <div class="reading-copy">{{ story.excerpt }}</div>

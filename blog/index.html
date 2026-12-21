@@ -12,16 +12,6 @@ body_class: page-journal
             <a class="editorial-link" href="{{ '/blog/archive/' | relative_url }}">Post archive</a>
             <a class="editorial-link" href="{{ '/feed.xml' | relative_url }}">RSS</a>
         </div>
-        {% if site.posts.size > 0 %}
-        <nav class="journal-jump" aria-label="Jump to a recent post">
-            <p>Jump to a recent post</p>
-            <ul>
-            {% for post in site.posts limit:3 %}
-                <li><a href="#journal-title-{{ post.url | slugify }}">{{ post.title | escape }}</a></li>
-            {% endfor %}
-            </ul>
-        </nav>
-        {% endif %}
     </header>
     <div id="journal-feed">
         {% for post in site.posts limit:3 %}
