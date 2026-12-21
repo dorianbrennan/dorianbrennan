@@ -83,7 +83,8 @@ sitemap: false
     .profile { max-width: 69ch; }
     .profile + .profile { margin-top: .65rem; }
     .registration { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem 1rem; font-size: .9rem; }
-    .intro-aside { display: grid; gap: .5rem; }
+    .intro-aside { display: grid; gap: .35rem; margin-block-start: .85rem; }
+    .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .85rem; }
     .portfolio-download { display: inline-flex; align-items: center; justify-self: start; gap: .55rem; min-height: 44px; margin-top: .15rem; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--accent); font-size: .9rem; font-weight: 650; text-decoration: none; }
     .portfolio-download:hover { background: var(--panel); border-color: var(--accent); }
     .portfolio-download span { font-size: .78rem; color: var(--muted); font-weight: 500; }
@@ -268,12 +269,10 @@ sitemap: false
     .project-featured .project-role { font-size: .875rem; margin-top: .6rem; }
     .project-featured .feature-caption { margin-top: .65rem; }
     @media screen and (min-width: 761px) {
-      .intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(14rem,20rem); align-items: end; gap: clamp(1.25rem, 3vw, 3rem); }
+      .intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(14rem,20rem); align-items: start; gap: clamp(1.25rem, 3vw, 3rem); }
       .intro .profile-lead { margin-bottom: .4rem; }
       .intro-aside { gap: .25rem; }
-      .intro-aside .portfolio-download { grid-row: 1; }
       .intro-aside .registration { gap: 0 .65rem; }
-      .intro-aside .registration p { flex-basis: 100%; }
       .project-featured .project-summary { grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center; }
       .feature-details { padding-inline-end: clamp(.5rem, 2vw, 1.5rem); }
     }
@@ -311,19 +310,21 @@ sitemap: false
     <main>
       <header class="intro" id="profile">
         <div class="intro-copy">
-        <p class="location">Sydney, Australia</p>
-        <h1>Dorian Brennan</h1>
-        <p class="role">Associate — Health Architect at Jacobs</p>
-        <p class="profile-lead">Registered architect leading shell and core delivery for New Toowoomba Hospital.</p>
-        </div>
-        <div class="intro-aside">
+          <p class="location">Sydney, Australia</p>
+          <h1>Dorian Brennan</h1>
+          <p class="role">Associate — Health Architect at Jacobs</p>
+          <p class="profile-lead">Registered architect leading shell and core delivery for New Toowoomba Hospital.</p>
+          <div class="intro-aside">
             <div class="registration">
               <p>Registered architect</p>
               <a href="https://www.architects.nsw.gov.au/architects-register/architect/16872">New South Wales · 11475</a>
               <a href="https://www.boaq.qld.gov.au/Web/Contact_Management/Profile.aspx?ID=105180&amp;WebsiteKey=8a232f6d-4c23-4e48-80ff-669c5b50d302">Queensland · 6600</a>
             </div>
-            <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20261215-roles" download="Dorian Brennan - Architecture Portfolio.pdf">Download portfolio <span>(PDF)</span></a>
-            <a class="all-projects-link" href="#projects" data-all-projects>View all 7 projects</a>
+            <div class="intro-actions">
+              <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20261215-roles" download="Dorian Brennan - Architecture Portfolio.pdf">Download portfolio <span>(PDF)</span></a>
+              <a class="all-projects-link" href="#projects" data-all-projects>View all 7 projects</a>
+            </div>
+          </div>
         </div>
       </header>
 
