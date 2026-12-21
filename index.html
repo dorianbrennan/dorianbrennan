@@ -16,6 +16,7 @@ body_class: page-home
         {% assign latest = site.posts.first %}
         {% if latest %}
         {% assign display_cover = site.data.blog_previews[latest.image]['400'] %}
+        <div class="writing-group">
         <a class="writing-entry{% if latest.image %} has-cover{% endif %}" href="{{ latest.url | relative_url }}">
             <div>
                 <p class="eyebrow">From the blog</p>
@@ -29,9 +30,12 @@ body_class: page-home
             <img src="{{ display_cover.url | default: latest.image | relative_url }}" alt="" width="88" height="88" loading="lazy" decoding="async">
             {% endif %}
         </a>
+        <a class="editorial-link writing-section-link" href="{{ '/blog/' | relative_url }}">Browse the blog</a>
+        </div>
         {% endif %}
         {% assign selected_story = site.stories | sort: 'date' | last %}
         {% if selected_story %}
+        <div class="writing-group">
         <a class="writing-entry" href="{{ selected_story.url | relative_url }}">
             <div>
                 <p class="eyebrow">Short fiction</p>
@@ -42,6 +46,8 @@ body_class: page-home
                 {% endif %}
             </div>
         </a>
+        <a class="editorial-link writing-section-link" href="{{ '/stories/' | relative_url }}">Read the stories</a>
+        </div>
         {% endif %}
     </section>
 </section>
