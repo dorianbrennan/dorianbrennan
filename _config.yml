@@ -30,6 +30,14 @@ exclude:
   - node_modules
   - vendor
   - scripts
+  - generated_images
+  - assets/images/photo-light.jpg
+  - assets/images/photo-dark.jpg
+  - assets/fonts/source-serif-4-italic-latin.woff2
+  - assets/fonts/source-serif-4-italic-latin-ext.woff2
+  - assets/fonts/source-serif-4-normal-latin.woff2
+  - assets/fonts/source-serif-4-normal-latin-ext.woff2
+  - assets/fonts/source-serif-4-OFL.txt
 
 # Collections
 collections:

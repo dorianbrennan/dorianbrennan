@@ -5,7 +5,7 @@ import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 
 class Page(HTMLParser):
@@ -13,6 +13,7 @@ class Page(HTMLParser):
         super().__init__()
         self.meta = {}
         self.images = []
+        self.asset_urls = []
         if path is not None:
             self.feed(path.read_text(encoding="utf-8"))
 
@@ -24,6 +25,13 @@ class Page(HTMLParser):
                 self.meta[key] = attrs.get("content", "")
         elif tag == "img":
             self.images.append(attrs)
+        if tag in {"img", "script", "source"}:
+            self.asset_urls.extend(attrs[k] for k in ("src", "data-image-full", "data-light", "data-dark", "data-light-full", "data-dark-full", "data-viewer-src") if attrs.get(k))
+            self.asset_urls.extend(part.strip().split()[0] for part in attrs.get("srcset", "").split(",") if part.strip())
+        elif tag == "link" and attrs.get("rel") in {"stylesheet", "icon", "apple-touch-icon"} and attrs.get("href"):
+            self.asset_urls.append(attrs["href"])
+        elif tag == "a" and attrs.get("data-viewer-src"):
+            self.asset_urls.append(attrs["data-viewer-src"])
 
 
 def asset(root, url):
@@ -32,9 +40,9 @@ def asset(root, url):
 
 def check(root):
     # Confirm that the same public entry points and static assets are still shipped.
-    for route in ("index.html", "blog/index.html", "stories/index.html", "cv/index.html", "feed.xml", "CNAME"):
+    for route in ("index.html", "blog/index.html", "stories/index.html", "apps/index.html", "cv/index.html", "feed.xml", "CNAME"):
         assert (root / route).is_file(), f"Required site file missing: {route}"
-    for private in ("scripts", ".github", ".git", "_data", "_posts", "_stories", "_includes", "_layouts", "_config.yml"):
+    for private in ("scripts", "generated_images", ".github", ".git", "_data", "_posts", "_stories", "_includes", "_layouts", "_config.yml"):
         assert not (root / private).exists(), f"Unexpected private build source: {private}"
 
     blog = Page(root / "blog/index.html")
@@ -60,6 +68,15 @@ def check(root):
 
     for image in blog.images:
         check_blog_image(image)
+    for story_path in (root / "stories").rglob("*.html"):
+        for image in Page(story_path).images:
+            check_blog_image(image)
+    for image in Page(root / "apps/index.html").images:
+        for key in ("src", "data-light", "data-dark", "data-image-full", "data-light-full", "data-dark-full"):
+            if image.get(key):
+                assert asset(root, image[key]).is_file(), f"Missing app image: {image[key]}"
+    for unused in ("assets/images/photo-light.jpg", "assets/images/photo-dark.jpg", "assets/fonts/source-serif-4-normal-latin.woff2"):
+        assert not (root / unused).exists(), f"Obsolete asset exposed: {unused}"
     channels = ET.parse(root / "feed.xml").findall("./channel/item")
     assert channels, "No RSS items generated"
     for item in channels:
@@ -70,6 +87,11 @@ def check(root):
 
     for page_path in root.rglob("*.html"):
         page = Page(page_path)
+        page_url = "https://dorianbrennan.com/" + page_path.relative_to(root).as_posix()
+        for ref in page.asset_urls:
+            parsed = urlsplit(urljoin(page_url, ref))
+            if parsed.netloc == "dorianbrennan.com":
+                assert asset(root, parsed.geturl()).is_file(), f"{page_path}: missing local asset {ref}"
         if page.meta.get("og:type") != "article":
             continue
         for key in ("og:title", "og:description", "og:url", "og:image"):

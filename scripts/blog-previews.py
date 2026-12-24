@@ -22,7 +22,7 @@ RASTER = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 INLINE_IMAGE = re.compile(r'{%\s*include\s+article-image\.html\s+src="([^"]+)"')
 
 def sources():
-    for post in sorted((ROOT / "_posts").rglob("*")):
+    for post in sorted([*(ROOT / "_posts").rglob("*"), *(ROOT / "_stories").rglob("*")]):
         if post.suffix.lower() not in {".md", ".markdown", ".html"}:
             continue
         with post.open(encoding="utf-8-sig") as handle:

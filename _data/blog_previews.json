@@ -188,5 +188,43 @@
     },
     "source_sha256": "52f14857210c525ff8fe27a19f375424cd7eb6745a1a9208c68b9081f29eca0c",
     "preview_version": 2
+  },
+  "/assets/images/story/AWintersRide.jpeg": {
+    "400": {
+      "url": "/assets/images/blog/previews/2dd93199b213c9af-400.jpg",
+      "width": 400,
+      "height": 295
+    },
+    "800": {
+      "url": "/assets/images/blog/previews/2dd93199b213c9af-800.jpg",
+      "width": 800,
+      "height": 589
+    },
+    "1440": {
+      "url": "/assets/images/blog/previews/2dd93199b213c9af-1440.jpg",
+      "width": 1440,
+      "height": 1061
+    },
+    "source_sha256": "e54f01fade42eb1032f79a26e9623b8cf0b0451cabcbde67d0268e35240eb6e2",
+    "preview_version": 2
+  },
+  "/assets/images/story/Pantheon.jpeg": {
+    "400": {
+      "url": "/assets/images/blog/previews/7386bb24cc0f4204-400.jpg",
+      "width": 400,
+      "height": 263
+    },
+    "800": {
+      "url": "/assets/images/blog/previews/7386bb24cc0f4204-800.jpg",
+      "width": 800,
+      "height": 526
+    },
+    "1440": {
+      "url": "/assets/images/blog/previews/7386bb24cc0f4204-1440.jpg",
+      "width": 1440,
+      "height": 946
+    },
+    "source_sha256": "74770e1f95b79902a5329f6a7538b7cd54cc7cae43cb758c7814b05ded415db3",
+    "preview_version": 2
   }
 }

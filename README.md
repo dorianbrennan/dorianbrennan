@@ -34,3 +34,18 @@ keep using the original image on the index.
 Links share the article’s excerpt and cover by default. Set `description:`
 or `share_image:` to override them. Articles without a cover use the site’s
 default card.
+
+## Pre-publication checks
+
+Before publishing, run `scripts/check-site.sh`. It builds into a temporary
+folder, validates image/RSS paths and sharing metadata, and runs browser
+regressions for the seasonal calendar, appearance, galleries and responsive
+layouts. It does not change the site. GitHub also runs these checks on pushes
+to main and pull requests.
+
+The local prerequisites are Jekyll 3.10, Python 3, Node and Playwright:
+`gem install jekyll -v 3.10.0 --no-document`,
+`gem install kramdown-parser-gfm -v 1.1.0 --no-document`,
+`npm install --prefix scripts --no-save playwright@1.62.1`, then
+`scripts/node_modules/.bin/playwright install chromium`.
+Use the same image generator for stories containing the article-image include.

@@ -3,10 +3,10 @@ layout: story
 title: A Winters Ride
 date: 2014-03-30
 excerpt: I open my eyes and my body is already protesting. It’s so warm under these covers, why would you want me to get up? The sun is not even out… are you crazy? It’s too early… go back to sleep. I spend the next few minutes struggling with my other self, but knowing that in the end there is no argument. I’m still going.
-image: /assets/images/AWintersRide.jpeg
+image: /assets/images/story/AWintersRide.jpeg
 ---
 
-<img src="{{ '/assets/images/story/AWintersRide.jpeg' | relative_url }}" alt="A Winters Ride" style="display: block; margin: 20px auto; max-width: 70%; height: auto;">
+{% include article-image.html src="/assets/images/story/AWintersRide.jpeg" alt="A Winters Ride" story=true %}
 
 I open my eyes and my body is already protesting. It’s so warm under these covers, why would you want me to get up? The sun is not even out… are you crazy? It’s too early… go back to sleep. I spend the next few minutes struggling with my other self, but knowing that in the end there is no argument. I’m still going.
 
