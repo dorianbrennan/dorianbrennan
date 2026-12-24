@@ -75,3 +75,29 @@
     min-height: 44px;
     margin-bottom: 4px;
 }
+
+/* Small Valentine's signature beside the landing-page portrait. */
+.editorial-hero > .valentine-portrait {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+.valentine-signature {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 7px;
+    color: #a13c56;
+    font: 600 11px/1.3 var(--site-font);
+    letter-spacing: -.015em;
+    text-align: center;
+}
+.valentine-signature svg { flex: 0 0 18px; }
+:root[data-theme="dark"] .valentine-signature { color: #e698ad; }
+@media (max-width: 660px) {
+    .editorial-hero > .valentine-portrait { align-self: start; }
+    .valentine-signature { font-size: 9px; gap: 3px; margin-top: 5px; }
+    .valentine-signature svg { flex-basis: 14px; width: 14px; height: 14px; }
+}
