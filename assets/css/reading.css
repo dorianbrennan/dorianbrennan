@@ -127,3 +127,22 @@ body.page-about > #main.container { padding-top: 0; }
 :is(.page-journal, .page-reading) :is(.reading-copy, .reading-header .editorial-intro) {
     font-size: max(16px, calc(var(--reading-text) - 2px));
 }
+
+/* Both unfolded orientations of touch devices use one type scale. Keep the
+   layout responsive, but don't resize text simply because the display rotates. */
+@media screen and (any-pointer: coarse) and (min-width: 540px) and (min-height: 480px) and (max-width: 1100px) and (max-height: 1100px) {
+    :root {
+        --reading-title: 40px;
+        --reading-heading: 31px;
+        --reading-text: 17px;
+    }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body > nav.site-nav .site-name { font-size: 15px; }
+    body > nav.site-nav li a { font-size: 14px; }
+    .page-home .editorial-home .editorial-hero h1 { font-size: 45px; }
+    .page-home .editorial-home .editorial-intro { font-size: 17px; }
+    body.page-home .selected-writing > h2 { font-size: 26px; }
+    body.page-home .writing-entry h3 { font-size: 20px; }
+    body.page-apps .apps-header h1 { font-size: 51px; }
+    body.page-apps .app-heading h2 { font-size: 29px; }
+}

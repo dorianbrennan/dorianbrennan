@@ -198,6 +198,18 @@ sitemap: false
     @media (max-width: 480px) {
       .timeline article { grid-template-columns: 1fr; }
     }
+    /* Match the inner Duo portrait and landscape type scale. */
+    @media screen and (any-pointer: coarse) and (min-width: 540px) and (min-height: 480px) and (max-width: 1100px) and (max-height: 1100px) {
+      html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      .top nav a { font-size: .8rem; }
+      .intro h1 { font-size: 51px; }
+      .intro-description { font-size: .9rem; }
+      .intro-description .role { font-size: 1rem; }
+      .project-index a { font-size: .78rem; }
+      .project-title { font-size: 34px; }
+      h2 { font-size: 29.6px; }
+      .credential-panel h3 { font-size: 1.15rem; }
+    }
     @media print {
       :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #315983; --line: #bbb; --panel: #fff; }
       @page { size: A4; margin: 14mm; }
