@@ -1,15 +1,38 @@
-// Christmas Eve and Christmas Day 2026, Australia/Sydney (AEDT).
+// Annual snowfall from 22 December through Boxing Day, Australia/Sydney.
 (() => {
     'use strict';
 
-    const start = Date.parse('2026-12-24T00:00:00+11:00');
-    const end = Date.parse('2026-12-26T00:00:00+11:00');
-    const now = Date.now();
-    if (now < start || now >= end) return;
+    const sydney = new Intl.DateTimeFormat('en-AU', {
+        timeZone: 'Australia/Sydney',
+        year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: 'numeric', minute: 'numeric', second: 'numeric',
+        hourCycle: 'h23'
+    });
+    const parts = (time) => Object.fromEntries(
+        sydney.formatToParts(time).filter(p => p.type !== 'literal').map(p => [p.type, Number(p.value)])
+    );
+    const midnight = (year, day) => {
+        // Calculate the Sydney offset on the actual December date rather
+        // than using the visitor's timezone or a hard-coded DST offset.
+        const utc = Date.UTC(year, 11, day);
+        const p = parts(utc);
+        const localAsUTC = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+        return utc - (localAsUTC - utc);
+    };
+    const season = (now) => {
+        const year = parts(now).year;
+        const start = midnight(year, 22);
+        const end = midnight(year, 27);
+        return {
+            active: now >= start && now < end,
+            next: now < start ? start : now < end ? end : midnight(year + 1, 22)
+        };
+    };
 
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let layer = null;
     let style = null;
+    let timer;
     const remove = () => {
         layer?.remove();
         style?.remove();
@@ -17,7 +40,13 @@
     };
 
     const update = () => {
-        if (Date.now() >= end || motion.matches || document.hidden) {
+        const now = Date.now();
+        const current = season(now);
+        clearTimeout(timer);
+        // A browser timeout has a roughly 24-day limit. Long-lived tabs
+        // recheck infrequently while snow is inactive, not on every frame.
+        timer = setTimeout(update, Math.min(2147483647, Math.max(1, current.next - now)));
+        if (!current.active || motion.matches || document.hidden) {
             remove();
             return;
         }
@@ -74,14 +103,7 @@
         document.body.append(layer);
     };
 
-    const expired = () => {
-        remove();
-        motion.removeEventListener('change', update);
-        document.removeEventListener('visibilitychange', update);
-    };
-
     motion.addEventListener('change', update);
     document.addEventListener('visibilitychange', update);
-    setTimeout(expired, Math.max(0, end - Date.now()));
     update();
 })();
