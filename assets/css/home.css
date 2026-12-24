@@ -101,3 +101,108 @@
     .valentine-signature { font-size: 9px; gap: 3px; margin-top: 5px; }
     .valentine-signature svg { flex-basis: 14px; width: 14px; height: 14px; }
 }
+
+/* Annual homepage ornaments. Decorative animation never intercepts controls. */
+.editorial-hero > .seasonal-portrait {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+.seasonal-portrait > .editorial-portrait { width: 100%; height: auto; }
+.seasonal-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+    font: 600 11px/1.4 var(--site-font);
+    letter-spacing: -.01em;
+    text-align: center;
+    color: #85621d;
+}
+.seasonal-caption svg { flex-shrink: 0; }
+.seasonal-caption.anniversary { color: #34597e; }
+:root[data-theme="dark"] .seasonal-caption { color: #e7c077; }
+:root[data-theme="dark"] .seasonal-caption.anniversary { color: #adc5e3; }
+.seasonal-ghost {
+    --ghost-fill: #fffaf0;
+    --ghost-line: #637b92;
+    position: absolute;
+    right: -10px;
+    bottom: -8px;
+    transform: rotate(11deg);
+    filter: drop-shadow(0 2px 2px #0001);
+    pointer-events: none;
+}
+:root[data-theme="dark"] .seasonal-ghost { --ghost-fill: #dae1eb; --ghost-line: #bec9dc; }
+.seasonal-ghost svg { display: block; }
+.seasonal-layer {
+    --firework-0: #547598;
+    --firework-1: #bd8b39;
+    --firework-2: #7894b2;
+    --petal-0: #9e7ac9;
+    --petal-1: #b096d2;
+    --petal-2: #8a71bd;
+    --petal-detail: #7257a9;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+:root[data-theme="dark"] .seasonal-layer {
+    --firework-0: #b7d3ef;
+    --firework-1: #edd193;
+    --firework-2: #a5aec8;
+    --petal-0: #c1a1ea;
+    --petal-1: #9876c5;
+    --petal-2: #c9b9ec;
+    --petal-detail: #eee0ff;
+}
+.seasonal-ornament {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+    height: var(--size);
+    opacity: .76;
+    pointer-events: none;
+}
+.seasonal-ornament svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.new-year .seasonal-ornament {
+    animation: seasonal-burst var(--duration) var(--delay) ease-in-out infinite;
+}
+.jacaranda .seasonal-ornament {
+    animation: seasonal-petal var(--duration) var(--delay) ease-in-out infinite alternate;
+}
+@keyframes seasonal-burst {
+    0%, 100% { transform: scale(.68); opacity: .25; }
+    45%, 65% { transform: scale(1); opacity: .85; }
+}
+@keyframes seasonal-petal {
+    from { transform: translate3d(-2px, -18px, 0) rotate(-12deg); }
+    to { transform: translate3d(4px, 28px, 0) rotate(30deg); }
+}
+@media (max-width: 900px) {
+    .seasonal-layer .seasonal-ornament { display: none; }
+    .jacaranda .seasonal-ornament:nth-child(1),
+    .jacaranda .seasonal-ornament:nth-child(9),
+    .jacaranda .seasonal-ornament:nth-child(13) { display: block; left: 0; width: 9px; height: 9px; }
+    .jacaranda .seasonal-ornament:nth-child(4),
+    .jacaranda .seasonal-ornament:nth-child(5),
+    .jacaranda .seasonal-ornament:nth-child(11) { display: block; left: auto; right: 2px; width: 11px; height: 11px; }
+    .new-year .seasonal-ornament:first-child { display: block; left: auto; right: 2px; width: 20px; height: 20px; }
+    .new-year .seasonal-ornament:nth-child(3) { display: block; left: auto; right: 2px; width: 18px; height: 18px; }
+}
+@media (max-width: 660px) {
+    .editorial-hero > .seasonal-portrait { align-self: start; }
+    .seasonal-caption { font-size: 9px; gap: 4px; margin-top: 5px; }
+    .seasonal-ghost { right: -5px; bottom: -5px; }
+    .seasonal-ghost svg { width: 25px; height: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .seasonal-layer { display: none; }
+    .seasonal-ornament { animation: none !important; }
+}

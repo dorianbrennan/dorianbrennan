@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}?v=apps-20261224">
     <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v=duo-type-20261224">
     {% if page.body_class == 'page-apps' %}<link rel="stylesheet" href="{{ '/assets/css/apps.css' | relative_url }}?v=theme-pairs-20261224">{% endif %}
-    {% if page.body_class == 'page-home' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=valentine-20261224">{% endif %}
+    {% if page.body_class == 'page-home' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=seasonal-20261224">{% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/image-viewer.css' | relative_url }}?v=20261216-duo">
 </head>
 {% assign body_class = page.body_class | default: layout.body_class %}
@@ -65,6 +65,6 @@
     </dialog>
     <script src="{{ '/assets/js/image-viewer.js' | relative_url }}?v=theme-pairs-20261224" defer></script>
     <script src="{{ '/assets/js/christmas-snow.js' | relative_url }}?v=annual-20261224" defer></script>
-    {% if page.body_class == 'page-home' %}<script src="{{ '/assets/js/valentine.js' | relative_url }}" defer></script>{% endif %}
+    {% if page.body_class == 'page-home' %}<script src="{{ '/assets/js/valentine.js' | relative_url }}" defer></script><script src="{{ '/assets/js/seasonal-home.js' | relative_url }}?v=20261224" defer></script>{% endif %}
 </body>
 </html>
