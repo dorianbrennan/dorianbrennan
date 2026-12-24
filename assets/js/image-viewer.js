@@ -7,6 +7,7 @@
     const close = viewer.querySelector('button');
     const eligible = '.reading-copy img:not(.duo-app-title img), .editorial-portrait, .app-screenshot img';
     let opener;
+    let openedWithKeyboard = false;
 
     function enhance(img) {
         if (img.hasAttribute('data-image-zoom') || img.closest('a, button')) return;
@@ -33,10 +34,11 @@
         }).observe(feed, {childList: true});
     }
 
-    function show(img) {
+    function show(img, keyboard = false) {
         const src = img.dataset.imageFull || img.currentSrc || img.getAttribute('src');
         if (!src || viewer.open) return;
         opener = img;
+        openedWithKeyboard = keyboard;
         enlarged.alt = img.alt;
         enlarged.src = src;
         viewer.showModal();
@@ -48,7 +50,7 @@
     main.addEventListener('keydown', (event) => {
         if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('img[data-image-zoom]')) {
             event.preventDefault();
-            if (!event.repeat) show(event.target);
+            if (!event.repeat) show(event.target, true);
         }
     });
     close.addEventListener('click', () => viewer.close());
@@ -57,7 +59,13 @@
     });
     viewer.addEventListener('close', () => {
         enlarged.removeAttribute('src');
-        opener?.focus({preventScroll: true});
+        // After a pointer-opened app screenshot, do not leave a keyboard-style
+        // outline on the device frame. Keep focus restoration for keyboard users.
+        if (opener?.matches('.app-screenshot img') && !openedWithKeyboard) {
+            opener.blur();
+        } else {
+            opener?.focus({preventScroll: true});
+        }
         opener = null;
     });
 })();

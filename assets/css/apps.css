@@ -29,3 +29,9 @@ body.page-apps > #main.container { max-width: 1000px; }
     .apps-header { padding-block: 20px; }
     .app-screenshot img { max-width: 420px; }
 }
+
+/* Switch the app view with the site theme while keeping the frame both
+   the same size and in the same position. */
+.app-screenshot .screenshot-dark,
+:root[data-theme="dark"] .app-screenshot .screenshot-light { display: none; }
+:root[data-theme="dark"] .app-screenshot .screenshot-dark { display: block; }
