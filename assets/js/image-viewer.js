@@ -5,7 +5,7 @@
     const main = document.getElementById('main');
     const enlarged = viewer.querySelector('img');
     const close = viewer.querySelector('button');
-    const eligible = '.reading-copy img:not(.duo-app-title img), .editorial-portrait';
+    const eligible = '.reading-copy img:not(.duo-app-title img), .editorial-portrait, .app-screenshot img';
     let opener;
 
     function enhance(img) {

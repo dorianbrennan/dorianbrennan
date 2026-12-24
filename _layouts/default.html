@@ -29,8 +29,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}?v=writing-20261214">
+    <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}?v=apps-20261224">
     <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v=reading-20261214">
+    {% if page.body_class == 'page-apps' %}<link rel="stylesheet" href="{{ '/assets/css/apps.css' | relative_url }}">{% endif %}
     {% if page.body_class == 'page-home' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=reading-links-20261221">{% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/image-viewer.css' | relative_url }}?v=20261216-duo">
 </head>
@@ -43,6 +44,7 @@
             <ul>
                 <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% elsif page.collection == 'posts' or page.url == '/blog/archive/' %} aria-current="location"{% endif %}>Blog</a></li>
                 <li><a href="{{ '/stories/' | relative_url }}"{% if page.url == '/stories/' %} aria-current="page"{% elsif page.collection == 'stories' %} aria-current="location"{% endif %}>Stories</a></li>
+                <li><a href="{{ '/apps/' | relative_url }}"{% if page.url == '/apps/' %} aria-current="page"{% endif %}>Apps</a></li>
                 <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
             </ul>
             <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light or dark mode">◐</button>
@@ -61,7 +63,7 @@
         <button type="button" class="image-viewer-close" aria-label="Close image" autofocus>×</button>
         <img alt="">
     </dialog>
-    <script src="{{ '/assets/js/image-viewer.js' | relative_url }}?v=20261218" defer></script>
+    <script src="{{ '/assets/js/image-viewer.js' | relative_url }}?v=apps-20261224" defer></script>
     <script src="{{ '/assets/js/christmas-snow.js' | relative_url }}" defer></script>
 </body>
 </html>

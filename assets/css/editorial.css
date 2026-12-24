@@ -201,3 +201,21 @@ html[data-theme="dark"] body .story-full-content blockquote { background-color: 
 }
 
 button, input, select, textarea { font-family: inherit; }
+
+/* Four navigation links remain reachable on the narrow Duo cover display. */
+@media (max-width: 380px) {
+    body > nav.site-nav .container {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0 6px;
+        padding-block: 2px 0;
+    }
+    .site-nav .site-name { grid-column: 1; grid-row: 1; }
+    .site-nav .theme-toggle { grid-column: 2; grid-row: 1; }
+    .site-nav ul {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        justify-content: space-between;
+    }
+    body > nav.site-nav li a { min-height: 44px; padding-inline: 9px; }
+}
