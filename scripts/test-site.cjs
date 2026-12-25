@@ -145,6 +145,35 @@ const tests = [
    }
    await sizePage.close();
    console.log('Reading sizes, persistence, theme independence, one-row header, and all eight page types passed.');
+   // The journal and the permanent article must not enlarge decorative app icons.
+   for (const w of [375,390,430,720,1100]) {
+     const p=await create({viewport:{width:w,height:844},hasTouch:true,colorScheme:'dark'});
+     for (const route of ['/blog/','/gather-and-roam/']) {
+       await p.goto(base+route);
+       for(const size of ['small','default','large','extra-large']) {
+         await p.evaluate(size=>document.documentElement.dataset.readingSize=size,size);
+         const result=await p.evaluate(()=>{
+           const titles=[...document.querySelectorAll('.duo-app-title')];
+           const reading=titles[0]?.closest('.reading-copy');
+           const r=reading?.getBoundingClientRect();
+           return {
+             titles:titles.map(el=>{const box=el.getBoundingClientRect(),im=el.querySelector('img'),icon=im.getBoundingClientRect(),textRange=document.createRange();textRange.selectNodeContents(el.lastChild);const label=textRange.getBoundingClientRect();return {width:icon.width,height:icon.height,inside:icon.left>=box.left-.5&&icon.right<=box.right+.5&&label.left>=icon.right&&label.right<=box.right+.5,zoom:im.hasAttribute('data-image-zoom')}}),
+             photos:[...reading.querySelectorAll('.duo-shots img')].map(im=>{const box=im.getBoundingClientRect(),f=im.closest('figure').getBoundingClientRect();return {inside: box.left>=f.left-.5&&box.right<=f.right+.5&&box.left>=r.left-.5&&box.right<=r.right+.5,zoom:im.hasAttribute('data-image-zoom')}}),
+             width:document.documentElement.scrollWidth
+           };
+         });
+         assert.equal(result.titles.length,2,route);
+         for(const icon of result.titles){assert.equal(icon.width,42,route+' '+w+' icon width');assert.equal(icon.height,42);assert.ok(icon.inside,route+' '+w+' icon or label clipped');assert.equal(icon.zoom,false);}
+         assert.equal(result.photos.length,6);
+         assert.ok(result.photos.every(photo=>photo.inside&&photo.zoom),route+' '+w+' gallery');
+         assert.equal(result.width,w,route+' '+w+' page overflow');
+       }
+       await p.locator('.duo-shots img').first().click();assert.ok(await p.locator('#imageViewer').evaluate(e=>e.open));await p.keyboard.press('Escape');
+     }
+     assert.deepEqual(p.errors,[]);await p.close();
+   }
+   console.log('Gather and Roam journal/permalink icon geometry, labels and six image previews passed at five widths and four text sizes.');
+
 
  } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

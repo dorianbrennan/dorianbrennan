@@ -667,22 +667,13 @@ body.page-about main {
     margin-top: 48px;
 }
 
+/* Respect authored image dimensions, especially small inline icons. Large
+   photos remain responsive within the reading column on narrow displays. */
 .post-content img {
     display: block;
-    width: 100%;
-    max-width: 600px;
+    max-width: min(100%, 600px);
     height: auto;
     margin: 24px auto;
-}
-
-@media (max-width: 700px) {
-    .post-content img {
-        width: 100vw !important;
-        max-width: 100vw !important;
-        margin-left: 50%;
-        margin-right: 0;
-        transform: translateX(-50%);
-    }
 }
 
 .post-nav {

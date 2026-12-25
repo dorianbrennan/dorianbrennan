@@ -80,6 +80,17 @@ html:has(.image-viewer[open]), body:has(.image-viewer[open]) {
     border-radius: 10px;
     background-size: cover;
 }
+/* App marks are decorative, not article photos or gallery controls. */
+.reading-copy .duo-app-title img {
+    display: block;
+    width: 42px;
+    max-width: 42px;
+    height: 42px;
+    margin: 0;
+    transform: none;
+    border-radius: 10px;
+    object-fit: contain;
+}
 .duo-shots {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
