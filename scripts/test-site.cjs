@@ -173,6 +173,16 @@ const tests = [
      assert.deepEqual(p.errors,[]);await p.close();
    }
    console.log('Gather and Roam journal/permalink icon geometry, labels and six image previews passed at five widths and four text sizes.');
+   const fallback=await create({javaScriptEnabled:false,viewport:{width:390,height:844}});
+   await fallback.goto(base+'/cv/');
+   const nth=fallback.locator('a[href="images/fullscreen/nth-image2-2560.jpg"]');
+   assert.equal(await nth.count(),1);
+   const [download]=await Promise.all([fallback.waitForNavigation(),nth.click()]);
+   assert.equal(download.status(),200);
+   assert.match(download.url(),/nth-image2-2560\.jpg$/);
+   await fallback.close();
+   console.log('Optimised NTH full-screen image also works without JavaScript.');
+
 
 
  } finally { await browser.close(); }
