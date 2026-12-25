@@ -98,5 +98,53 @@ const tests = [
    await blog.locator('.journal-more-button').scrollIntoViewIfNeeded();await blog.waitForFunction(n=>document.querySelectorAll('.journal-post').length>n,count);assert.deepEqual(blog.errors,[]);await blog.close();
    const cv=await create({viewport:{width:1024,height:844}});await cv.goto(base+'/cv/');await cv.locator('.project-filter button').nth(1).click();assert.match(await cv.locator('#project-count').textContent(),/Showing 3 of 7/);await cv.locator('.project:not([hidden]) .project-hero').first().click();assert.ok(await cv.locator('.image-viewer').evaluate(e=>e.open));assert.deepEqual(cv.errors,[]);await cv.close();
    console.log('Theme switching, restricted storage, single-theme image loading, no-JS fallback, story zoom, blog pagination and CV gallery checks passed.');
+   // Confirm both appearance controls remain aligned, even at the largest size.
+   const sizes = {small:.9, default:1, large:1.15, 'extra-large':1.3};
+   const readingRoutes = [['/','.editorial-intro'],['/blog/','.journal-content'],['/Gather/','.reading-copy'],['/stories/','.reading-copy'],['/stories/A-Winters-Ride/','.reading-copy'],['/apps/','.app-copy > p'],['/about/','.reading-copy'],['/cv/','.profile']];
+   for (const w of [375,390,393,430,540,720,850,1100]) {
+     const p=await create({viewport:{width:w,height:w>=720?620:844},hasTouch:true,colorScheme:'dark'});
+     await p.goto(base);await p.evaluate(()=>document.fonts.ready);
+     const measure=()=>p.evaluate(()=>{
+       const button=document.querySelector('.text-size summary'), theme=document.querySelector('.theme-toggle'), name=document.querySelector('.site-name'), links=[...document.querySelectorAll('.site-nav li a')], nav=document.querySelector('.site-nav');
+       const rect=e=>e.getBoundingClientRect().toJSON();
+       return {button:rect(button),theme:rect(theme),name:rect(name),links:links.map(rect),nav:rect(nav),width:document.documentElement.scrollWidth};
+     });
+     const before=await measure();
+     assert.equal(before.width,w,'header overflow at '+w);
+     assert.ok(Math.abs(before.button.y-before.theme.y)<1,'controls not aligned at '+w);
+     assert.ok(Math.abs(before.name.y-before.button.y)<1,'site name not aligned at '+w);
+     for(const [i,r] of before.links.entries()) {
+       assert.ok(Math.abs(r.y-before.button.y)<1,'link row changed at '+w);
+       assert.ok(r.x >= (i?before.links[i-1].right:before.name.right)-.5,'overlapping nav items at '+w);
+       assert.ok(r.right <= before.button.x+.5,'link overlaps control at '+w);
+     }
+     await p.locator('.text-size summary').click();
+     const menu=await p.locator('.text-size-options').boundingBox();
+     assert.ok(menu.x>=0 && menu.x+menu.width<=w,'menu offscreen at '+w);
+     await p.locator('input[value="extra-large"]').check();
+     await p.keyboard.press('Escape');assert.equal(await p.locator('.text-size').evaluate(e=>e.open),false);
+     const after=await measure();assert.deepEqual(after,before,'header or page width changed at '+w);
+     await p.reload();assert.equal(await p.evaluate(()=>document.documentElement.dataset.readingSize),'extra-large');
+     await p.close();
+   }
+   const sizePage=await create({viewport:{width:390,height:844},hasTouch:true});
+   for(const [route,selector] of readingRoutes) {
+     await sizePage.goto(base+route);
+     const size=()=>sizePage.locator(selector).first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize));
+     await sizePage.evaluate(()=>{localStorage.setItem('reading-size','default')});await sizePage.reload();
+     const baseline=await size();
+     await sizePage.locator('.text-size summary').click();
+     for(const [key,factor] of Object.entries(sizes)){
+       await sizePage.locator('input[value="'+key+'"]').check();
+       assert.ok(Math.abs(await size()-baseline*factor)<.2,route+' '+key+' expected '+baseline*factor+' actual '+await size());
+       assert.equal(await sizePage.evaluate(()=>document.documentElement.scrollWidth),390,route+' overflow '+key);
+     }
+     await sizePage.keyboard.press('Escape');await sizePage.locator('.theme-toggle').click();
+     assert.equal(await sizePage.evaluate(()=>document.documentElement.dataset.readingSize),'extra-large');
+     assert.deepEqual(sizePage.errors,[]);
+   }
+   await sizePage.close();
+   console.log('Reading sizes, persistence, theme independence, one-row header, and all eight page types passed.');
+
  } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,58 @@
+/* Reading preference is independent of navigation and image dimensions. */
+:root { --reading-scale: 1; }
+:root[data-reading-size="small"] { --reading-scale: .9; }
+:root[data-reading-size="large"] { --reading-scale: 1.15; }
+:root[data-reading-size="extra-large"] { --reading-scale: 1.3; }
+#main, body:has(.top) main { font-size: calc(16px * var(--reading-scale)); overflow-wrap: anywhere; }
+.appearance-controls { display: flex; align-items: center; gap: 0; flex: 0 0 auto; }
+.text-size { position: relative; flex: 0 0 44px; }
+.text-size[hidden] { display: none; }
+.text-size summary {
+    list-style: none; display: grid; place-items: center; width: 44px; height: 44px;
+    cursor: pointer; color: var(--text, var(--ink)); font: 650 14px/1 Manrope, system-ui, sans-serif;
+    border-radius: 50%; position: relative;
+}
+.text-size summary::-webkit-details-marker { display: none; }
+.text-size summary::after {
+    content: ''; position: absolute; width: 31px; height: 31px; border: 1px solid var(--border, var(--line));
+    border-radius: 50%; pointer-events: none;
+}
+.text-size[open] summary { color: var(--accent); }
+.text-size summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.text-size-options {
+    position: absolute; z-index: 200; top: 100%; right: 0; width: min(220px, calc(100vw - 24px));
+    padding: 12px; border: 1px solid var(--border, var(--line)); border-radius: 12px;
+    background: var(--bg, var(--paper)); color: var(--text, var(--ink));
+    box-shadow: 0 8px 32px rgb(0 0 0 / .16); font: 500 14px/1.4 Manrope, system-ui, sans-serif;
+}
+.text-size-options legend {
+    float: left; width: 100%; margin-bottom: 4px; font-weight: 700; font-size: 13px;
+}
+.text-size-options label {
+    clear: both; display: grid; grid-template-columns: 18px 1fr auto; gap: 7px;
+    align-items: center; min-height: 44px; padding-inline: 3px; cursor: pointer;
+}
+.text-size-options input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+.text-size-options .size-percent { color: var(--text-secondary, var(--muted)); font-size: 12px; }
+body > nav.site-nav .container { grid-template-columns: auto minmax(0,1fr) auto; }
+body > nav.site-nav ul { min-width: 0; }
+@media (max-width: 660px) {
+    body > nav.site-nav .container {
+        gap: 2px; grid-template-columns: auto minmax(0,1fr) auto;
+        padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+        padding-block: 0; min-height: 51px;
+    }
+    body > nav.site-nav .site-name, body > nav.site-nav li a { font-size: 12.5px; }
+    body > nav.site-nav .site-name { grid-column: 1; grid-row: 1; }
+    body > nav.site-nav ul { grid-column: 2; grid-row: 1; width: auto; gap: 1px; justify-content: flex-end; }
+    body > nav.site-nav li a { padding-inline: 2px; min-width: 33px; min-height: 44px; }
+    body > nav.site-nav .appearance-controls { grid-column: 3; grid-row: 1; }
+}
+/* Only truly tiny viewports need a second navigation row; the two controls never separate. */
+@media (max-width: 374px) {
+    body > nav.site-nav .container { grid-template-columns: minmax(0,1fr) auto; }
+    body > nav.site-nav .appearance-controls { grid-column: 2; }
+    body > nav.site-nav ul { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-content: space-between; }
+    body > nav.site-nav li a { min-width: 44px; padding-inline: 7px; }
+}
+@media print { :root { --reading-scale: 1 !important; } .text-size { display: none !important; } }

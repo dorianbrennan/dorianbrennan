@@ -1,6 +1,6 @@
 body.page-apps > #main.container { max-width: 1000px; }
 .apps-page { padding: 0; }
-.apps-header h1 { font-size: clamp(35px, 6vw, 62px); }
+.apps-header h1 { font-size: calc((clamp(35px, 6vw, 62px)) * var(--reading-scale, 1)); }
 .apps-header { padding-bottom: 24px; border-bottom: 1px solid var(--border); }
 .apps-header .editorial-intro { max-width: 620px; }
 .app-entry {
@@ -12,13 +12,13 @@ body.page-apps > #main.container { max-width: 1000px; }
     border-bottom: 1px solid var(--border);
 }
 .app-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-.app-heading h2 { font: 420 clamp(25px, 3.4vw, 34px)/1.17 var(--site-font); letter-spacing: -.035em; margin: 0 0 3px; }
-.app-platform { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+.app-heading h2 { font: 420 calc((clamp(25px, 3.4vw, 34px)) * var(--reading-scale, 1))/1.17 var(--site-font); letter-spacing: -.035em; margin: 0 0 3px; }
+.app-platform { font-size: calc((12px) * var(--reading-scale, 1)); color: var(--text-secondary); line-height: 1.5; }
 .app-icon { flex: 0 0 60px; width: 60px; height: 60px; border-radius: 14px; object-fit: cover; }
-.app-copy > p { font-size: 16px; line-height: 1.65; color: var(--text); margin: 0; }
+.app-copy > p { font-size: calc((16px) * var(--reading-scale, 1)); line-height: 1.65; color: var(--text); margin: 0; }
 .app-screenshot { margin: 0; min-width: 0; }
 .app-screenshot img { display: block; width: 100%; height: auto; max-width: 480px; margin-inline: auto; }
-.apps-note { color: var(--text-secondary); font-size: 13px; padding-block: 20px; }
+.apps-note { color: var(--text-secondary); font-size: calc((13px) * var(--reading-scale, 1)); padding-block: 20px; }
 @media (max-width: 660px) {
     body.page-apps > #main.container { padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
     .app-entry { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 24px; }

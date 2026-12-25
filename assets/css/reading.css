@@ -14,22 +14,22 @@ body.page-reading > #main.container { max-width: 803px; }
 body.page-about > #main.container { padding-top: 0; }
 .reading-page { padding: 0; }
 .reading-header h1, #about .reading-header h1 {
-    font: var(--reading-title-weight) var(--reading-title)/.99 var(--site-font);
+    font: var(--reading-title-weight) calc((var(--reading-title)) * var(--reading-scale, 1))/.99 var(--site-font);
     letter-spacing: -.042em;
     margin: 0 0 10px;
     overflow-wrap: anywhere;
 }
 .reading-header .editorial-intro {
-    font: var(--reading-text-weight) var(--reading-text)/1.45 var(--site-font);
+    font: var(--reading-text-weight) calc((var(--reading-text)) * var(--reading-scale, 1))/1.45 var(--site-font);
     max-width: none;
 }
 .reading-page h2, .reading-page .story-entry h2 {
-    font: 355 var(--reading-heading)/1.06 var(--site-font);
+    font: 355 calc((var(--reading-heading)) * var(--reading-scale, 1))/1.06 var(--site-font);
     letter-spacing: -.033em;
     margin: 0 0 12px;
 }
 .reading-copy {
-    font: var(--reading-text-weight) var(--reading-text)/1.59 var(--site-font);
+    font: var(--reading-text-weight) calc((var(--reading-text)) * var(--reading-scale, 1))/1.59 var(--site-font);
     color: var(--text);
     margin-top: 0;
 }
@@ -103,10 +103,10 @@ body.page-about > #main.container { padding-top: 0; }
         padding-block: 18px;
     }
     .page-home .editorial-home .editorial-hero h1 {
-        font-size: clamp(39px, 5.25vw, 54px);
+        font-size: calc((clamp(39px, 5.25vw, 54px)) * var(--reading-scale, 1));
     }
     .editorial-home .editorial-intro {
-        font-size: 17px;
+        font-size: calc((17px) * var(--reading-scale, 1));
     }
     .journal-header {
         padding-block: 14px;
@@ -119,13 +119,13 @@ body.page-about > #main.container { padding-top: 0; }
 /* Keep Blog and Stories on the same, slightly smaller reading scale.
    Scope this to the writing pages so the homepage and About are unaffected. */
 :is(.page-journal, .page-reading) .reading-header h1 {
-    font-size: calc(var(--reading-title) - 7px);
+    font-size: calc((calc(var(--reading-title) - 7px)) * var(--reading-scale, 1));
 }
 :is(.page-journal, .page-reading) .reading-page h2 {
-    font-size: calc(var(--reading-heading) - 5px);
+    font-size: calc((calc(var(--reading-heading) - 5px)) * var(--reading-scale, 1));
 }
 :is(.page-journal, .page-reading) :is(.reading-copy, .reading-header .editorial-intro) {
-    font-size: max(16px, calc(var(--reading-text) - 2px));
+    font-size: calc((max(16px, calc(var(--reading-text) - 2px))) * var(--reading-scale, 1));
 }
 
 /* Both unfolded orientations of touch devices use one type scale. Keep the
@@ -139,10 +139,10 @@ body.page-about > #main.container { padding-top: 0; }
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body > nav.site-nav .site-name { font-size: 15px; }
     body > nav.site-nav li a { font-size: 14px; }
-    .page-home .editorial-home .editorial-hero h1 { font-size: 45px; }
-    .page-home .editorial-home .editorial-intro { font-size: 17px; }
-    body.page-home .selected-writing > h2 { font-size: 26px; }
-    body.page-home .writing-entry h3 { font-size: 20px; }
-    body.page-apps .apps-header h1 { font-size: 51px; }
-    body.page-apps .app-heading h2 { font-size: 29px; }
+    .page-home .editorial-home .editorial-hero h1 { font-size: calc((45px) * var(--reading-scale, 1)); }
+    .page-home .editorial-home .editorial-intro { font-size: calc((17px) * var(--reading-scale, 1)); }
+    body.page-home .selected-writing > h2 { font-size: calc((26px) * var(--reading-scale, 1)); }
+    body.page-home .writing-entry h3 { font-size: calc((20px) * var(--reading-scale, 1)); }
+    body.page-apps .apps-header h1 { font-size: calc((51px) * var(--reading-scale, 1)); }
+    body.page-apps .app-heading h2 { font-size: calc((29px) * var(--reading-scale, 1)); }
 }

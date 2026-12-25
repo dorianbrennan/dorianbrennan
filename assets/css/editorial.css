@@ -90,7 +90,7 @@ html[data-theme="dark"] body .story-full-content blockquote { background-color: 
 
 .eyebrow {
     display: block;
-    font: 700 11px/1.4 var(--site-font);
+    font: 700 calc((11px) * var(--reading-scale, 1))/1.4 var(--site-font);
     letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--accent);
@@ -98,7 +98,7 @@ html[data-theme="dark"] body .story-full-content blockquote { background-color: 
 }
 .editorial-link {
     color: var(--accent);
-    font: 700 14px/1.4 var(--site-font);
+    font: 700 calc((14px) * var(--reading-scale, 1))/1.4 var(--site-font);
     text-decoration: underline;
     text-underline-offset: .22em;
 }
@@ -114,12 +114,12 @@ html[data-theme="dark"] body .story-full-content blockquote { background-color: 
     border-bottom: 1px solid var(--border);
 }
 .editorial-hero h1, .journal-header h1 {
-    font: 500 clamp(42px, 8.2vw, 102px)/.97 var(--site-font);
+    font: 500 calc((clamp(42px, 8.2vw, 102px)) * var(--reading-scale, 1))/.97 var(--site-font);
     letter-spacing: -.065em;
     margin: 0 0 14px;
 }
 .editorial-intro {
-    font: 400 20px/1.45 var(--site-font);
+    font: 400 calc((20px) * var(--reading-scale, 1))/1.45 var(--site-font);
     max-width: 35rem;
     margin: 0;
 }
@@ -132,17 +132,17 @@ html[data-theme="dark"] body .story-full-content blockquote { background-color: 
     border-radius: 8px;
 }
 .journal-archive a { display: block; padding: 10px 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--text); }
-.journal-archive time { color: var(--text-secondary); font-size: 13px; }
+.journal-archive time { color: var(--text-secondary); font-size: calc((13px) * var(--reading-scale, 1)); }
 .journal-archive a:hover span { text-decoration: underline; text-underline-offset: .22em; }
 
 .journal-header { padding: 32px 0 24px; border-bottom: 1px solid var(--border); }
-.journal-header h1 { font-size: clamp(39px, 7vw, 76px); margin-bottom: 10px; }
-.journal-header .editorial-intro { max-width: none; font-size: 19px; }
+.journal-header h1 { font-size: calc((clamp(39px, 7vw, 76px)) * var(--reading-scale, 1)); margin-bottom: 10px; }
+.journal-header .editorial-intro { max-width: none; font-size: calc((19px) * var(--reading-scale, 1)); }
 .journal-tools { display: flex; gap: 16px; margin-top: 14px; }
 .journal-post { padding: 25px 0 29px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
-.journal-post h2 { font: 500 clamp(29px, 5vw, 51px)/1.04 var(--site-font); letter-spacing: -.045em; margin: 0 0 14px; }
+.journal-post h2 { font: 500 calc((clamp(29px, 5vw, 51px)) * var(--reading-scale, 1))/1.04 var(--site-font); letter-spacing: -.045em; margin: 0 0 14px; }
 .journal-post h2:focus { outline: none; }
-.journal-content { display: flow-root; font: 400 19px/1.62 var(--site-font); }
+.journal-content { display: flow-root; font: 400 calc((19px) * var(--reading-scale, 1))/1.62 var(--site-font); }
 .journal-content p { color: var(--text); margin: 0 0 1em; }
 .journal-content a { color: var(--accent); text-underline-offset: .18em; }
 .journal-content img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
@@ -151,7 +151,7 @@ html[data-theme="dark"] body .story-full-content blockquote { background-color: 
 .journal-content :is(ul, ol) { padding-inline-start: 1.4em; margin-block: 0 1em; }
 .journal-content pre { max-width: 100%; overflow-x: auto; }
 .journal-content iframe, .journal-content video { max-width: 100%; }
-.journal-permalink { font-size: 13px; }
+.journal-permalink { font-size: calc((13px) * var(--reading-scale, 1)); }
 .journal-more { padding: 22px 0; }
 .journal-more-button {
     font: 700 14px/1.4 var(--site-font);
@@ -178,14 +178,14 @@ html[data-theme="dark"] body .story-full-content blockquote { background-color: 
     body > nav.site-nav li a { justify-content: center; min-width: 44px; padding-inline: 5px; }
     body.page-home > #main.container, body.page-journal > #main.container { padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
     .editorial-hero { grid-template-columns: 1fr 78px; gap: 13px; min-height: 0; padding-block: 23px 20px; }
-    .editorial-hero h1 { font-size: clamp(34px, 11.7vw, 56px); margin-bottom: 10px; }
+    .editorial-hero h1 { font-size: calc((clamp(34px, 11.7vw, 56px)) * var(--reading-scale, 1)); margin-bottom: 10px; }
     .editorial-portrait { width: 78px; height: 69px; align-self: start; margin-top: 20px; border-radius: 6px; }
-    .editorial-intro, .journal-header .editorial-intro { font-size: 16px; }
+    .editorial-intro, .journal-header .editorial-intro { font-size: calc((16px) * var(--reading-scale, 1)); }
     .journal-header { padding: 19px 0 17px; }
-    .journal-header h1 { font-size: clamp(30px, 10vw, 47px); }
+    .journal-header h1 { font-size: calc((clamp(30px, 10vw, 47px)) * var(--reading-scale, 1)); }
     .journal-post { padding: 20px 0 24px; }
-    .journal-post h2 { font-size: clamp(28px, 8.5vw, 37px); margin-bottom: 10px; }
-    .journal-content { font-size: 17px; line-height: 1.55; }
+    .journal-post h2 { font-size: calc((clamp(28px, 8.5vw, 37px)) * var(--reading-scale, 1)); margin-bottom: 10px; }
+    .journal-content { font-size: calc((17px) * var(--reading-scale, 1)); line-height: 1.55; }
     .journal-content > p:first-child:has(> img:only-child) { margin: 3px 0 7px 12px; }
     .journal-archive a { flex-wrap: wrap; gap: 0 12px; }
 }
@@ -193,9 +193,9 @@ html[data-theme="dark"] body .story-full-content blockquote { background-color: 
     body > nav.site-nav .container { min-height: 46px; }
     body.page-home > #main.container, body.page-journal > #main.container { margin-top: 0; }
     .editorial-hero { min-height: 0; padding-block: 19px; }
-    .editorial-hero h1 { font-size: clamp(35px, 7vw, 71px); }
+    .editorial-hero h1 { font-size: calc((clamp(35px, 7vw, 71px)) * var(--reading-scale, 1)); }
     .journal-header { padding: 12px 0; }
-    .journal-header h1 { font-size: clamp(30px, 5.3vw, 52px); margin-bottom: 5px; }
+    .journal-header h1 { font-size: calc((clamp(30px, 5.3vw, 52px)) * var(--reading-scale, 1)); margin-bottom: 5px; }
     .journal-tools { margin-top: 7px; }
     .journal-post { padding-top: 14px; }
 }

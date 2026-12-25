@@ -10,6 +10,10 @@
             let stored;
             try { stored = localStorage.getItem('theme'); } catch {}
             if (stored !== 'dark' && stored !== 'light') stored = null;
+            try {
+                const size = localStorage.getItem('reading-size');
+                if (['small', 'default', 'large', 'extra-large'].includes(size)) document.documentElement.dataset.readingSize = size;
+            } catch {}
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
             const theme = stored || (prefersDark ? 'dark' : 'light');
             const color = theme === 'dark' ? '#141f30' : '#f5f7fb';
@@ -30,12 +34,13 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}?v=apps-20261224">
-    <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v=duo-type-20261224">
-    {% if page.body_class == 'page-apps' %}<link rel="stylesheet" href="{{ '/assets/css/apps.css' | relative_url }}?v=theme-pairs-20261224-review"><noscript><style>.theme-image { display: none !important; }</style></noscript>{% endif %}
-    {% if page.body_class == 'page-home' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=seasonal-20261224">{% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=text-size-20261225">
+    <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}?v=text-size-apps-20261224">
+    <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v=text-size-duo-type-20261224">
+    {% if page.body_class == 'page-apps' %}<link rel="stylesheet" href="{{ '/assets/css/apps.css' | relative_url }}?v=text-size-theme-pairs-20261224-review"><noscript><style>.theme-image { display: none !important; }</style></noscript>{% endif %}
+    {% if page.body_class == 'page-home' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=text-size-seasonal-20261224">{% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/image-viewer.css' | relative_url }}?v=20261216-duo">
+    <link rel="stylesheet" href="{{ '/assets/css/text-size.css' | relative_url }}?v=20261225">
 </head>
 {% assign body_class = page.body_class | default: layout.body_class %}
 <body{% if body_class %} class="{{ body_class }}"{% endif %}>
@@ -49,7 +54,10 @@
                 <li><a href="{{ '/apps/' | relative_url }}"{% if page.url == '/apps/' %} aria-current="page"{% endif %}>Apps</a></li>
                 <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
             </ul>
-            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light or dark mode">◐</button>
+            <div class="appearance-controls">
+                {% include text-size.html %}
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light or dark mode">◐</button>
+            </div>
         </div>
     </nav>
     <main class="container" id="main">
@@ -61,6 +69,7 @@
         </div>
     </footer>
     <script src="{{ '/assets/js/theme.js' | relative_url }}?v=20261224-review"></script>
+    <script src="{{ '/assets/js/text-size.js' | relative_url }}?v=20261225" defer></script>
     <dialog class="image-viewer" id="imageViewer" aria-label="Enlarged image">
         <button type="button" class="image-viewer-close" aria-label="Close image" autofocus>×</button>
         <img alt="">
