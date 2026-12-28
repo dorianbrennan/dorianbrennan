@@ -107,6 +107,8 @@ sitemap: false
     .project-hero { grid-area: cover; display: block; cursor: zoom-in; }
     .project-hero img { display: block; width: 100%; height: auto; aspect-ratio: 2.1; object-fit: cover; object-position: left center; }
     .project:first-child .project-hero img { aspect-ratio: 2.25; }
+    #moxy .project-hero { justify-self: center; max-width: 100%; }
+    #moxy .project-hero img { width: auto; max-width: 100%; max-height: min(75svh, 720px); aspect-ratio: auto; object-fit: contain; object-position: center; }
     .project-heading { grid-area: heading; }
     .project-title { font-size: calc((clamp(1.8rem, 4vw, 3.25rem)) * var(--reading-scale, 1)); line-height: 1.1; letter-spacing: -.042em; font-weight: 510; margin-block: .4rem; }
     .project-role { font-size: calc((.875rem) * var(--reading-scale, 1)); }
@@ -322,9 +324,9 @@ sitemap: false
                 </figure></li>
                     <li><figure>
                   <a href="images/fullscreen/nth-image2-2560.jpg" data-viewer-src="images/fullscreen/nth-image2-2560.jpg">
-                        <img src="images/cv-hospital-2.jpg" width="760" height="427" alt="Hospital project drawing" loading="lazy" decoding="async">
+                        <img src="images/cv-hospital-2.jpg" width="760" height="427" alt="3D render of hospital entrance" loading="lazy" decoding="async">
                       </a>
-                  <figcaption>Hospital project drawing</figcaption>
+                  <figcaption>3D render of hospital entrance</figcaption>
                 </figure></li>
                     <li><figure>
                   <a href="../assets/images/projects/NTH-Image3.jpeg">
@@ -462,9 +464,9 @@ sitemap: false
               <ul>
                 <li><figure>
                   <a href="../assets/images/projects/Glenaeon-Image%202.jpeg">
-                        <img src="images/cv-glenaeon-2.jpg" width="760" height="458" alt="Alternate building view" loading="lazy" decoding="async">
+                        <img src="images/cv-glenaeon-2.jpg" width="760" height="458" alt="3D render" loading="lazy" decoding="async">
                       </a>
-                  <figcaption>Alternate building view</figcaption>
+                  <figcaption>3D render</figcaption>
                 </figure></li>
                     <li><figure>
                   <a href="../assets/images/projects/Glenaeon-Image%203.jpeg" data-viewer-src="images/fullscreen/glenaeon-image-3-2560.jpg">
@@ -490,7 +492,7 @@ sitemap: false
           </article>
           <article class="project" id="the-grove" data-project-types="aged-care" aria-labelledby="the-grove-title">
             <a class="project-hero" href="../assets/images/projects/StBasils-Image%203.jpeg">
-              <img src="images/cv-grove.jpg" width="800" height="479" alt="Restoration overview" loading="lazy" decoding="async">
+              <img src="images/cv-grove.jpg" width="800" height="479" alt="Interior of The Grove chapel" loading="lazy" decoding="async">
             </a>
             <header class="project-heading">
               <p class="project-kicker">05 / 07 &nbsp;·&nbsp; Retirement living and aged care · Randwick</p>
@@ -505,15 +507,15 @@ sitemap: false
               <ul>
                 <li><figure>
                   <a href="../assets/images/projects/StBasils-Image%201.jpeg">
-                        <img src="images/cv-grove-1.jpg" width="544" height="760" alt="Terrace house restoration view" loading="lazy" decoding="async">
+                        <img src="images/cv-grove-1.jpg" width="544" height="760" alt="View of ILU's" loading="lazy" decoding="async">
                       </a>
-                  <figcaption>Terrace house restoration view</figcaption>
+                  <figcaption>View of ILU's</figcaption>
                 </figure></li>
                     <li><figure>
                   <a href="../assets/images/projects/StBasils-Image%202.jpeg">
-                        <img src="images/cv-grove-2.jpg" width="638" height="760" alt="Alternate restoration view" loading="lazy" decoding="async">
+                        <img src="images/cv-grove-2.jpg" width="638" height="760" alt="Chapel with hand placed glass and mirror" loading="lazy" decoding="async">
                       </a>
-                  <figcaption>Alternate restoration view</figcaption>
+                  <figcaption>Chapel with hand placed glass and mirror</figcaption>
                 </figure></li>
                     {% include project-photos.html folder="the-grove" %}
               </ul>
@@ -532,8 +534,8 @@ sitemap: false
             {% include project-map.html location="Randwick, NSW" query="57–63 St Pauls Street, Randwick NSW" %}
           </article>
           <article class="project" id="moxy" data-project-types="hospitality" aria-labelledby="moxy-title">
-            <a class="project-hero" href="../assets/images/projects/PittSt-Image%202.jpeg">
-              <img src="images/cv-moxy.jpg" width="800" height="561" alt="Alternate hotel rendering" loading="lazy" decoding="async">
+            <a class="project-hero" href="../assets/images/projects/PittSt-Image%201.jpeg">
+              <img src="../assets/images/projects/PittSt-Image%201.jpeg" width="488" height="800" alt="Hotel rendering" loading="lazy" decoding="async">
             </a>
             <header class="project-heading">
               <p class="project-kicker">06 / 07 &nbsp;·&nbsp; Hospitality · New South Wales</p>
@@ -547,10 +549,10 @@ sitemap: false
               </div>
               <ul>
                 <li><figure>
-                  <a href="../assets/images/projects/PittSt-Image%201.jpeg">
-                        <img src="images/cv-moxy-1.jpg" width="463" height="760" alt="Hotel rendering" loading="lazy" decoding="async">
+                  <a href="../assets/images/projects/PittSt-Image%202.jpeg">
+                        <img src="images/cv-moxy.jpg" width="800" height="561" alt="Façade materials axonometric views" loading="lazy" decoding="async">
                       </a>
-                  <figcaption>Hotel rendering</figcaption>
+                  <figcaption>Façade materials axonometric views</figcaption>
                 </figure></li>
                     <li><figure>
                   <a href="../assets/images/projects/PittSt-Image%203.jpeg">
@@ -607,15 +609,15 @@ sitemap: false
               <ul>
                 <li><figure>
                   <a href="../assets/images/projects/HAHS-Image%202.jpeg">
-                        <img src="images/cv-hurlstone-2.jpg" width="760" height="469" alt="Site plan" loading="lazy" decoding="async">
+                        <img src="images/cv-hurlstone-2.jpg" width="760" height="469" alt="Material selection" loading="lazy" decoding="async">
                       </a>
-                  <figcaption>Site plan</figcaption>
+                  <figcaption>Material selection</figcaption>
                 </figure></li>
                     <li><figure>
                   <a href="../assets/images/projects/HAHS-Image%203.jpeg">
-                        <img src="images/cv-hurlstone-3.jpg" width="760" height="547" alt="Wall section" loading="lazy" decoding="async">
+                        <img src="images/cv-hurlstone-3.jpg" width="760" height="547" alt="Site plan" loading="lazy" decoding="async">
                       </a>
-                  <figcaption>Wall section</figcaption>
+                  <figcaption>Site plan</figcaption>
                 </figure></li>
                     {% include project-photos.html folder="hurlstone-agricultural-high-school" %}
               </ul>
