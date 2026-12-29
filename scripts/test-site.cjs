@@ -197,7 +197,10 @@ const tests = [
        assert.equal(await page.locator('.project-overview:visible').count(),total);
        assert.equal(await page.locator('.project .project-hero:visible').count(),total);
        assert.ok(await page.locator('.project-gallery img').count()>=29);
-       assert.ok(await page.locator('.project-location a[href^="https://maps.apple.com/"]').count()>=7);
+       assert.ok(await page.locator('.project-location p:visible').count()>=7);
+       assert.equal(await page.locator('.project-location a').count(),0);
+       assert.equal(await page.locator('#professional-profile p.profile:visible').count(),3);
+       assert.ok(await page.evaluate(()=>document.querySelector('#professional-profile').getBoundingClientRect().bottom<=document.querySelector('#projects').getBoundingClientRect().top+.5));
        assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'noindex, nofollow');
        assert.equal(await page.locator('.portfolio-download').getAttribute('download'),'Dorian Brennan - Architecture Portfolio.pdf');
        for (const key of ['small','default','large','extra-large']) {

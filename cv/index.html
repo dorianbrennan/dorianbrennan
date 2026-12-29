@@ -92,7 +92,10 @@ sitemap: false
     .career-links a { display: inline-flex; align-items: center; min-height: 36px; font-size: calc(.78rem * var(--reading-scale, 1)); text-decoration: none; }
     .career-links a:hover { text-decoration: underline; }
     .profile { max-width: 69ch; }
-    .profile + .profile { margin-top: .65rem; }
+    .profile + .profile { margin-top: .55rem; }
+    #professional-profile { border-top: 0; padding-block: 0 1.25rem; gap: .55rem; }
+    #professional-profile-heading { font-size: calc(1.3rem * var(--reading-scale, 1)); font-weight: 650; letter-spacing: -.025em; }
+    #professional-profile .profile { max-width: 88ch; font-size: calc(.9rem * var(--reading-scale, 1)); line-height: 1.6; color: var(--ink); }
     .section { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.3rem; padding-block: clamp(1.8rem, 4vw, 3rem); border-top: 1px solid var(--line); }
     .project-index { border-block: 1px solid var(--line); padding-block: .65rem .25rem; margin-bottom: 1rem; }
     .project-index-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; }
@@ -130,7 +133,6 @@ sitemap: false
     .project-overview p, .project-location p { font-size: calc(.875rem * var(--reading-scale, 1)); line-height: 1.65; }
     .project p + p { margin-top: .7rem; }
     .project-location { margin-top: 1.1rem; }
-    .location-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: calc(.8rem * var(--reading-scale, 1)); font-weight: 620; }
     .project-gallery { grid-area: gallery; min-width: 0; border-top: 1px solid var(--line); padding-top: .75rem; }
     .gallery-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; margin-bottom: .45rem; }
     .gallery-heading p { font-size: calc(.72rem * var(--reading-scale, 1)); }
@@ -308,6 +310,15 @@ sitemap: false
         </nav>
       </aside>
       <div class="archive-content">
+      <section class="section" id="professional-profile" aria-labelledby="professional-profile-heading">
+        <h2 id="professional-profile-heading">Professional profile</h2>
+        <div>
+          <p class="profile">I am an architect and design practitioner with over 18 years of experience. I have led and contributed to award-winning projects across Australia in healthcare, hospitality, integrated communities, residential, mixed-use, education, sport, public and justice.</p>
+          <p class="profile">As a project lead, I work hands-on across all stages, from concept design to construction. I focus on technical coordination and team development, balancing client objectives with the needs of the communities the projects serve.</p>
+          <p class="profile">I lead architectural registration groups, helping the next generation of architects develop their professional knowledge and prepare for registration.</p>
+        </div>
+      </section>
+
 
       <section id="projects" aria-labelledby="projects-heading">
         <div class="project-index">
@@ -335,7 +346,7 @@ sitemap: false
                     <p>The New Toowoomba Hospital was designed as a new tertiary healthcare facility on the heritage-listed Baillie Henderson site in the regional city of Toowoomba, approximately 130 kilometres west of Brisbane. The design comprised approximately 80,000 square metres of clinical and non-clinical accommodation distributed across eight storeys.</p>
                     <p>The project formed part of the Queensland Government’s commitment to more than $10 billion in hospital and health infrastructure investment under the Capacity Expansion Program, aimed at increasing healthcare capacity and improving services across the state.</p>
             </div>
-              {% include project-map.html location="Toowoomba, QLD" query="Baillie Henderson Hospital, Toowoomba QLD" %}
+              {% include project-map.html location="Toowoomba, QLD" %}
             </div>
             <div class="project-gallery" role="group" aria-label="New Toowoomba Hospital images">
               <div class="gallery-heading">
@@ -402,7 +413,7 @@ sitemap: false
                     <p>NBRS was engaged to relocate the existing ground-level helipad at Port Macquarie Base Hospital to a state-of-the-art rooftop helipad positioned above the current Emergency Department. The former helipad was located to the east of the hospital site, surrounded by at-grade parking and separated from the Emergency Department, operating theatres and inpatient (IPU) wards. This separation compromised the efficiency and safety of patient transfers.</p>
                     <p>The relocation delivered a new helipad constructed on Level 4 above the Emergency Department on Level 2. To ensure seamless patient transfer from the helipad to the emergency treatment areas, a dedicated passenger/bed lift was designed, along with an enclosed pedestrian link and patient transfer corridor. These improvements enhance control, safety and response times, enabling clinical staff to commence treatment more quickly.</p>
             </div>
-              {% include project-map.html location="Port Macquarie, NSW" query="Port Macquarie Base Hospital, Port Macquarie NSW" %}
+              {% include project-map.html location="Port Macquarie, NSW" %}
             </div>
             <div class="project-gallery" role="group" aria-label="Port Macquarie Helipad images">
               <div class="gallery-heading">
@@ -462,7 +473,7 @@ sitemap: false
                     <p>Imaging services comprise general X-ray facilities, with a visiting radiographer from Cowra Health Service attending onsite two days per week.</p>
                     <p>The project also integrates community health, outpatient and ambulatory care, and hospital services delivered by Western NSW Local Health District (LHD).</p>
             </div>
-              {% include project-map.html location="Blayney, NSW" query="3 Osman Street, Blayney NSW" %}
+              {% include project-map.html location="Blayney, NSW" %}
             </div>
             <div class="project-gallery" role="group" aria-label="Blayney Health One &amp; RAC images">
               <div class="gallery-heading">
@@ -509,7 +520,7 @@ sitemap: false
                     <p>The proposed renewal project will deliver 60 new premium independent living apartments (ILAs) within the 207 Forest Way precinct. The development includes a selection of two- and three-bedroom apartments, thoughtfully designed to provide flexibility, comfort, and sustainable living while embracing the best of indoor–outdoor living.</p>
                     <p>Eastern-facing apartments will also enjoy scenic views towards the Northern Beaches coastline.</p>
             </div>
-              {% include project-map.html location="Belrose, NSW" query="207 Forest Way, Belrose NSW" %}
+              {% include project-map.html location="Belrose, NSW" %}
             </div>
             <div class="project-gallery" role="group" aria-label="Glenaeon images">
               <div class="gallery-heading">
@@ -556,7 +567,7 @@ sitemap: false
                     <p>The site forms part of the curtilage of the historic Brigidine Convent, with more than 50% of the land covered by magnificent fig trees. It is located in the centre of The Spot village.</p>
                     <p>Sustainable design considerations balance resident comfort with enhanced as-built and operational energy efficiency. These initiatives include a predominantly north/northeast orientation for the majority of apartments; landscaped roof terraces; material selection based on environmental performance; the provision of natural light and ventilation to almost all habitable and circulation areas; and water storage and reuse for landscape irrigation.</p>
             </div>
-              {% include project-map.html location="Randwick, NSW" query="57–63 St Pauls Street, Randwick NSW" %}
+              {% include project-map.html location="Randwick, NSW" %}
             </div>
             <div class="project-gallery" role="group" aria-label="The Grove images">
               <div class="gallery-heading">
@@ -601,7 +612,7 @@ sitemap: false
               <h4>Project overview</h4>
                     <p>Moxy's new 35-storey hotel will be located on Pitt St in the heart of the CBD. The development will contain: Over 300 hotel rooms, multiple retail spaces, restaurants, rooftop bar, hotel offices and EOT facilities.</p>
             </div>
-              {% include project-map.html location="Sydney, NSW" query="375 Pitt Street, Sydney NSW" %}
+              {% include project-map.html location="Sydney, NSW" %}
             </div>
             <div class="project-gallery" role="group" aria-label="Moxy Hotel Pitt Street images">
               <div class="gallery-heading">
@@ -666,7 +677,7 @@ sitemap: false
                     <p>The boarding facilities upgrade has delivered two new dormitory buildings providing accommodation for 180 students, along with dormitory monitor rooms, senior and junior common rooms, bathrooms and associated amenities, overnight accommodation for staff, and permanent staff residences.</p>
                     <p>The new farm hub has delivered a dairy shed and milking parlour, a co-located learning space, calf, beef, pig, and chicken sheds, commodity and storage sheds, new farm equipment and irrigation systems, the relocation of the existing sheep shed, and expanded hydroponic facilities.</p>
             </div>
-              {% include project-map.html location="Glenfield, NSW" query="Hurlstone Agricultural High School, Glenfield NSW" %}
+              {% include project-map.html location="Glenfield, NSW" %}
             </div>
             <div class="project-gallery" role="group" aria-label="Hurlstone Agricultural High School images">
               <div class="gallery-heading">
@@ -720,14 +731,6 @@ sitemap: false
         </div>
       </section>
 
-      <section class="section" id="professional-profile" aria-labelledby="professional-profile-heading">
-        <h2 id="professional-profile-heading">Professional profile</h2>
-        <div>
-          <p class="profile">I am an architect and design practitioner with over 18 years of experience. I have led and contributed to award-winning projects across Australia in healthcare, hospitality, integrated communities, residential, mixed-use, education, sport, public and justice.</p>
-          <p class="profile">As a project lead, I work hands-on across all stages, from concept design to construction. I focus on technical coordination and team development, balancing client objectives with the needs of the communities the projects serve.</p>
-          <p class="profile">I lead architectural registration groups, helping the next generation of architects develop their professional knowledge and prepare for registration.</p>
-        </div>
-      </section>
 
       <section class="section" id="credentials" aria-labelledby="credentials-heading">
         <h2 id="credentials-heading">Credentials</h2>
