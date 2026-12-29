@@ -203,7 +203,8 @@ const tests = [
        assert.equal(await page.locator('#the-grove .project-gallery img').evaluateAll(els=>els.filter(e=>e.alt==='Architectural elevation').length),1);
        assert.ok(await page.locator('#the-grove .project-gallery').evaluate(e=>getComputedStyle(e.querySelector('.project-cover')).gridColumnStart==='1'&&getComputedStyle(e.querySelector('.project-cover')).gridColumnEnd==='-1'));
        assert.equal(await page.locator('#virtual-court-study .project-hero img').getAttribute('src'),'images/virtual-court-figure-12.jpg');
-       assert.equal(await page.locator('#virtual-court-study .project-publication a').count(),2);
+       assert.equal(await page.locator('#virtual-court-study .project-publication a').count(),1);
+       assert.equal(await page.locator('#virtual-court-study .project-publication a').getAttribute('href'),'https://courtofthefuture.org/wp-content/uploads/2019/10/Virtual-Court-Study-Pilot.pdf');
        assert.ok(await page.locator('.project').evaluateAll(els=>els.every(e=>getComputedStyle(e.querySelector('.project-my-role h4')).color===getComputedStyle(e.querySelector('.project-overview h4')).color)));
        assert.ok(await page.locator('.project-location p:visible').count()>=7);
        assert.equal(await page.locator('.project-location a').count(),0);
