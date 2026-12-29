@@ -145,11 +145,13 @@ sitemap: false
     .project-overview { max-width: 72ch; }
     .project h4 { margin: 0 0 .5rem; }
     .project-my-role p { font-size: var(--cv-body-size); line-height: 1.65; color: var(--ink); }
-    .project-overview h4, .project-location h4, .gallery-heading h4 { color: var(--muted); }
+    .project-location h4, .gallery-heading h4 { color: var(--muted); }
     .project-overview p { font-size: var(--cv-body-size); line-height: 1.65; }
     .project-location p { font-size: var(--cv-meta-size); line-height: 1.5; }
     .project p + p { margin-top: .7rem; }
-    .project-location { margin-top: 1.1rem; }
+    .project-location, .project-publication { margin-top: 1.1rem; }
+    .project-publication p { font-size: var(--cv-body-size); line-height: 1.65; }
+    #virtual-court-study .project-cover img { max-width: 36rem; max-height: none; aspect-ratio: 328 / 174; object-fit: contain; object-position: left center; }
     .project-gallery { grid-area: gallery; min-width: 0; border-top: 1px solid var(--line); padding-top: .75rem; }
     .gallery-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; margin-bottom: .45rem; }
     .gallery-heading p { font-size: var(--cv-meta-size); }
@@ -352,7 +354,7 @@ sitemap: false
         <div class="project-list">
           <article class="project" id="toowoomba" data-project-types="wellness" aria-labelledby="toowoomba-title">
             <header class="project-heading">
-              <p class="project-kicker">01 / 07 &nbsp;·&nbsp; Wellness · Queensland</p>
+              <p class="project-kicker">01 / 08 &nbsp;·&nbsp; Wellness · Queensland</p>
               <h3 class="project-title" id="toowoomba-title">New Toowoomba Hospital</h3>
               <p class="project-role">Shell and Core Architectural Lead</p>
             </header>
@@ -419,7 +421,7 @@ sitemap: false
           </article>
           <article class="project" id="port-macquarie" data-project-types="wellness" aria-labelledby="port-macquarie-title">
             <header class="project-heading">
-              <p class="project-kicker">02 / 07 &nbsp;·&nbsp; Wellness · New South Wales</p>
+              <p class="project-kicker">02 / 08 &nbsp;·&nbsp; Wellness · New South Wales</p>
               <h3 class="project-title" id="port-macquarie-title">Port Macquarie Helipad</h3>
               <p class="project-role">Project Architect</p>
             </header>
@@ -477,7 +479,7 @@ sitemap: false
           </article>
           <article class="project" id="blayney" data-project-types="wellness aged-care" aria-labelledby="blayney-title">
             <header class="project-heading">
-              <p class="project-kicker">03 / 07 &nbsp;·&nbsp; Wellness and aged care · Blayney</p>
+              <p class="project-kicker">03 / 08 &nbsp;·&nbsp; Wellness and aged care · Blayney</p>
               <h3 class="project-title" id="blayney-title">Blayney Health One &amp; RAC</h3>
               <p class="project-role">Architect</p>
             </header>
@@ -525,7 +527,7 @@ sitemap: false
           </article>
           <article class="project" id="glenaeon" data-project-types="aged-care" aria-labelledby="glenaeon-title">
             <header class="project-heading">
-              <p class="project-kicker">04 / 07 &nbsp;·&nbsp; Retirement living · Belrose</p>
+              <p class="project-kicker">04 / 08 &nbsp;·&nbsp; Retirement living · Belrose</p>
               <h3 class="project-title" id="glenaeon-title">Glenaeon</h3>
               <p class="project-role">Architectural documentation</p>
             </header>
@@ -572,7 +574,7 @@ sitemap: false
           </article>
           <article class="project" id="the-grove" data-project-types="aged-care" aria-labelledby="the-grove-title">
             <header class="project-heading">
-              <p class="project-kicker">05 / 07 &nbsp;·&nbsp; Retirement living and aged care · Randwick</p>
+              <p class="project-kicker">05 / 08 &nbsp;·&nbsp; Retirement living and aged care · Randwick</p>
               <h3 class="project-title" id="the-grove-title">The Grove</h3>
               <p class="project-role">Architectural documentation</p>
             </header>
@@ -619,7 +621,7 @@ sitemap: false
           </article>
           <article class="project" id="moxy" data-project-types="hospitality" aria-labelledby="moxy-title">
             <header class="project-heading">
-              <p class="project-kicker">06 / 07 &nbsp;·&nbsp; Hospitality · New South Wales</p>
+              <p class="project-kicker">06 / 08 &nbsp;·&nbsp; Hospitality · New South Wales</p>
               <h3 class="project-title" id="moxy-title">Moxy Hotel Pitt Street</h3>
               <p class="project-role">Project Architect</p>
             </header>
@@ -682,7 +684,7 @@ sitemap: false
           </article>
           <article class="project" id="hurlstone" data-project-types="education" aria-labelledby="hurlstone-title">
             <header class="project-heading">
-              <p class="project-kicker">07 / 07 &nbsp;·&nbsp; Education · Glenfield</p>
+              <p class="project-kicker">07 / 08 &nbsp;·&nbsp; Education · Glenfield</p>
               <h3 class="project-title" id="hurlstone-title">Hurlstone Agricultural High School</h3>
               <p class="project-role">Project team</p>
             </header>
@@ -724,6 +726,43 @@ sitemap: false
                   <figcaption>Site plan</figcaption>
                 </figure></li>
                     {% include project-photos.html folder="hurlstone-agricultural-high-school" %}
+              </ul>
+            </div>
+          </article>
+          <article class="project" id="virtual-court-study" data-project-types="justice" aria-labelledby="virtual-court-study-title">
+            <header class="project-heading">
+              <p class="project-kicker">08 / 08 &nbsp;·&nbsp; Justice · Research and innovation · 2018</p>
+              <h3 class="project-title" id="virtual-court-study-title">Virtual Court Study</h3>
+              <p class="project-role">Associate · PTW Architects</p>
+            </header>
+            <div class="project-my-role">
+              <h4>My role</h4>
+              <p>As an Associate at PTW, I developed the virtual tribunal room in Autodesk Revit for the proof-of-concept stage of the Virtual Court Study. The digital model provided an architectural setting into which individually filmed participants could be placed, exploring how the spatial relationships and character of a courtroom could be conveyed in a virtual environment.</p>
+            </div>
+            <div class="project-context">
+              <div class="project-overview">
+                <h4>Project overview</h4>
+                <p>The study investigated how court and tribunal hearings could take place remotely without a traditional courtroom. The subsequent pilot compared virtual and face-to-face hearings across 40 simulated proceedings involving 181 participants, examining communication, participation and the experience of the hearing environment.</p>
+              </div>
+              <div class="project-publication">
+                <h4>Research publication</h4>
+                <p><a href="https://courtofthefuture.org/wp-content/uploads/2019/10/Virtual-Court-Study-Pilot.pdf">Virtual Court Study: Report of a Pilot Test 2018</a> · Western Sydney University, 2019.</p>
+                <p><a href="https://courtofthefuture.org/wp-content/uploads/2019/10/Virtual-Court-Study-Pilot.pdf#page=13">View Figure 12 in the report</a></p>
+              </div>
+            </div>
+            <div class="project-gallery" role="group" aria-label="Virtual Court Study images">
+              <div class="gallery-heading">
+                <h4>Project images</h4>
+                <p>Tap an image to enlarge</p>
+              </div>
+              <ul role="list">
+                <li class="project-cover"><figure>
+                  <a class="project-hero" href="images/virtual-court-figure-12.jpg">
+                    <img src="images/virtual-court-figure-12.jpg" width="328" height="174" alt="Virtual tribunal room — 3D architectural environment developed by Dorian Brennan at PTW. Figure 12." loading="lazy" decoding="async">
+                  </a>
+                  <figcaption>Virtual tribunal room · 3D architectural environment developed at PTW</figcaption>
+                </figure></li>
+                {% include project-photos.html folder="virtual-court-study" %}
               </ul>
             </div>
           </article>
@@ -861,7 +900,7 @@ sitemap: false
     const projectHeader = document.querySelector('.project-index');
     projectDirectory.append(careerLinks);
     const wideArchive = window.matchMedia('(min-width: 840px)');
-    const categoryNames = { wellness: 'Wellness', 'aged-care': 'Aged care & retirement living', education: 'Education', hospitality: 'Hospitality' };
+    const categoryNames = { wellness: 'Wellness', 'aged-care': 'Aged care & retirement living', education: 'Education', hospitality: 'Hospitality', justice: 'Justice' };
     const categoryName = key => categoryNames[key] || key.replace(/-/g, ' ').replace(/^./, x => x.toUpperCase());
     const projectEntries = Array.from(document.querySelectorAll('.project-list > .project'), (project, index) => ({
       project, number: String(index + 1).padStart(2, '0'),

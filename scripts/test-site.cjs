@@ -183,20 +183,23 @@ const tests = [
    await fallback.close();
    console.log('Optimised NTH full-screen image also works without JavaScript.');
    // CV: role-first hierarchy, project navigation, filtering, appearance, images and future growth.
-   const expectedIds=['toowoomba','port-macquarie','blayney','glenaeon','the-grove','moxy','hurlstone'];
+   const expectedIds=['toowoomba','port-macquarie','blayney','glenaeon','the-grove','moxy','hurlstone','virtual-court-study'];
    for (const [w,h,touch] of [[320,740,true],[390,844,true],[620,850,true],[850,620,true],[1024,768,false],[1440,900,false]]) {
      for (const theme of ['light','dark']) {
        const page=await create({viewport:{width:w,height:h},hasTouch:touch,colorScheme:theme});
        await page.goto(base+'/cv/');
        await page.evaluate(()=>document.fonts.ready);
-       // Seven original articles, no project needs to be opened to expose its role or gallery.
+       // All eight baseline articles, no project needs to be opened to expose its role or gallery.
        const ids=await page.locator('.project').evaluateAll(els=>els.map(e=>e.id));
        assert.ok(expectedIds.every(id=>ids.includes(id)));assert.equal(new Set(ids).size,ids.length);
        const total=ids.length;
        assert.equal(await page.locator('.project-my-role:visible').count(),total);
        assert.equal(await page.locator('.project-overview:visible').count(),total);
        assert.equal(await page.locator('.project .project-hero:visible').count(),total);
-       assert.ok(await page.locator('.project-gallery img').count()>=29);
+       assert.ok(await page.locator('.project-gallery img').count()>=30);
+       assert.equal(await page.locator('#virtual-court-study .project-hero img').getAttribute('src'),'images/virtual-court-figure-12.jpg');
+       assert.equal(await page.locator('#virtual-court-study .project-publication a').count(),2);
+       assert.ok(await page.locator('.project').evaluateAll(els=>els.every(e=>getComputedStyle(e.querySelector('.project-my-role h4')).color===getComputedStyle(e.querySelector('.project-overview h4')).color)));
        assert.ok(await page.locator('.project-location p:visible').count()>=7);
        assert.equal(await page.locator('.project-location a').count(),0);
        assert.equal(await page.locator('#professional-profile p.profile:visible').count(),3);
@@ -239,6 +242,12 @@ const tests = [
        const hospitality=await page.locator('.project[data-project-types~="hospitality"]').evaluateAll(els=>els.map(el=>el.id));
        await filter('hospitality').click();
        assert.deepEqual(await page.locator('.project:visible').evaluateAll(els=>els.map(el=>el.id)),hospitality);
+       const justice=await page.locator('.project[data-project-types~="justice"]').evaluateAll(els=>els.map(el=>el.id));
+       await filter('justice').click();
+       assert.deepEqual(await page.locator('.project:visible').evaluateAll(els=>els.map(el=>el.id)),justice);
+       await page.locator('#virtual-court-study .project-hero').click();
+       await page.waitForFunction(()=>document.querySelector('.image-viewer img').naturalWidth===328);
+       await page.keyboard.press('Escape');
        await filter('all').click();
        assert.equal(await page.locator('#archive-index a').count(),total);
        if(w<840){ await page.locator('.project-jump').click(); assert.equal(await page.locator('.project-jump').getAttribute('aria-expanded'),'true'); }
@@ -263,15 +272,15 @@ const tests = [
    }
    const noScript=await create({javaScriptEnabled:false,viewport:{width:390,height:844}});
    await noScript.goto(base+'/cv/'); assert.equal(await noScript.locator('.project-my-role:visible').count(),await noScript.locator('.project').count());
-   assert.ok(await noScript.locator('.project-gallery img:visible').count()>=29); await noScript.close();
-   // Render an eighth project and an additional gallery image without changing the source index.
+   assert.ok(await noScript.locator('.project-gallery img:visible').count()>=30); await noScript.close();
+   // Render an additional project and an additional gallery image without changing the source index.
    const growth=await create({viewport:{width:1440,height:900}});
    const originalSource=fs.readFileSync(path.join(build,'cv/index.html'),'utf8');
    const originalCount=(originalSource.match(/<article class="project"/g)||[]).length;
    await growth.route(base+'/cv/', async route=>{
      const source=fs.readFileSync(path.join(build,'cv/index.html'),'utf8');
      const project=source.match(/<article class="project" id="hurlstone"[\s\S]*?<\/article>/)[0];
-     const added=project.replace('id="hurlstone"','id="new-example"').replaceAll('hurlstone-title','new-example-title').replace('data-project-types="education"','data-project-types="test-example-category"').replace('Hurlstone Agricultural High School','Example new project').replace('07 / 07','08 / 08');
+     const added=project.replace('id="hurlstone"','id="new-example"').replaceAll('hurlstone-title','new-example-title').replace('data-project-types="education"','data-project-types="test-example-category"').replace('Hurlstone Agricultural High School','Example new project').replace('07 / 08','09 / 09');
      const updated=source.replace(project,project+added.replace('</ul>','<li><img src="images/cv-hurlstone.jpg" alt="Additional example photo"></li></ul>'));
      await route.fulfill({body:updated,contentType:'text/html'});
    });
