@@ -183,20 +183,24 @@ const tests = [
    await fallback.close();
    console.log('Optimised NTH full-screen image also works without JavaScript.');
    // CV: role-first hierarchy, project navigation, filtering, appearance, images and future growth.
-   const expectedIds=['toowoomba','port-macquarie','blayney','glenaeon','the-grove','moxy','hurlstone','virtual-court-study'];
+   const expectedIds=['toowoomba','port-macquarie','blayney','glenaeon','the-grove','moxy','hurlstone','coffs-harbour','virtual-court-study'];
    for (const [w,h,touch] of [[320,740,true],[390,844,true],[620,850,true],[850,620,true],[1024,768,false],[1440,900,false]]) {
      for (const theme of ['light','dark']) {
        const page=await create({viewport:{width:w,height:h},hasTouch:touch,colorScheme:theme});
        await page.goto(base+'/cv/');
        await page.evaluate(()=>document.fonts.ready);
-       // All eight baseline articles, no project needs to be opened to expose its role or gallery.
+       // All nine baseline articles, no project needs to be opened to expose its role or gallery.
        const ids=await page.locator('.project').evaluateAll(els=>els.map(e=>e.id));
        assert.ok(expectedIds.every(id=>ids.includes(id)));assert.equal(new Set(ids).size,ids.length);
        const total=ids.length;
        assert.equal(await page.locator('.project-my-role:visible').count(),total);
        assert.equal(await page.locator('.project-overview:visible').count(),total);
        assert.equal(await page.locator('.project .project-hero:visible').count(),total);
-       assert.ok(await page.locator('.project-gallery img').count()>=34);
+       assert.ok(await page.locator('.project-gallery img').count()>=41);
+       assert.ok(ids.indexOf('coffs-harbour')<ids.indexOf('virtual-court-study'));
+       assert.ok(await page.locator('#coffs-harbour .project-gallery img').count()>=7);
+       assert.equal(await page.locator('#coffs-harbour .project-hero').getAttribute('href'),'../assets/images/projects/coffs-harbour-DSC1603a.jpeg');
+       assert.ok(await page.locator('#coffs-harbour .project-section').evaluate(e=>getComputedStyle(e).gridColumnStart==='1'&&getComputedStyle(e).gridColumnEnd==='-1'));
        assert.ok(await page.locator('#the-grove .project-gallery img').count()>=7);
        assert.equal(await page.locator('#the-grove .project-hero').getAttribute('href'),'../assets/images/projects/MLF_2017_PTW_St_Basils_00529.jpg');
        assert.equal(await page.locator('#the-grove .project-gallery img').evaluateAll(els=>els.filter(e=>e.alt==='Interior of The Grove chapel').length),1);
@@ -255,6 +259,10 @@ const tests = [
        const justice=await page.locator('.project[data-project-types~="justice"]').evaluateAll(els=>els.map(el=>el.id));
        await filter('justice').click();
        assert.deepEqual(await page.locator('.project:visible').evaluateAll(els=>els.map(el=>el.id)),justice);
+       await page.locator('#coffs-harbour .project-hero').click();
+       await page.waitForFunction(()=>document.querySelector('.image-viewer img').naturalWidth===2048);
+       assert.match(await page.locator('.viewer-position').textContent(),/^1 \/ /);
+       await page.keyboard.press('Escape');
        await page.locator('#virtual-court-study .project-hero').click();
        await page.waitForFunction(()=>document.querySelector('.image-viewer img').naturalWidth===328);
        await page.keyboard.press('Escape');
@@ -282,7 +290,7 @@ const tests = [
    }
    const noScript=await create({javaScriptEnabled:false,viewport:{width:390,height:844}});
    await noScript.goto(base+'/cv/'); assert.equal(await noScript.locator('.project-my-role:visible').count(),await noScript.locator('.project').count());
-   assert.ok(await noScript.locator('.project-gallery img:visible').count()>=34); await noScript.close();
+   assert.ok(await noScript.locator('.project-gallery img:visible').count()>=41); await noScript.close();
    // Render an additional project and an additional gallery image without changing the source index.
    const growth=await create({viewport:{width:1440,height:900}});
    const originalSource=fs.readFileSync(path.join(build,'cv/index.html'),'utf8');
