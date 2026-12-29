@@ -200,6 +200,10 @@ const tests = [
        assert.ok(await page.locator('.project-location p:visible').count()>=7);
        assert.equal(await page.locator('.project-location a').count(),0);
        assert.equal(await page.locator('#professional-profile p.profile:visible').count(),3);
+       assert.equal(await page.locator('.archive-sidebar a[href="#professional-profile"]').count(),1);
+       assert.equal(await page.locator('.profile-jump').isVisible(),w>=840);
+       if(w>=840)assert.ok(await page.evaluate(()=>document.querySelector('.profile-jump').getBoundingClientRect().bottom<=document.querySelector('.directory-title').getBoundingClientRect().top));
+
        assert.ok(await page.evaluate(()=>document.querySelector('#professional-profile').getBoundingClientRect().bottom<=document.querySelector('#projects').getBoundingClientRect().top+.5));
        assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'noindex, nofollow');
        assert.equal(await page.locator('.portfolio-download').getAttribute('download'),'Dorian Brennan - Architecture Portfolio.pdf');
@@ -210,14 +214,16 @@ const tests = [
            const size=e=>parseFloat(getComputedStyle(e).fontSize);
            const roles=[...document.querySelectorAll('.project')].map(el=>{
              const heading=el.querySelector('.project-heading'),role=el.querySelector('.project-my-role'),gallery=el.querySelector('.project-gallery'),context=el.querySelector('.project-context');
-             return {roleFirst:r(heading).bottom<=r(role).top+.5 && r(role).bottom<=r(gallery).top+.5, roleEmphasis:size(role.querySelector('p'))>size(context.querySelector('p')), card:getComputedStyle(role).borderRadius==='12px'&&getComputedStyle(role).borderLeftWidth==='1px'&&getComputedStyle(role).backgroundColor!==getComputedStyle(document.body).backgroundColor, width:r(role).width, text:role.textContent.trim().length, within:r(role).right<=innerWidth+.5&&r(gallery).right<=innerWidth+.5};
+             return {roleFirst:r(heading).bottom<=r(role).top+.5 && r(role).bottom<=r(gallery).top+.5, roleEmphasis:size(role.querySelector('p'))===size(context.querySelector('p'))&&getComputedStyle(role.querySelector('p')).color!==getComputedStyle(context.querySelector('p')).color, card:getComputedStyle(role).borderRadius==='12px'&&getComputedStyle(role).borderLeftWidth==='1px'&&getComputedStyle(role).backgroundColor!==getComputedStyle(document.body).backgroundColor, width:r(role).width, text:role.textContent.trim().length, within:r(role).right<=innerWidth+.5&&r(gallery).right<=innerWidth+.5};
            });
            const controls=[document.querySelector('.text-size summary'),document.querySelector('.theme-toggle')].map(r);
            const cover=document.querySelector('#moxy .project-hero img');
-           return {overflow:document.documentElement.scrollWidth, roles, sameRow:Math.abs(controls[0].y-controls[1].y)<1, fit:getComputedStyle(cover).objectFit, index:document.querySelector('#archive-index').hidden};
+           const profileHeading=document.querySelector('#professional-profile-heading'),projectHeading=document.querySelector('#projects-heading'),profileText=document.querySelector('#professional-profile .profile'),roleText=document.querySelector('.project-my-role p');
+           return {typography:[projectHeading,document.querySelector('#experience-heading'),document.querySelector('#credentials-heading')].every(e=>size(e)===size(profileHeading)&&getComputedStyle(e).fontWeight===getComputedStyle(profileHeading).fontWeight)&&size(profileText)===size(roleText)&&getComputedStyle(profileText).fontWeight==='400'&&getComputedStyle(roleText).fontWeight==='400'&&getComputedStyle(document.querySelector('.project-role')).fontWeight==='650'&&getComputedStyle(document.querySelector('.project-title')).fontWeight==='700',overflow:document.documentElement.scrollWidth, roles, sameRow:Math.abs(controls[0].y-controls[1].y)<1, fit:getComputedStyle(cover).objectFit, index:document.querySelector('#archive-index').hidden};
          });
          assert.equal(a.overflow,w,'CV horizontal overflow at '+w+' '+theme+' '+key);
          assert.ok(a.sameRow,'CV appearance controls not aligned at '+w);
+         assert.ok(a.typography,'Professional profile typography differs at '+w+' '+key);
          assert.equal(a.fit,'contain','Moxy tower cropping');
          assert.ok(a.roles.every(r=>r.roleFirst&&r.roleEmphasis&&r.card&&r.within&&r.width>120&&r.text>100),JSON.stringify({w,theme,key,roles:a.roles}));
          assert.equal(a.index,w<840);
@@ -248,6 +254,10 @@ const tests = [
        await page.waitForFunction(()=>document.querySelector('.image-viewer img').naturalWidth>0);
        await page.keyboard.press('ArrowRight'); assert.match(await page.locator('.viewer-position').textContent(),/^2 \/ /);
        await page.keyboard.press('Escape'); assert.equal(await page.locator('.image-viewer').evaluate(e=>e.open),false);
+       await page.locator('#experience').evaluate(e=>e.scrollIntoView({block:'start'}));
+       await page.waitForFunction(()=>document.querySelector('.career-links a[href="#experience"]').getAttribute('aria-current')==='location');
+       assert.equal(await page.locator('#archive-index a[aria-current]').count(),0);
+
        assert.deepEqual(page.errors,[]); await page.close();
      }
    }
