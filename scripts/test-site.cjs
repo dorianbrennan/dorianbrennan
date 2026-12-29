@@ -196,7 +196,12 @@ const tests = [
        assert.equal(await page.locator('.project-my-role:visible').count(),total);
        assert.equal(await page.locator('.project-overview:visible').count(),total);
        assert.equal(await page.locator('.project .project-hero:visible').count(),total);
-       assert.ok(await page.locator('.project-gallery img').count()>=30);
+       assert.ok(await page.locator('.project-gallery img').count()>=34);
+       assert.ok(await page.locator('#the-grove .project-gallery img').count()>=7);
+       assert.equal(await page.locator('#the-grove .project-hero').getAttribute('href'),'../assets/images/projects/MLF_2017_PTW_St_Basils_00529.jpg');
+       assert.equal(await page.locator('#the-grove .project-gallery img').evaluateAll(els=>els.filter(e=>e.alt==='Interior of The Grove chapel').length),1);
+       assert.equal(await page.locator('#the-grove .project-gallery img').evaluateAll(els=>els.filter(e=>e.alt==='Architectural elevation').length),1);
+       assert.ok(await page.locator('#the-grove .project-gallery').evaluate(e=>getComputedStyle(e.querySelector('.project-cover')).gridColumnStart==='1'&&getComputedStyle(e.querySelector('.project-cover')).gridColumnEnd==='-1'));
        assert.equal(await page.locator('#virtual-court-study .project-hero img').getAttribute('src'),'images/virtual-court-figure-12.jpg');
        assert.equal(await page.locator('#virtual-court-study .project-publication a').count(),2);
        assert.ok(await page.locator('.project').evaluateAll(els=>els.every(e=>getComputedStyle(e.querySelector('.project-my-role h4')).color===getComputedStyle(e.querySelector('.project-overview h4')).color)));
@@ -240,6 +245,10 @@ const tests = [
        assert.equal(await page.locator('#archive-index a').count(),aged.length);
        assert.equal(await page.locator('#project-count').textContent(),'Showing '+aged.length+' of '+total+' projects');
        const hospitality=await page.locator('.project[data-project-types~="hospitality"]').evaluateAll(els=>els.map(el=>el.id));
+       await page.locator('#the-grove .project-hero').click();
+       await page.waitForFunction(()=>document.querySelector('.image-viewer img').naturalWidth===2048);
+       assert.match(await page.locator('.viewer-position').textContent(),/^1 \/ /);
+       await page.keyboard.press('Escape');
        await filter('hospitality').click();
        assert.deepEqual(await page.locator('.project:visible').evaluateAll(els=>els.map(el=>el.id)),hospitality);
        const justice=await page.locator('.project[data-project-types~="justice"]').evaluateAll(els=>els.map(el=>el.id));
@@ -272,7 +281,7 @@ const tests = [
    }
    const noScript=await create({javaScriptEnabled:false,viewport:{width:390,height:844}});
    await noScript.goto(base+'/cv/'); assert.equal(await noScript.locator('.project-my-role:visible').count(),await noScript.locator('.project').count());
-   assert.ok(await noScript.locator('.project-gallery img:visible').count()>=30); await noScript.close();
+   assert.ok(await noScript.locator('.project-gallery img:visible').count()>=34); await noScript.close();
    // Render an additional project and an additional gallery image without changing the source index.
    const growth=await create({viewport:{width:1440,height:900}});
    const originalSource=fs.readFileSync(path.join(build,'cv/index.html'),'utf8');

@@ -164,6 +164,8 @@ sitemap: false
     .project-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 1.65; object-fit: contain; object-position: center; }
     .project-gallery .project-cover img { aspect-ratio: 1.45; max-height: 440px; }
     .project-gallery figcaption { color: var(--muted); font-size: var(--cv-meta-size); margin-top: .35rem; }
+    #the-grove .project-gallery ul > .project-cover { grid-column: 1 / -1; grid-row: auto; }
+    #the-grove .project-cover img { aspect-ratio: 2048 / 1246; object-fit: contain; }
     #moxy .project-cover img { width: 100%; height: auto; max-height: min(70svh, 520px); aspect-ratio: 488 / 800; object-fit: contain; }
     @media (min-width: 840px) and (max-width: 1120px) {
       .cv-layout { grid-template-columns: minmax(10rem, 12rem) minmax(0,1fr); gap: 1.2rem; }
@@ -598,10 +600,11 @@ sitemap: false
                 <p>Tap an image to enlarge</p>
               </div>
               <ul role="list">
-                <li class="project-cover"><figure><a class="project-hero" href="../assets/images/projects/StBasils-Image%203.jpeg">
-              <img src="images/cv-grove.jpg" width="800" height="479" alt="Interior of The Grove chapel" loading="lazy" decoding="async">
-            </a>
-                  <figcaption>Interior of The Grove chapel</figcaption>
+                <li class="project-cover"><figure>
+                  <a class="project-hero" href="../assets/images/projects/MLF_2017_PTW_St_Basils_00529.jpg">
+                    <img src="images/cv-grove-entrance.jpg" width="1200" height="730" alt="Main entrance and street frontage" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption>Main entrance and street frontage</figcaption>
                 </figure></li>
                 <li><figure>
                   <a href="../assets/images/projects/StBasils-Image%201.jpeg">
@@ -614,6 +617,29 @@ sitemap: false
                         <img src="images/cv-grove-2.jpg" width="638" height="760" alt="Chapel with hand placed glass and mirror" loading="lazy" decoding="async">
                       </a>
                   <figcaption>Chapel with hand placed glass and mirror</figcaption>
+                </figure></li>
+                <li><figure><a href="../assets/images/projects/StBasils-Image%203.jpeg">
+              <img src="images/cv-grove.jpg" width="800" height="479" alt="Interior of The Grove chapel" loading="lazy" decoding="async">
+            </a>
+                  <figcaption>Interior of The Grove chapel</figcaption>
+                </figure></li>
+                <li><figure>
+                  <a href="../assets/images/projects/MLF_2017_PTW_St_Basils_00456.jpg">
+                    <img src="images/cv-grove-lounge.jpg" width="800" height="543" alt="Residents’ lounge" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption>Residents’ lounge</figcaption>
+                </figure></li>
+                <li><figure>
+                  <a href="../assets/images/projects/MLF_2017_PTW_St_Basils_00067.jpg">
+                    <img src="images/cv-grove-seating.jpg" width="800" height="606" alt="Window-side seating with district views" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption>Window-side seating with district views</figcaption>
+                </figure></li>
+                <li><figure>
+                  <a href="../assets/images/projects/The-Grove-Elevation.png">
+                    <img src="images/cv-grove-elevation.png" width="1000" height="492" alt="Architectural elevation" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption>Architectural elevation</figcaption>
                 </figure></li>
                     {% include project-photos.html folder="the-grove" %}
               </ul>
