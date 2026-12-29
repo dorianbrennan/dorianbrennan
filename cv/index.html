@@ -124,7 +124,7 @@ sitemap: false
     .project-heading { grid-area: heading; }
     .project-title { font-size: calc(clamp(1.65rem,2.5vw,2rem) * var(--reading-scale, 1)); line-height: 1.15; letter-spacing: -.04em; font-weight: 720; margin-block: .25rem .3rem; }
     .project-role { font-size: calc(.95rem * var(--reading-scale, 1)); font-weight: 700; color: var(--ink); }
-    .project-my-role { grid-area: role; min-width: 0; border-inline-start: 3px solid var(--accent); padding-inline-start: .95rem; }
+    .project-my-role { grid-area: role; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: var(--panel); }
     .project-context { grid-area: context; min-width: 0; }
     .project-overview { max-width: 72ch; }
     .project h4 { margin: 0 0 .5rem; }
@@ -234,7 +234,7 @@ sitemap: false
       .project { grid-template-columns: minmax(0,1fr); grid-template-areas: "heading" "role" "gallery" "context"; gap: 1rem; padding-bottom: 1.75rem; }
       .project:not([hidden]) ~ .project:not([hidden]) { padding-top: 1.3rem; }
       .project-title { font-size: calc(1.5rem * var(--reading-scale, 1)); }
-      .project-my-role { padding-inline-start: .7rem; }
+      .project-my-role { padding: 14px; }
       .project-gallery ul { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem .65rem; }
       .project-gallery li, .project-gallery ul:has(> li:nth-child(3)) > .project-cover { grid-column: auto; grid-row: auto; }
       .project-gallery ul > .project-cover, .project-gallery ul:has(> li:nth-child(3)) > .project-cover { grid-column: 1 / -1; }
@@ -262,6 +262,7 @@ sitemap: false
       .intro h1 { font-size: 36pt; }
       .project-title, h2 { font-size: 18pt; }
       .project-my-role, .project-overview { margin-top: .7rem; }
+      .project-my-role { background: transparent; border: 1px solid var(--line); padding: .5rem; }
       .section { gap: .45rem; padding-block: .8rem; }
       .credential-grid { display: block; }
       .credential-panel { margin-block-end: .45rem; padding: .65rem; break-inside: avoid; }

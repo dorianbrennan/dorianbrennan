@@ -210,7 +210,7 @@ const tests = [
            const size=e=>parseFloat(getComputedStyle(e).fontSize);
            const roles=[...document.querySelectorAll('.project')].map(el=>{
              const heading=el.querySelector('.project-heading'),role=el.querySelector('.project-my-role'),gallery=el.querySelector('.project-gallery'),context=el.querySelector('.project-context');
-             return {roleFirst:r(heading).bottom<=r(role).top+.5 && r(role).bottom<=r(gallery).top+.5, roleEmphasis:size(role.querySelector('p'))>size(context.querySelector('p')), width:r(role).width, text:role.textContent.trim().length, within:r(role).right<=innerWidth+.5&&r(gallery).right<=innerWidth+.5};
+             return {roleFirst:r(heading).bottom<=r(role).top+.5 && r(role).bottom<=r(gallery).top+.5, roleEmphasis:size(role.querySelector('p'))>size(context.querySelector('p')), card:getComputedStyle(role).borderRadius==='12px'&&getComputedStyle(role).borderLeftWidth==='1px'&&getComputedStyle(role).backgroundColor!==getComputedStyle(document.body).backgroundColor, width:r(role).width, text:role.textContent.trim().length, within:r(role).right<=innerWidth+.5&&r(gallery).right<=innerWidth+.5};
            });
            const controls=[document.querySelector('.text-size summary'),document.querySelector('.theme-toggle')].map(r);
            const cover=document.querySelector('#moxy .project-hero img');
@@ -219,7 +219,7 @@ const tests = [
          assert.equal(a.overflow,w,'CV horizontal overflow at '+w+' '+theme+' '+key);
          assert.ok(a.sameRow,'CV appearance controls not aligned at '+w);
          assert.equal(a.fit,'contain','Moxy tower cropping');
-         assert.ok(a.roles.every(r=>r.roleFirst&&r.roleEmphasis&&r.within&&r.width>120&&r.text>100),JSON.stringify({w,theme,key,roles:a.roles}));
+         assert.ok(a.roles.every(r=>r.roleFirst&&r.roleEmphasis&&r.card&&r.within&&r.width>120&&r.text>100),JSON.stringify({w,theme,key,roles:a.roles}));
          assert.equal(a.index,w<840);
        }
        await page.evaluate(()=>document.documentElement.dataset.readingSize='default');
