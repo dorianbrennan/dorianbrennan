@@ -105,7 +105,7 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  .gallery-label{margin-top:4mm;margin-bottom:2mm;flex:none}
  .gallery{flex:1;min-height:0;display:grid;gap:2.8mm;align-content:stretch}
  figure{min-width:0;min-height:0;display:flex;flex-direction:column}
- .picture{flex:1;min-height:0;background:var(--soft);display:flex;align-items:center;justify-content:center}
+ .picture{flex:1;min-height:0;background:white;display:flex;align-items:center;justify-content:center}
  .picture img{width:100%;height:100%;object-fit:contain;display:block}
  figcaption{font-size:7.25pt;line-height:1.25;margin-top:1mm;color:#465b72;overflow-wrap:anywhere;flex:none}
  figcaption b{font-weight:750;color:var(--blue);margin-right:1mm}
