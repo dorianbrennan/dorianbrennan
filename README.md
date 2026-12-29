@@ -66,3 +66,14 @@ The gallery automatically includes new images, and the viewer navigates them
 in order. Existing curated captions and supplied aspect ratios are preserved.
 Use descriptive filenames for additional images. Run the pre-publication
 checks before pushing; review both light and dark layouts.
+
+
+## Rebuilding the printable portfolio
+
+After updating CV content, build the Jekyll site to a temporary directory, then run
+`node scripts/build-portfolio.cjs <built-site-directory> cv/dorian-brennan-portfolio.pdf`.
+The generator uses Playwright (the same installation used for website checks), the
+rendered CV, local images and local Manrope fonts. It uses one A4 page per project
+plus the profile page, and fails if an image is missing or the layout overflows.
+Render and visually check every resulting PDF page; update the portfolio download
+query version when publishing a replacement PDF.
