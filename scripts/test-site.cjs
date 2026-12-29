@@ -205,6 +205,7 @@ const tests = [
        assert.equal(await page.locator('#the-grove .project-hero').getAttribute('href'),'../assets/images/projects/MLF_2017_PTW_St_Basils_00529.jpg');
        assert.equal(await page.locator('#the-grove .project-gallery img').evaluateAll(els=>els.filter(e=>e.alt==='Interior of The Grove chapel').length),1);
        assert.equal(await page.locator('#the-grove .project-gallery img').evaluateAll(els=>els.filter(e=>e.alt==='Architectural elevation').length),1);
+       assert.equal(await page.locator('#the-grove img[alt="Window-side seating with ocean views"]').count(),1);
        assert.ok(await page.locator('#the-grove .project-gallery').evaluate(e=>getComputedStyle(e.querySelector('.project-cover')).gridColumnStart==='1'&&getComputedStyle(e.querySelector('.project-cover')).gridColumnEnd==='-1'));
        assert.equal(await page.locator('#virtual-court-study .project-hero img').getAttribute('src'),'images/virtual-court-figure-12.jpg');
        assert.equal(await page.locator('#virtual-court-study .project-publication a').count(),1);
