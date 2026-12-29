@@ -49,3 +49,20 @@ The local prerequisites are Jekyll 3.10, Python 3, Node and Playwright:
 `npm install --prefix scripts --no-save playwright@1.62.1`, then
 `scripts/node_modules/.bin/playwright install chromium`.
 Use the same image generator for stories containing the article-image include.
+
+## Adding CV projects and photos
+
+The CV is an unlisted, noindex page at `cv/index.html`. Add each project as a
+single article in `.project-list`, following an existing project. Give it a
+unique ID, a title, space-separated category keys in `data-project-types`,
+your full role text, the overview and the cover/gallery. The project index,
+numbers, counts and category filters are generated from these articles, so no
+separate navigation list needs editing. Keep the first category as the
+project's primary category; additional categories are also filterable.
+
+For more images, add them to the matching project folder in
+`assets/images/projects/` (see that project's `project-photos.html` include).
+The gallery automatically includes new images, and the viewer navigates them
+in order. Existing curated captions and supplied aspect ratios are preserved.
+Use descriptive filenames for additional images. Run the pre-publication
+checks before pushing; review both light and dark layouts.

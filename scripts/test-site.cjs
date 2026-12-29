@@ -96,7 +96,7 @@ const tests = [
    }
    const blog=await create({viewport:{width:390,height:844}});await blog.goto(base+'/blog/');const count=await blog.locator('.journal-post').count();
    await blog.locator('.journal-more-button').scrollIntoViewIfNeeded();await blog.waitForFunction(n=>document.querySelectorAll('.journal-post').length>n,count);assert.deepEqual(blog.errors,[]);await blog.close();
-   const cv=await create({viewport:{width:1024,height:844}});await cv.goto(base+'/cv/');await cv.locator('.project-filter button').nth(1).click();assert.match(await cv.locator('#project-count').textContent(),/Showing 3 of 7/);await cv.locator('.project:not([hidden]) .project-hero').first().click();assert.ok(await cv.locator('.image-viewer').evaluate(e=>e.open));assert.deepEqual(cv.errors,[]);await cv.close();
+   const cv=await create({viewport:{width:1024,height:844}});await cv.goto(base+'/cv/');const totalCV=await cv.locator('.project').count(), wellnessCV=await cv.locator('.project[data-project-types~="wellness"]').count();await cv.locator('.project-filter button[data-filter="wellness"]').click();assert.equal(await cv.locator('#project-count').textContent(),'Showing '+wellnessCV+' of '+totalCV+' projects');await cv.locator('.project:not([hidden]) .project-hero').first().click();assert.ok(await cv.locator('.image-viewer').evaluate(e=>e.open));assert.deepEqual(cv.errors,[]);await cv.close();
    console.log('Theme switching, restricted storage, single-theme image loading, no-JS fallback, story zoom, blog pagination and CV gallery checks passed.');
    // Confirm both appearance controls remain aligned, even at the largest size.
    const sizes = {small:.9, default:1, large:1.15, 'extra-large':1.3};
@@ -182,6 +182,95 @@ const tests = [
    assert.match(download.url(),/nth-image2-2560\.jpg$/);
    await fallback.close();
    console.log('Optimised NTH full-screen image also works without JavaScript.');
+   // CV: role-first hierarchy, project navigation, filtering, appearance, images and future growth.
+   const expectedIds=['toowoomba','port-macquarie','blayney','glenaeon','the-grove','moxy','hurlstone'];
+   for (const [w,h,touch] of [[320,740,true],[390,844,true],[620,850,true],[850,620,true],[1024,768,false],[1440,900,false]]) {
+     for (const theme of ['light','dark']) {
+       const page=await create({viewport:{width:w,height:h},hasTouch:touch,colorScheme:theme});
+       await page.goto(base+'/cv/');
+       await page.evaluate(()=>document.fonts.ready);
+       // Seven original articles, no project needs to be opened to expose its role or gallery.
+       const ids=await page.locator('.project').evaluateAll(els=>els.map(e=>e.id));
+       assert.ok(expectedIds.every(id=>ids.includes(id)));assert.equal(new Set(ids).size,ids.length);
+       const total=ids.length;
+       assert.equal(await page.locator('.project-my-role:visible').count(),total);
+       assert.equal(await page.locator('.project-overview:visible').count(),total);
+       assert.equal(await page.locator('.project .project-hero:visible').count(),total);
+       assert.ok(await page.locator('.project-gallery img').count()>=29);
+       assert.ok(await page.locator('.project-location a[href^="https://maps.apple.com/"]').count()>=7);
+       assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'noindex, nofollow');
+       assert.equal(await page.locator('.portfolio-download').getAttribute('download'),'Dorian Brennan - Architecture Portfolio.pdf');
+       for (const key of ['small','default','large','extra-large']) {
+         await page.evaluate(k=>document.documentElement.dataset.readingSize=k,key);
+         const a=await page.evaluate(()=>{
+           const r=e=>e.getBoundingClientRect();
+           const size=e=>parseFloat(getComputedStyle(e).fontSize);
+           const roles=[...document.querySelectorAll('.project')].map(el=>{
+             const heading=el.querySelector('.project-heading'),role=el.querySelector('.project-my-role'),gallery=el.querySelector('.project-gallery'),context=el.querySelector('.project-context');
+             return {roleFirst:r(heading).bottom<=r(role).top+.5 && r(role).bottom<=r(gallery).top+.5, roleEmphasis:size(role.querySelector('p'))>size(context.querySelector('p')), width:r(role).width, text:role.textContent.trim().length, within:r(role).right<=innerWidth+.5&&r(gallery).right<=innerWidth+.5};
+           });
+           const controls=[document.querySelector('.text-size summary'),document.querySelector('.theme-toggle')].map(r);
+           const cover=document.querySelector('#moxy .project-hero img');
+           return {overflow:document.documentElement.scrollWidth, roles, sameRow:Math.abs(controls[0].y-controls[1].y)<1, fit:getComputedStyle(cover).objectFit, index:document.querySelector('#archive-index').hidden};
+         });
+         assert.equal(a.overflow,w,'CV horizontal overflow at '+w+' '+theme+' '+key);
+         assert.ok(a.sameRow,'CV appearance controls not aligned at '+w);
+         assert.equal(a.fit,'contain','Moxy tower cropping');
+         assert.ok(a.roles.every(r=>r.roleFirst&&r.roleEmphasis&&r.within&&r.width>120&&r.text>100),JSON.stringify({w,theme,key,roles:a.roles}));
+         assert.equal(a.index,w<840);
+       }
+       await page.evaluate(()=>document.documentElement.dataset.readingSize='default');
+       // Filtering updates the list, full content and grouped directory together.
+       const filter=key=>page.locator('.project-filter button[data-filter="'+key+'"]');
+       const aged=await page.locator('.project[data-project-types~="aged-care"]').evaluateAll(els=>els.map(el=>el.id));
+       await filter('aged-care').click();
+       assert.deepEqual(await page.locator('.project:visible').evaluateAll(els=>els.map(el=>el.id)),aged);
+       assert.equal(await page.locator('#archive-index a').count(),aged.length);
+       assert.equal(await page.locator('#project-count').textContent(),'Showing '+aged.length+' of '+total+' projects');
+       const hospitality=await page.locator('.project[data-project-types~="hospitality"]').evaluateAll(els=>els.map(el=>el.id));
+       await filter('hospitality').click();
+       assert.deepEqual(await page.locator('.project:visible').evaluateAll(els=>els.map(el=>el.id)),hospitality);
+       await filter('all').click();
+       assert.equal(await page.locator('#archive-index a').count(),total);
+       if(w<840){ await page.locator('.project-jump').click(); assert.equal(await page.locator('.project-jump').getAttribute('aria-expanded'),'true'); }
+       await page.locator('#archive-index a[href="#moxy"]').click();
+       await page.waitForFunction(()=>location.hash==='#moxy');
+       await page.waitForFunction(()=>document.querySelector('#archive-index a[href="#moxy"]').getAttribute('aria-current')==='location');
+       if(w<840)assert.equal(await page.locator('#archive-index').isVisible(),false);
+       // Hero opens at first image, keyboard navigation and close are preserved.
+       const hero=page.locator('#moxy .project-hero');
+       await hero.click(); assert.ok(await page.locator('.image-viewer').evaluate(e=>e.open));
+       assert.match(await page.locator('.viewer-position').textContent(),/^1 \/ /);
+       assert.match(await page.locator('.image-viewer img').getAttribute('src'),/PittSt-Image%201/);
+       await page.waitForFunction(()=>document.querySelector('.image-viewer img').naturalWidth>0);
+       await page.keyboard.press('ArrowRight'); assert.match(await page.locator('.viewer-position').textContent(),/^2 \/ /);
+       await page.keyboard.press('Escape'); assert.equal(await page.locator('.image-viewer').evaluate(e=>e.open),false);
+       assert.deepEqual(page.errors,[]); await page.close();
+     }
+   }
+   const noScript=await create({javaScriptEnabled:false,viewport:{width:390,height:844}});
+   await noScript.goto(base+'/cv/'); assert.equal(await noScript.locator('.project-my-role:visible').count(),await noScript.locator('.project').count());
+   assert.ok(await noScript.locator('.project-gallery img:visible').count()>=29); await noScript.close();
+   // Render an eighth project and an additional gallery image without changing the source index.
+   const growth=await create({viewport:{width:1440,height:900}});
+   const originalSource=fs.readFileSync(path.join(build,'cv/index.html'),'utf8');
+   const originalCount=(originalSource.match(/<article class="project"/g)||[]).length;
+   await growth.route(base+'/cv/', async route=>{
+     const source=fs.readFileSync(path.join(build,'cv/index.html'),'utf8');
+     const project=source.match(/<article class="project" id="hurlstone"[\s\S]*?<\/article>/)[0];
+     const added=project.replace('id="hurlstone"','id="new-example"').replaceAll('hurlstone-title','new-example-title').replace('data-project-types="education"','data-project-types="test-example-category"').replace('Hurlstone Agricultural High School','Example new project').replace('07 / 07','08 / 08');
+     const updated=source.replace(project,project+added.replace('</ul>','<li><img src="images/cv-hurlstone.jpg" alt="Additional example photo"></li></ul>'));
+     await route.fulfill({body:updated,contentType:'text/html'});
+   });
+   await growth.goto(base+'/cv/');
+   assert.equal(await growth.locator('#archive-index a').count(),originalCount+1);
+   await growth.locator('.project-filter button[data-filter="test-example-category"]').click();
+   assert.equal(await growth.locator('.project:visible').count(),1);
+   assert.equal(await growth.locator('#new-example .project-gallery img').count(),await growth.locator('#hurlstone .project-gallery img').count()+1);
+   assert.equal(await growth.locator('#project-count').textContent(),'Showing 1 of '+(originalCount+1)+' projects');
+   assert.deepEqual(growth.errors,[]); await growth.close();
+   console.log('CV role-first hierarchy, full project content, 12 device/theme combinations, text sizes, sticky index, filters, image viewer and automatic project growth passed.');
+
 
 
 
