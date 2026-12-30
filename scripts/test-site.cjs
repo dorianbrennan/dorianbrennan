@@ -10,6 +10,8 @@ const tests = [
  ['2026-12-30T23:59:59+11:00','',390,'light'],
  ['2026-12-31T00:00:00+11:00','new-year',1100,'light'],
  ['2027-01-01T23:59:59+11:00','new-year',850,'dark'],
+ ['2026-12-31T08:00:00+11:00','new-year',320,'light'],
+ ['2026-12-31T08:00:00+11:00','new-year',375,'dark','reduce'],
  ['2027-01-02T00:00:00+11:00','',390,'light'],
  ['2027-01-11T23:59:59+11:00','',390,'dark'],
  ['2027-01-12T00:00:00+11:00','anniversary',1100,'light'],
@@ -69,14 +71,26 @@ const tests = [
        return {kind:l?.classList[1]||c?.classList[1]||(g?'halloween':''),layer:l?getComputedStyle(l).display:null,overflow:document.documentElement.scrollWidth,caption:c?.textContent,ghost:!!g,portrait:document.querySelector('#profilePhoto')?.getBoundingClientRect().toJSON(),valentine:!!document.querySelector('.valentine-signature:not(template *)'),christmas:!!document.querySelector('#christmas-snow'),theme:document.documentElement.dataset.theme,ornaments:l?.children.length||0};
      });
      assert.equal(actual.overflow,w,date);assert.equal(actual.theme,theme);assert.equal(actual.kind,['valentine','christmas'].includes(kind)?'':kind,date);assert.equal(actual.valentine,kind==='valentine');assert.equal(actual.christmas,kind==='christmas');assert.ok(actual.portrait.width>0&&actual.portrait.right<=w);
-     if(kind==='new-year'){assert.equal(actual.caption,'Happy New Year');assert.equal(actual.ornaments,4);}
+     if(kind==='new-year'){
+       assert.equal(actual.caption,'Happy New Year');assert.equal(actual.ornaments,4);
+       await p.evaluate(()=>document.fonts.ready);
+       const greeting=await p.evaluate(()=>{
+         const c=document.querySelector('.seasonal-caption.new-year'), label=c.querySelector('.seasonal-label'), icons=[...c.querySelectorAll('svg')];
+         const r=c.getBoundingClientRect(), parent=c.parentElement.getBoundingClientRect(), l=label.getBoundingClientRect();
+         return {icons:icons.length,order:icons.map(i=>i.getBoundingClientRect().left),label:l.left,width:l.width,inside:r.left>=parent.left-1&&r.right<=parent.right+1,colour:getComputedStyle(c).color,expected:(()=>{const probe=document.createElement('span');probe.style.color='var(--accent)';document.body.append(probe);const colour=getComputedStyle(probe).color;probe.remove();return colour;})()};
+       });
+       assert.equal(greeting.icons,2);
+       assert.ok(greeting.order[0]<greeting.label&&greeting.order[1]>greeting.label+greeting.width);
+       assert.ok(greeting.inside, 'New Year greeting fits portrait column');
+       assert.equal(greeting.colour,greeting.expected);
+     }
      if(kind==='halloween')assert.ok(actual.ghost);
      if(kind==='jacaranda')assert.equal(actual.ornaments,14);
      if(kind==='anniversary')assert.equal(actual.caption,'Another year of writing');
      if(motion==='reduce')assert.equal(actual.layer,'none');
      assert.deepEqual(p.errors,[]);await p.close();
    }
-   console.log('19 seasonal dates, responsive layouts and reduced-motion checks passed.');
+   console.log('21 seasonal dates, responsive layouts and reduced-motion checks passed.');
    // Valentine's two heart-shaped ripples, compact label and annual Sydney boundaries.
    for (const [date, active, w, theme, motion] of [
      ['2027-02-10T23:59:59+11:00',false,390,'light','no-preference'],

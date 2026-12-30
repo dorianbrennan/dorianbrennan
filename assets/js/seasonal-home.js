@@ -43,11 +43,15 @@
         wrapper.append(portrait);
         return wrapper;
     };
-    const caption = (kind, text, mark) => {
+    const caption = (kind, text, mark, repeatMark = false) => {
         const c = document.createElement('span');
         c.className = 'seasonal-caption ' + kind;
         c.innerHTML = mark;
-        c.append(document.createTextNode(text));
+        const label = document.createElement("span");
+        label.className = "seasonal-label";
+        label.textContent = text;
+        c.append(label);
+        if (repeatMark) c.append(c.firstElementChild.cloneNode(true));
         wrap().append(c);
     };
     const makeLayer = kind => {
@@ -88,7 +92,7 @@
     };
     const render = kind => {
         if (kind === 'new-year') {
-            caption(kind, 'Happy New Year', svg(spark, 14));
+            caption(kind, 'Happy New Year', svg(spark, 14), true);
             makeLayer(kind);
             [[92,28,42,0,0],[86,56,54,1,10],[95,69,28,2,7],[79,71,25,0,18]]
                 .forEach(([x,y,z,p,r],i) => ornament(burst(z,p,r),x,y,z,i));

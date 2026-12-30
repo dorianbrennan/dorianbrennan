@@ -169,6 +169,8 @@
     color: #85621d;
 }
 .seasonal-caption svg { flex-shrink: 0; }
+.seasonal-caption.new-year, :root[data-theme="dark"] .seasonal-caption.new-year { color: var(--accent); }
+.seasonal-caption.new-year .seasonal-label { white-space: nowrap; }
 .seasonal-caption.anniversary { color: #34597e; }
 :root[data-theme="dark"] .seasonal-caption { color: #e7c077; }
 :root[data-theme="dark"] .seasonal-caption.anniversary { color: #adc5e3; }
@@ -245,6 +247,8 @@
 @media (max-width: 660px) {
     .editorial-hero > .seasonal-portrait { align-self: start; }
     .seasonal-caption { font-size: 9px; gap: 4px; margin-top: 5px; }
+    .seasonal-caption.new-year { font-size: 8px; gap: 3px; }
+    .seasonal-caption.new-year svg { width: 11px; height: 11px; }
     .seasonal-ghost { right: -5px; bottom: -5px; }
     .seasonal-ghost svg { width: 25px; height: 25px; }
 }
