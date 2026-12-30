@@ -94,13 +94,59 @@
     letter-spacing: -.015em;
     text-align: center;
 }
-.valentine-signature svg { flex: 0 0 18px; }
 :root[data-theme="dark"] .valentine-signature { color: #e698ad; }
 @media (max-width: 660px) {
     .editorial-hero > .valentine-portrait { align-self: start; }
-    .valentine-signature { font-size: 9px; gap: 3px; margin-top: 5px; }
-    .valentine-signature svg { flex-basis: 14px; width: 14px; height: 14px; }
+    .valentine-signature { font-size: 8px; gap: 3px; margin-top: 5px; }
 }
+
+/* Two small synchronized beats and a fading heart outline; no layout change. */
+.valentine-signature .valentine-heart {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  overflow: visible;
+}
+.valentine-signature .valentine-heart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+  overflow: visible;
+}
+.valentine-signature .valentine-heart svg:not(.valentine-ripple) {
+  animation: valentine-beat 2.6s ease-in-out infinite;
+}
+.valentine-signature .valentine-ripple {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(.72);
+  animation: valentine-ripple 2.6s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes valentine-beat {
+  0%, 19%, 37%, 100% { transform: scale(1); }
+  9% { transform: scale(1.14); }
+  27% { transform: scale(1.08); }
+}
+@keyframes valentine-ripple {
+  0% { opacity: 0; transform: scale(.72); }
+  9% { opacity: .52; transform: scale(1.13); }
+  34%, 100% { opacity: 0; transform: scale(1.85); }
+}
+@media (max-width: 660px) {
+  .valentine-signature .valentine-heart { flex-basis: 14px; width: 14px; height: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .valentine-signature .valentine-heart svg:not(.valentine-ripple),
+  .valentine-signature .valentine-ripple { animation: none; }
+}
+.valentine-signature > .valentine-label { white-space: nowrap; }
 
 /* Annual homepage ornaments. Decorative animation never intercepts controls. */
 .editorial-hero > .seasonal-portrait {

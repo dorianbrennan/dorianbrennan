@@ -64,6 +64,46 @@ const tests = [
      assert.deepEqual(p.errors,[]);await p.close();
    }
    console.log('19 seasonal dates, responsive layouts and reduced-motion checks passed.');
+   // Valentine's two heart-shaped ripples, compact label and annual Sydney boundaries.
+   for (const [date, active, w, theme, motion] of [
+     ['2027-02-10T23:59:59+11:00',false,390,'light','no-preference'],
+     ['2027-02-11T00:00:00+11:00',true,375,'light','no-preference'],
+     ['2027-02-12T12:00:00+11:00',true,390,'dark','no-preference'],
+     ['2027-02-14T23:59:59+11:00',true,850,'dark','no-preference'],
+     ['2027-02-15T00:00:00+11:00',false,390,'dark','no-preference'],
+     ['2028-02-12T10:00:00+11:00',true,320,'light','reduce'],
+     ['2028-02-12T10:00:00+11:00',true,1100,'dark','reduce']
+   ]) {
+     const p=await create({viewport:{width:w,height:844},colorScheme:theme,reducedMotion:motion,timezoneId:'America/Los_Angeles'});
+     await p.clock.setFixedTime(new Date(date));
+     await p.addInitScript(t=>localStorage.setItem('theme',t),theme);
+     await p.goto(base);
+     await p.evaluate(()=>document.fonts.ready);
+     const state=await p.evaluate(()=>{
+       const v=document.querySelector('.valentine-portrait .valentine-signature');
+       if(!v)return null;
+       const text=v.querySelector('.valentine-label'), rect=text.getBoundingClientRect(),
+         parent=v.parentElement.getBoundingClientRect(), style=getComputedStyle(text);
+       return {hearts:v.querySelectorAll('.valentine-heart').length,
+         ripples:[...v.querySelectorAll('.valentine-ripple')].map(r=>({fill:r.getAttribute('fill'),stroke:r.getAttribute('stroke'),samePath:r.querySelector('path').getAttribute('d')===r.parentElement.querySelector('svg:not(.valentine-ripple) path').getAttribute('d')})),
+         label:text.textContent,nowrap:style.whiteSpace,lines:rect.height/parseFloat(style.lineHeight),
+         fits:v.getBoundingClientRect().width<=parent.width+1,
+         animations:v.getAnimations({subtree:true}).map(a=>a.animationName),overflow:document.documentElement.scrollWidth};
+     });
+     assert.equal(!!state,active,date);
+     if (active) {
+       assert.equal(state.hearts,2);assert.equal(state.ripples.length,2);
+       for(const r of state.ripples)assert.deepEqual(r,{fill:'none',stroke:'currentColor',samePath:true});
+       assert.equal(state.label,'Lexy loves Spidey');assert.equal(state.nowrap,'nowrap');
+       assert.ok(state.lines<=1.05,'signature must stay one line: '+date);
+       assert.ok(state.fits,'signature fits within portrait panel: '+date);assert.equal(state.overflow,w);
+       if(motion==='reduce')assert.equal(state.animations.length,0);
+       else assert.deepEqual(state.animations.sort(),['valentine-beat','valentine-beat','valentine-ripple','valentine-ripple']);
+     }
+     assert.deepEqual(p.errors,[]);await p.close();
+   }
+   console.log('7 Valentine date, one-line, shaped ripple and reduced-motion checks passed.');
+
    for(const theme of ['light','dark']){
      const p=await create({viewport:{width:390,height:844},colorScheme:theme,deviceScaleFactor:2});
      await p.goto(base+'/apps/');await p.locator('.app-entry').last().scrollIntoViewIfNeeded();
