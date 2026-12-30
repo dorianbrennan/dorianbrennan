@@ -239,6 +239,9 @@ const tests = [
        assert.ok(await page.locator('.project-gallery img').count()>=41);
        assert.equal(await page.locator('.gallery-heading h4:visible').count(),total);
        assert.equal(await page.locator('.gallery-heading p').count(),0);
+       assert.ok(await page.locator('.project').evaluateAll(els=>els.every(e=>getComputedStyle(e.querySelector('.gallery-heading h4')).color===getComputedStyle(e.querySelector('.project-my-role h4')).color)),'Gallery headings match role headings');
+       assert.ok(await page.locator('.project-gallery figcaption').evaluateAll(els=>els.every(e=>getComputedStyle(e).textAlign==='center')),'All image captions centred');
+       assert.ok(await page.locator('#virtual-court-study .project-cover figure').evaluate(e=>{const img=e.querySelector('img').getBoundingClientRect(),cap=e.querySelector('figcaption').getBoundingClientRect();return Math.abs((img.left+img.right)-(cap.left+cap.right))<2;}),'Virtual court caption aligns with its constrained image');
        assert.equal(await page.getByText('Tap an image to enlarge',{exact:true}).count(),0);
        assert.ok(ids.indexOf('coffs-harbour')<ids.indexOf('virtual-court-study'));
        assert.ok(await page.locator('#coffs-harbour .project-gallery img').count()>=7);
