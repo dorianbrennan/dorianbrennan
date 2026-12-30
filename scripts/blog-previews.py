@@ -90,6 +90,9 @@ def resize(path, source_hash):
 
 
 def main():
+    import subprocess
+    import sys
+    subprocess.run([sys.executable, str(ROOT / "scripts/image-privacy.py"), "--clean"], check=True)
     DEST.mkdir(parents=True, exist_ok=True)
     existing = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     generated = {}

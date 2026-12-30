@@ -33,6 +33,7 @@ const tests = [
    const p = await browser.newPage(options);
    p.errors=[]; p.requests=[];
    p.on('pageerror', e => p.errors.push(e.message));
+   p.on('console', m => { if(m.type() === 'error' && /Content Security Policy|violates the following/i.test(m.text())) p.errors.push(m.text()); });
    await p.route('**/*', async r => {
      const u = new URL(r.request().url());
      if (u.origin !== base) return r.abort();
@@ -46,6 +47,18 @@ const tests = [
    return p;
  };
  try {
+   const protectedPage = await create();
+   await protectedPage.goto(base);
+   const inlineBlocked = await protectedPage.evaluate(() => {
+     const script = document.createElement('script');
+     script.textContent = 'window.__unapprovedInlineScript = true';
+     document.head.append(script);
+     return window.__unapprovedInlineScript !== true;
+   });
+   assert.equal(inlineBlocked, true, 'CSP blocks an unapproved inline script');
+   assert.ok(protectedPage.errors.some(e => /Content Security Policy|violates the following/i.test(e)), 'Browser reported CSP enforcement');
+   await protectedPage.close();
+   console.log('Browser security policy blocked an unauthorised inline script.');
    for (const [date,kind,w,theme,motion] of tests) {
      const p=await create({viewport:{width:w,height:w===850?620:844},colorScheme:theme,reducedMotion:motion||'no-preference',timezoneId:'America/Los_Angeles'});
      await p.clock.setFixedTime(new Date(date));

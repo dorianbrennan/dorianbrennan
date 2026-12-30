@@ -49,7 +49,7 @@ to main and pull requests.
 The local prerequisites are Jekyll 3.10, Python 3, Node and Playwright:
 `gem install jekyll -v 3.10.0 --no-document`,
 `gem install kramdown-parser-gfm -v 1.1.0 --no-document`,
-`npm install --prefix scripts --no-save playwright@1.62.1`, then
+`npm ci --prefix scripts --ignore-scripts`, then
 `scripts/node_modules/.bin/playwright install chromium`.
 Use the same image generator for stories containing the article-image include.
 
@@ -80,3 +80,31 @@ rendered CV, local images and local Manrope fonts. It uses one A4 page per proje
 plus the profile page, and fails if an image is missing or the layout overflows.
 Render and visually check every resulting PDF page; update the portfolio download
 query version when publishing a replacement PDF.
+
+## Image privacy and publishing security
+
+All published JPEG, PNG and WebP assets are cleaned without recompressing
+their pixels. EXIF (including GPS), XMP, IPTC, comments and other descriptive
+metadata are removed; decoding information such as ICC colour profiles is
+retained. Images with non-default EXIF orientation or unsupported formats
+must be normalised before publishing.
+
+The local pre-commit hook cleans and re-stages only the selected image files
+automatically. Install it on a new checkout by copying scripts/pre-commit.sh
+to .git/hooks/pre-commit and making it executable.
+The existing pre-push checks additionally verify the exact committed tree
+and generated site, and GitHub Actions repeats these checks. To manually
+clean all site images before creating previews, run
+python3 scripts/image-privacy.py --clean. Do not bypass the checks.
+
+The site uses a restrictive meta Content Security Policy, hashed inline
+scripts, same-origin resources and a no-referrer policy. If changing an inline
+script, update its SHA-256 hash in the corresponding layout or CV page.
+The security check validates every built HTML page and scans source for
+common credential patterns. CI pins its actions and Ruby/Node dependencies and
+runs an npm audit; automatic dependency update proposals are enabled.
+
+The CV and PDF remain intentionally unlisted and shareable without login.
+Noindex is not access control. GitHub Pages does not provide arbitrary
+response headers; meta policies cannot supply HSTS, frame-ancestors,
+Permissions-Policy, X-Content-Type-Options or PDF X-Robots-Tag.

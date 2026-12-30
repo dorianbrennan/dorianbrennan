@@ -15,7 +15,7 @@
       "width": 1440,
       "height": 1192
     },
-    "source_sha256": "58790dd5711935bed61a3895e5f1d1d4c4ccc9832cac8b7c7dd29c2dd64fe9f0",
+    "source_sha256": "dd12fa668a1a655d73a89e3868e834877b85baeba5ca2f33c0efd574e0971dc2",
     "preview_version": 2
   },
   "/assets/images/blog/2026-07-08-UTA22.jpeg": {
@@ -34,7 +34,7 @@
       "width": 1440,
       "height": 988
     },
-    "source_sha256": "0493ea1e9e37500e8fec512ab51e71b91b664fdf7750c8fb9789f03e16518794",
+    "source_sha256": "789c5a962a4bb05cc2a139cf9f9d1d15b0baa7e6fe93b71f4d0d7d2ed7f1cc26",
     "preview_version": 2
   },
   "/assets/images/blog/2026-12-06-Books.jpeg": {
@@ -53,7 +53,7 @@
       "width": 1440,
       "height": 1440
     },
-    "source_sha256": "d279339b57163b96c9c6497e489d8f588938ce638093fb01e40a07db18815701",
+    "source_sha256": "d4c5fdad110d71f3182e062806d51642bd7fba113aed6fa40a256b4b9f341e23",
     "preview_version": 2
   },
   "/assets/images/blog/2026-12-06-Gather-1.jpeg": {
@@ -72,7 +72,7 @@
       "width": 1440,
       "height": 1013
     },
-    "source_sha256": "d1a65f2d4cf93d9bb3e7829505216e2e69bf2d8e5cf860654897c4b2d79cca53",
+    "source_sha256": "fc9ae81714d44038da258105ddd4d6b4121d07ab20d5737b168ef65737f5a612",
     "preview_version": 2
   },
   "/assets/images/blog/2026-12-06-Gather-2.jpeg": {
@@ -91,7 +91,7 @@
       "width": 1440,
       "height": 2047
     },
-    "source_sha256": "52d1db8d23612223232543ee57b4ab86a76560183862b17f901d4b7f7a96563e",
+    "source_sha256": "bfa6910b34019087e2f0cd6001c0a7b8c4ef55dff2016f079d0feadaf350688d",
     "preview_version": 2
   },
   "/assets/images/blog/Books-2025.jpeg": {
@@ -110,7 +110,7 @@
       "width": 1050,
       "height": 1050
     },
-    "source_sha256": "9a6b57e5e6e74f38600f1fa04891f38eb27c6bff34211495f5ae13a5a50cdf92",
+    "source_sha256": "2927662f436eb62cdafc5a373d909bc286649af9094c97754a90f6b6af37f341",
     "preview_version": 2
   },
   "/assets/images/blog/Clips.jpeg": {
@@ -129,7 +129,7 @@
       "width": 1440,
       "height": 804
     },
-    "source_sha256": "a403788766d46d0013707015e6daa6c1a7358fdc515ea3964899302ce829e83f",
+    "source_sha256": "07268bc25a6048da43f5f63ed1c02ef9bd32a8d8507d2da6a9ab6555f8347dab",
     "preview_version": 2
   },
   "/assets/images/blog/NASA-Spell.jpeg": {
@@ -148,7 +148,7 @@
       "width": 1246,
       "height": 462
     },
-    "source_sha256": "5de55cf3cc3359edb3a908f825a0e66fd1ff608258042080bcfb415df0598abf",
+    "source_sha256": "8f02dfea55ec90569f12ba745b0a58346b3e36f081801497a73baebbfc6d7a90",
     "preview_version": 2
   },
   "/assets/images/blog/Pyramids.jpeg": {
@@ -167,7 +167,7 @@
       "width": 1440,
       "height": 965
     },
-    "source_sha256": "a27802644ac552a627c870be87afe478f7398807d9da592ab677db9aafefc1a4",
+    "source_sha256": "25a22c5b7159ed180a543dc642060d90881e01bbb40f10b045c1b6acab290bc5",
     "preview_version": 2
   },
   "/assets/images/blog/Yosemite-Valley.jpeg": {
@@ -186,7 +186,7 @@
       "width": 1280,
       "height": 711
     },
-    "source_sha256": "52f14857210c525ff8fe27a19f375424cd7eb6745a1a9208c68b9081f29eca0c",
+    "source_sha256": "cafb5d96915c6b5812aaaaf140a97c7e26e5f1dd9723325935b87e8a1abbfcd1",
     "preview_version": 2
   },
   "/assets/images/story/AWintersRide.jpeg": {
@@ -205,7 +205,7 @@
       "width": 1440,
       "height": 1061
     },
-    "source_sha256": "e54f01fade42eb1032f79a26e9623b8cf0b0451cabcbde67d0268e35240eb6e2",
+    "source_sha256": "52c7bcf022b9a42bcd545b3cd278e1eb7b8a4e68c09bfed8167f2db0c5a13f18",
     "preview_version": 2
   },
   "/assets/images/story/Pantheon.jpeg": {
@@ -224,7 +224,7 @@
       "width": 1440,
       "height": 946
     },
-    "source_sha256": "74770e1f95b79902a5329f6a7538b7cd54cc7cae43cb758c7814b05ded415db3",
+    "source_sha256": "2017e64ac4dce1e3e3ff45998cd9a2b51431ff255b97f4afc92635cd44886f67",
     "preview_version": 2
   }
 }

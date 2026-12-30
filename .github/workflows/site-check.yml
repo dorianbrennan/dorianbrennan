@@ -12,14 +12,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1
         with:
           ruby-version: '3.2'
-      - uses: actions/setup-node@v4
+          working-directory: scripts
+          bundler-cache: true
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-      - run: gem install jekyll -v 3.10.0 --no-document && gem install kramdown-parser-gfm -v 1.1.0 --no-document
-      - run: npm install --prefix scripts --no-save playwright@1.62.1
+      - run: npm ci --prefix scripts --ignore-scripts
+      - run: npm audit --prefix scripts --audit-level=high
       - run: scripts/node_modules/.bin/playwright install --with-deps chromium
-      - run: scripts/check-site.sh
+      - run: BUNDLE_GEMFILE="$PWD/scripts/Gemfile" bundle exec scripts/check-site.sh
