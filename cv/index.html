@@ -112,6 +112,13 @@ sitemap: false
     #professional-profile { border-top: 0; padding-block: 0 1.25rem; gap: .55rem; }
     #professional-profile-heading { font-size: var(--cv-section-size); font-weight: var(--cv-weight-semibold); letter-spacing: -.025em; }
     #professional-profile .profile { max-width: 88ch; font-size: var(--cv-body-size); line-height: 1.65; color: var(--ink); }
+    .profile-content { display: grid; grid-template-columns: minmax(0, 1fr) clamp(8rem, 16vw, 12rem); align-items: start; column-gap: clamp(1rem, 3vw, 2.5rem); }
+    .profile-portrait { display: block; width: 100%; max-width: 12rem; justify-self: end; }
+    .profile-portrait img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    @media (max-width: 539px) {
+      .profile-content { grid-template-columns: minmax(0, 1fr); row-gap: .8rem; }
+      .profile-portrait { max-width: 8rem; justify-self: start; }
+    }
     .section { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.3rem; padding-block: clamp(1.8rem, 4vw, 3rem); border-top: 1px solid var(--line); }
     .project-index { border-block: 1px solid var(--line); padding-block: .65rem .25rem; margin-bottom: 1rem; }
     .project-index-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; }
@@ -279,12 +286,30 @@ sitemap: false
       .project-title { font-size: calc(1.65rem * var(--reading-scale, 1)); }
       .project-my-role p { font-size: var(--cv-body-size); }
     }
+    /* A little more separation between major sections and project stories. */
+    @media screen {
+      :root { --cv-section-size: calc(1.65rem * var(--reading-scale, 1)); }
+      #professional-profile { padding-bottom: 1.9rem; }
+      #projects .project-index { padding-top: .9rem; }
+      .project { padding-bottom: 2.9rem; }
+      .project:not([hidden]) ~ .project:not([hidden]) { padding-top: 1.9rem; }
+    }
+    @media screen and (max-width: 839px) {
+      #professional-profile { padding-bottom: 1.65rem; }
+      #projects .project-index { padding-top: .8rem; }
+      .project { padding-bottom: 2.2rem; }
+      .project:not([hidden]) ~ .project:not([hidden]) { padding-top: 1.6rem; }
+      .project-title { font-size: calc(1.5rem * var(--reading-scale, 1)); }
+    }
+    @media screen and (any-pointer: coarse) and (min-width: 540px) and (min-height: 480px) and (max-width: 839px) {
+      .project-title { font-size: calc(1.65rem * var(--reading-scale, 1)); }
+    }
     @media print {
       :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #111; --muted: #333; --accent: #355d83; --line: #bbb; --panel: #fff; }
       @page { size: A4; margin: 14mm; }
-      .top, .project-index, .project-directory, .career-links, .profile-jump, .project-hero, .project-gallery, .project-location, .image-viewer, footer { display: none !important; }
+      .top, .profile-portrait, .project-index, .project-directory, .career-links, .profile-jump, .project-hero, .project-gallery, .project-location, .image-viewer, footer { display: none !important; }
       .shell { width: 100%; }
-      .cv-layout, .intro, .project, .project[hidden] { display: block; }
+      .cv-layout, .intro, .profile-content, .project, .project[hidden] { display: block; }
       .archive-sidebar { position: static; overflow: visible; max-height: none; padding: 0; }
       .archive-content { border: 0; padding: 0; }
       .intro { padding-block: 0 1rem; }
@@ -343,10 +368,16 @@ sitemap: false
       <div class="archive-content">
       <section class="section" id="professional-profile" aria-labelledby="professional-profile-heading">
         <h2 id="professional-profile-heading">Professional profile</h2>
-        <div>
+        <div class="profile-content">
+          <div>
           <p class="profile">I am an architect and design practitioner with over 18 years of experience. I have led and contributed to award-winning projects across Australia in healthcare, hospitality, integrated communities, residential, mixed-use, education, sport, public and justice.</p>
           <p class="profile">As a project lead, I work hands-on across all stages, from concept design to construction. I focus on technical coordination and team development, balancing client objectives with the needs of the communities the projects serve.</p>
           <p class="profile">I lead architectural registration groups, helping the next generation of architects develop their professional knowledge and prepare for registration.</p>
+          </div>
+          <picture class="profile-portrait">
+            <source media="(prefers-color-scheme: dark)" srcset="../assets/images/portrait-dark.jpg">
+            <img src="../assets/images/portrait-light.jpg" width="520" height="481" alt="Sketch portrait of Dorian Brennan" decoding="async">
+          </picture>
         </div>
       </section>
 
@@ -965,6 +996,7 @@ sitemap: false
       : systemTheme.matches;
     const updateThemeToggle = () => {
       const dark = isDark();
+      document.querySelector('.profile-portrait source').media = dark ? 'all' : 'not all';
       themeToggle.textContent = dark ? '☀' : '☾';
       themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     };

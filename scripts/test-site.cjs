@@ -257,11 +257,39 @@ const tests = [
        assert.ok(await page.locator('.project-location p:visible').count()>=7);
        assert.equal(await page.locator('.project-location a').count(),0);
        assert.equal(await page.locator('#professional-profile p.profile:visible').count(),3);
+       const portrait=page.locator('.profile-portrait img');
+       await portrait.evaluate(e=>e.decode());
+       assert.ok((await portrait.evaluate(e=>e.currentSrc)).endsWith('/portrait-'+theme+'.jpg'));
+       const portraitLayout=await page.evaluate(()=>{
+         const r=e=>e.getBoundingClientRect();
+         const copy=r(document.querySelector('.profile-content > div')),img=r(document.querySelector('.profile-portrait img'));
+         return {right:img.left>=copy.right-1,below:img.top>=copy.bottom-1,fits:img.right<=innerWidth&&img.width>100&&img.height>90};
+       });
+       assert.ok(portraitLayout.fits && (w>=540?portraitLayout.right:portraitLayout.below),'CV portrait placement');
+       await page.locator('.theme-toggle').click();
+       await portrait.evaluate(e=>e.decode());
+       assert.ok((await portrait.evaluate(e=>e.currentSrc)).endsWith('/portrait-'+(theme==='dark'?'light':'dark')+'.jpg'));
+       await page.locator('.theme-toggle').click();
+       await portrait.evaluate(e=>e.decode());
+
        assert.equal(await page.locator('.archive-sidebar a[href="#professional-profile"]').count(),1);
        assert.equal(await page.locator('.profile-jump').isVisible(),w>=840);
        if(w>=840)assert.ok(await page.evaluate(()=>document.querySelector('.profile-jump').getBoundingClientRect().bottom<=document.querySelector('.directory-title').getBoundingClientRect().top));
 
        assert.ok(await page.evaluate(()=>document.querySelector('#professional-profile').getBoundingClientRect().bottom<=document.querySelector('#projects').getBoundingClientRect().top+.5));
+       // Preserve modest breathing room on narrow and wide screens.
+       const spacing=await page.evaluate(()=>{
+         const px=(el,name)=>parseFloat(getComputedStyle(el)[name]);
+         const root=px(document.documentElement,'fontSize');
+         return { heading:px(document.querySelector('#professional-profile-heading'),'fontSize')/root,
+           profileBottom:px(document.querySelector('#professional-profile'),'paddingBottom')/root,
+           projectTop:px(document.querySelector('#projects .project-index'),'paddingTop')/root,
+           firstBottom:px(document.querySelector('.project'),'paddingBottom')/root,
+           nextTop:px(document.querySelectorAll('.project')[1],'paddingTop')/root };
+       });
+       assert.ok(spacing.heading>=1.64 && spacing.heading<=1.66,'CV section heading scale');
+       assert.ok(spacing.profileBottom>=(w<840?1.64:1.89) && spacing.projectTop>=(w<840?.79:.89),'CV profile separation');
+       assert.ok(spacing.firstBottom>=(w<840?2.19:2.89) && spacing.nextTop>=(w<840?1.59:1.89),'CV project separation');
        assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'noindex, nofollow');
        assert.equal(await page.locator('.portfolio-download').getAttribute('download'),'Dorian Brennan - Architecture Portfolio.pdf');
        for (const key of ['small','default','large','extra-large']) {
