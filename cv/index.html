@@ -257,7 +257,6 @@ sitemap: false
       .intro-description { font-size: var(--cv-nav-size); }
       .archive-content { border: 0; padding: 0; display: contents; }
       .project-directory { padding: .35rem 0 .55rem; border-top: 0; }
-      .project-directory .career-links[hidden] { display: none; }
       .project-index:has(.project-directory) { padding-bottom: 0; }
       .intro { padding-bottom: .65rem; }
       .directory-title, .profile-jump { display: none; }
@@ -1049,7 +1048,7 @@ sitemap: false
       button.append(span); projectFilter.append(button);
       return button;
     });
-    let selected = 'all', activeProject = null, frame = 0;
+    let selected = 'all', frame = 0;
     function setJumpOpen(open) {
       if (wideArchive.matches) sidebar.append(projectDirectory);
       else projectHeader.append(projectDirectory);
@@ -1064,7 +1063,7 @@ sitemap: false
       const projectSection = document.getElementById('projects').getBoundingClientRect();
       const insideProjects = projectSection.top <= threshold && projectSection.bottom > threshold;
       const current = insideProjects ? ([...visible].reverse().find(entry => entry.project.getBoundingClientRect().top <= threshold) || visible[0]) : null;
-      activeProject = current ? current.project.id : null;
+      const activeProject = current?.project.id ?? null;
       const section = !insideProjects && ['professional-profile','experience','credentials'].find(id => {
         const bounds = document.getElementById(id).getBoundingClientRect();
         return bounds.top <= threshold && bounds.bottom > threshold;

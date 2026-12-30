@@ -30,6 +30,9 @@ Commit the post, its original cover and the generated changes under
 `assets/images/blog/previews/` and `_data/blog_previews.json`, then push as usual.
 Unchanged previews are reused. External, animated and unsupported covers
 keep using the original image on the index.
+Keep historically published image URLs available for cached RSS articles and
+external links. Do not delete an original or an old preview solely because
+it is no longer referenced in the current HTML.
 
 Links share the article’s excerpt and cover by default. Set `description:`
 or `share_image:` to override them. Articles without a cover use the site’s

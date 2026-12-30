@@ -32,14 +32,10 @@
             if (full) img.dataset.imageFull = full;
         }
     }
-    let pulseTimer;
     toggle?.addEventListener('click', () => {
         choice = theme() === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem('theme', choice); } catch {}
         apply();
-        toggle.classList.add('pulse');
-        clearTimeout(pulseTimer);
-        pulseTimer = setTimeout(() => toggle.classList.remove('pulse'), 600);
     });
     system.addEventListener('change', () => { if (!choice) apply(); });
     window.addEventListener('storage', event => {

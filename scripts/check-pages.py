@@ -14,11 +14,17 @@ class Page(HTMLParser):
         self.meta = {}
         self.images = []
         self.asset_urls = []
+        self.links = []
+        self.ids = set()
         if path is not None:
             self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if attrs.get("id"):
+            self.ids.add(attrs["id"])
+        if tag == "a" and attrs.get("href"):
+            self.links.append(attrs["href"])
         if tag == "meta":
             key = attrs.get("property") or attrs.get("name")
             if key:
@@ -85,9 +91,21 @@ def check(root):
         for image in body.images:
             check_blog_image(image, rss=True)
 
-    for page_path in root.rglob("*.html"):
-        page = Page(page_path)
+    pages = {page_path: Page(page_path) for page_path in root.rglob("*.html")}
+    local_links = 0
+    for page_path, page in pages.items():
         page_url = "https://dorianbrennan.com/" + page_path.relative_to(root).as_posix()
+        for ref in page.links:
+            parsed = urlsplit(urljoin(page_url, ref))
+            if parsed.scheme not in {"http", "https"} or parsed.netloc not in {"dorianbrennan.com", "www.dorianbrennan.com"}:
+                continue
+            dest = asset(root, parsed.geturl())
+            if dest.is_dir():
+                dest = dest / "index.html"
+            assert dest.is_file(), f"{page_path}: missing local link {ref}"
+            if parsed.fragment and dest in pages:
+                assert unquote(parsed.fragment) in pages[dest].ids, f"{page_path}: missing local anchor {ref}"
+            local_links += 1
         for ref in page.asset_urls:
             parsed = urlsplit(urljoin(page_url, ref))
             if parsed.netloc == "dorianbrennan.com":
@@ -101,7 +119,7 @@ def check(root):
         assert image_url.scheme in {"http", "https"} and image_url.netloc, f"{page_path}: invalid share image URL"
         if image_url.netloc == page_url.netloc:
             assert asset(root, page.meta["og:image"]).is_file(), f"{page_path}: missing share image"
-    print("Public paths, responsive blog covers and article share metadata checked.")
+    print(f"Public paths, {local_links} internal links/anchors, responsive blog covers and article share metadata checked.")
 
 
 if __name__ == "__main__":

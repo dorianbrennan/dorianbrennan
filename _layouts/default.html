@@ -34,12 +34,14 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=article-images-20261225">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=lean-20261230">
     <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}?v=text-size-apps-20261224">
     <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v=text-size-duo-type-20261224">
     {% if page.body_class == 'page-apps' %}<link rel="stylesheet" href="{{ '/assets/css/apps.css' | relative_url }}?v=text-size-theme-pairs-20261224-review"><noscript><style>.theme-image { display: none !important; }</style></noscript>{% endif %}
     {% if page.body_class == 'page-home' %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=valentine-heart-20261230">{% endif %}
+    {% unless page.url == '/blog/archive/' %}
     <link rel="stylesheet" href="{{ '/assets/css/image-viewer.css' | relative_url }}?v=article-icons-20261225">
+    {% endunless %}
     <link rel="stylesheet" href="{{ '/assets/css/text-size.css' | relative_url }}?v=20261225">
 </head>
 {% assign body_class = page.body_class | default: layout.body_class %}
@@ -68,13 +70,15 @@
             © {{ 'now' | date: "%Y" }} {{ site.title }}. All rights reserved.
         </div>
     </footer>
-    <script src="{{ '/assets/js/theme.js' | relative_url }}?v=20261224-review"></script>
+    <script src="{{ '/assets/js/theme.js' | relative_url }}?v=lean-20261230"></script>
     <script src="{{ '/assets/js/text-size.js' | relative_url }}?v=20261225" defer></script>
+    {% unless page.url == '/blog/archive/' %}
     <dialog class="image-viewer" id="imageViewer" aria-label="Enlarged image">
         <button type="button" class="image-viewer-close" aria-label="Close image" autofocus>×</button>
         <img alt="">
     </dialog>
     <script src="{{ '/assets/js/image-viewer.js' | relative_url }}?v=theme-pairs-20261224" defer></script>
+    {% endunless %}
     <script src="{{ '/assets/js/christmas-snow.js' | relative_url }}?v=annual-20261224" defer></script>
     {% if page.body_class == 'page-home' %}<script src="{{ '/assets/js/valentine.js' | relative_url }}" defer></script><script src="{{ '/assets/js/seasonal-home.js' | relative_url }}?v=20261224" defer></script>{% endif %}
 </body>

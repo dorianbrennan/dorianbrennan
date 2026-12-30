@@ -138,6 +138,18 @@ const tests = [
    await blog.locator('.journal-more-button').scrollIntoViewIfNeeded();await blog.waitForFunction(n=>document.querySelectorAll('.journal-post').length>n,count);assert.deepEqual(blog.errors,[]);await blog.close();
    const cv=await create({viewport:{width:1024,height:844}});await cv.goto(base+'/cv/');const totalCV=await cv.locator('.project').count(), wellnessCV=await cv.locator('.project[data-project-types~="wellness"]').count();await cv.locator('.project-filter button[data-filter="wellness"]').click();assert.equal(await cv.locator('#project-count').textContent(),'Showing '+wellnessCV+' of '+totalCV+' projects');await cv.locator('.project:not([hidden]) .project-hero').first().click();assert.ok(await cv.locator('.image-viewer').evaluate(e=>e.open));assert.deepEqual(cv.errors,[]);await cv.close();
    console.log('Theme switching, restricted storage, single-theme image loading, no-JS fallback, story zoom, blog pagination and CV gallery checks passed.');
+   // The text-only archive must not initialise or download an image viewer.
+   const archive=await create({viewport:{width:390,height:844},colorScheme:'light'});
+   await archive.goto(base+'/blog/archive/');
+   assert.equal(await archive.locator('#imageViewer').count(),0);
+   assert.ok(!archive.requests.some(u=>u.includes('/assets/js/image-viewer.js')||u.includes('/assets/css/image-viewer.css')));
+   await archive.locator('#themeToggle').click();
+   assert.equal(await archive.evaluate(()=>document.documentElement.dataset.theme),'dark');
+   await archive.locator('.text-size summary').click();
+   await archive.locator('input[value="large"]').check();
+   assert.equal(await archive.evaluate(()=>document.documentElement.dataset.readingSize),'large');
+   assert.deepEqual(archive.errors,[]);await archive.close();
+   console.log('Text-only archive skips viewer assets while preserving appearance controls.');
    // Confirm both appearance controls remain aligned, even at the largest size.
    const sizes = {small:.9, default:1, large:1.15, 'extra-large':1.3};
    const readingRoutes = [['/','.editorial-intro'],['/blog/','.journal-content'],['/Gather/','.reading-copy'],['/stories/','.reading-copy'],['/stories/A-Winters-Ride/','.reading-copy'],['/apps/','.app-copy > p'],['/about/','.reading-copy'],['/cv/','.profile']];
