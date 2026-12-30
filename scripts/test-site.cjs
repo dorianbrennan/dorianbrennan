@@ -237,6 +237,9 @@ const tests = [
        assert.equal(await page.locator('.project-overview:visible').count(),total);
        assert.equal(await page.locator('.project .project-hero:visible').count(),total);
        assert.ok(await page.locator('.project-gallery img').count()>=41);
+       assert.equal(await page.locator('.gallery-heading h4:visible').count(),total);
+       assert.equal(await page.locator('.gallery-heading p').count(),0);
+       assert.equal(await page.getByText('Tap an image to enlarge',{exact:true}).count(),0);
        assert.ok(ids.indexOf('coffs-harbour')<ids.indexOf('virtual-court-study'));
        assert.ok(await page.locator('#coffs-harbour .project-gallery img').count()>=7);
        assert.equal(await page.locator('#coffs-harbour .project-hero').getAttribute('href'),'../assets/images/projects/coffs-harbour-DSC1603a.jpeg');
