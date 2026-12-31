@@ -278,6 +278,7 @@ const tests = [
        const total=ids.length;
        assert.equal(await page.locator('.project-my-role:visible').count(),total);
        assert.equal(await page.locator('#toowoomba .role-responsibilities li').count(),5);
+       assert.ok((await page.locator('#toowoomba .role-responsibilities li').first().textContent()).includes('team of three architects'));
        assert.equal(await page.locator('#toowoomba .project-appointment').textContent(),'Associate – Health Architect · 2024–present');
        assert.equal(await page.locator('#toowoomba .project-role').textContent(),'Shell and Core Architectural Lead');
        assert.equal(await page.locator('.project-appointment').count(),1);
