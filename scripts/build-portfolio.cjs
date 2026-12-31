@@ -48,6 +48,7 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  function gallery(p){
   const a=p.images; assert.ok(a.length,p.id);
   if(a.length===1)return '<div class="gallery single">'+fig(a[0],0,'cover')+'</div>';
+  if(a.length===4)return '<div class="gallery four">'+a.map((im,i)=>fig(im,i,i===0?'cover':'')).join('')+'</div>';
   if(a.length===3)return '<div class="gallery three">'+fig(a[0],0,'cover')+fig(a[1],1)+fig(a[2],2)+'</div>';
   if(p.id==='coffs-harbour'&&a.length===7)return '<div class="gallery coffs">'+fig(a[0],0,'cover')+fig(a[1],1)+fig(a[2],2)+a.slice(3,6).map((im,i)=>fig(im,i+3)).join('')+fig(a[6],6,'long-section')+'</div>';
   if(a.length===7)return '<div class="gallery seven">'+fig(a[0],0,'cover')+fig(a[1],1)+fig(a[2],2)+a.slice(3).map((im,i)=>fig(im,i+3)).join('')+'</div>';
@@ -119,6 +120,7 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  .single .picture img{object-fit:contain;object-position:left center;max-width:145mm}
  .gallery.three{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
  .three .cover{grid-row:span 2}
+ .gallery.four{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
  .gallery.standard{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}
  .standard .cover{grid-column:span 8}
  .standard .second{grid-column:span 4}

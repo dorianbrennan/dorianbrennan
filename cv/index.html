@@ -189,6 +189,13 @@ sitemap: false
     @media (max-width: 1120px) {
       #coffs-harbour .project-gallery li:has(img[alt="Façade detail at dusk"]) { grid-column: 1 / -1; }
     }
+    #one-circular-quay .project-gallery ul > .project-cover { grid-column: 1 / -1; grid-row: auto; }
+    #one-circular-quay .project-cover img { aspect-ratio: 16 / 9; }
+    #one-circular-quay .project-gallery .ocq-detail { grid-column: 1 / -1; }
+    #one-circular-quay .ocq-detail img { aspect-ratio: 2048 / 1587; }
+    @media (min-width: 1121px) {
+      #one-circular-quay .project-gallery li:not(.project-cover):not(.ocq-detail) { grid-column: span 3; }
+    }
     #moxy .project-cover img { width: 100%; height: auto; max-height: min(70svh, 520px); aspect-ratio: 488 / 800; object-fit: contain; }
     @media (min-width: 840px) and (max-width: 1120px) {
       .cv-layout { grid-template-columns: minmax(10rem, 12rem) minmax(0,1fr); gap: 1.2rem; }
@@ -356,7 +363,7 @@ sitemap: false
       <nav aria-label="CV sections">
         <a class="top-jump" href="#projects">Selected projects</a>
         <a class="top-jump" href="#experience">Experience</a>
-        <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20270101-hurlstone" download="Dorian Brennan - Architecture Portfolio.pdf"><span class="portfolio-label">Portfolio&nbsp;</span>PDF <span aria-hidden="true">&nbsp;↓</span></a>
+        <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20270101-one-circular-quay" download="Dorian Brennan - Architecture Portfolio.pdf"><span class="portfolio-label">Portfolio&nbsp;</span>PDF <span aria-hidden="true">&nbsp;↓</span></a>
         {% include text-size.html %}
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>☾</button>
       </nav>
@@ -417,7 +424,7 @@ sitemap: false
         <div class="project-list">
           <article class="project" id="toowoomba" data-project-types="wellness" aria-labelledby="toowoomba-title">
             <header class="project-heading">
-              <p class="project-kicker">01 / 09 &nbsp;·&nbsp; Wellness · Queensland</p>
+              <p class="project-kicker">01 / 10 &nbsp;·&nbsp; Wellness · Queensland</p>
               <h3 class="project-title" id="toowoomba-title">New Toowoomba Hospital</h3>
               <p class="project-appointment">Associate – Health Architect · 2024–present</p>
               <p class="project-role">Shell and Core Architectural Lead</p>
@@ -490,7 +497,7 @@ sitemap: false
           </article>
           <article class="project" id="port-macquarie" data-project-types="wellness" aria-labelledby="port-macquarie-title">
             <header class="project-heading">
-              <p class="project-kicker">02 / 09 &nbsp;·&nbsp; Wellness · New South Wales</p>
+              <p class="project-kicker">02 / 10 &nbsp;·&nbsp; Wellness · New South Wales</p>
               <h3 class="project-title" id="port-macquarie-title">Port Macquarie Helipad</h3>
               <p class="project-appointment">Associate Architect · 2022–2024</p>
               <p class="project-role">Project Architect</p>
@@ -553,7 +560,7 @@ sitemap: false
           </article>
           <article class="project" id="blayney" data-project-types="wellness aged-care" aria-labelledby="blayney-title">
             <header class="project-heading">
-              <p class="project-kicker">03 / 09 &nbsp;·&nbsp; Wellness and aged care · Blayney</p>
+              <p class="project-kicker">03 / 10 &nbsp;·&nbsp; Wellness and aged care · Blayney</p>
               <h3 class="project-title" id="blayney-title">Blayney Health One &amp; RAC</h3>
               <p class="project-appointment">Associate Architect · 2023–2024</p>
               <p class="project-role">Project Architect</p>
@@ -605,7 +612,7 @@ sitemap: false
           </article>
           <article class="project" id="glenaeon" data-project-types="aged-care" aria-labelledby="glenaeon-title">
             <header class="project-heading">
-              <p class="project-kicker">04 / 09 &nbsp;·&nbsp; Retirement living · Belrose</p>
+              <p class="project-kicker">04 / 10 &nbsp;·&nbsp; Retirement living · Belrose</p>
               <h3 class="project-title" id="glenaeon-title">Glenaeon</h3>
               <p class="project-appointment">Associate · 2017–2021</p>
               <p class="project-role">Architectural documentation</p>
@@ -660,7 +667,7 @@ sitemap: false
           </article>
           <article class="project" id="the-grove" data-project-types="aged-care" aria-labelledby="the-grove-title">
             <header class="project-heading">
-              <p class="project-kicker">05 / 09 &nbsp;·&nbsp; Retirement living and aged care · Randwick</p>
+              <p class="project-kicker">05 / 10 &nbsp;·&nbsp; Retirement living and aged care · Randwick</p>
               <h3 class="project-title" id="the-grove-title">The Grove</h3>
               <p class="project-appointment">Senior Architectural Technician · 2013–2016</p>
               <p class="project-role">Architectural documentation</p>
@@ -735,7 +742,7 @@ sitemap: false
           </article>
           <article class="project" id="moxy" data-project-types="hospitality" aria-labelledby="moxy-title">
             <header class="project-heading">
-              <p class="project-kicker">06 / 09 &nbsp;·&nbsp; Hospitality · New South Wales</p>
+              <p class="project-kicker">06 / 10 &nbsp;·&nbsp; Hospitality · New South Wales</p>
               <h3 class="project-title" id="moxy-title">Moxy Hotel Pitt Street</h3>
               <p class="project-role">Project Architect · 2024</p>
             </header>
@@ -801,9 +808,53 @@ sitemap: false
               </ul>
             </div>
           </article>
+          <article class="project" id="one-circular-quay" data-project-types="residential" aria-labelledby="one-circular-quay-title">
+            <header class="project-heading">
+              <p class="project-kicker">07 / 10 &nbsp;·&nbsp; Residential · Circular Quay</p>
+              <h3 class="project-title" id="one-circular-quay-title">One Circular Quay</h3>
+              <p class="project-appointment">Associate · 2016–2017</p>
+              <p class="project-role">Shell and Core · Tender phase</p>
+            </header>
+            <div class="project-my-role">
+              <h4>My role</h4>
+              <p>I co-led the architectural tender documentation for the shell and core of the 60-storey residential tower as part of the executive architectural team.</p>
+              <ul class="role-responsibilities">
+                <li>Led a team of architects, guiding their work and keeping documentation on programme.</li>
+                <li>Coordinated the structural, services and façade design with the design and consultant teams.</li>
+                <li>Co-led the preparation of tender documentation for the shell and core.</li>
+              </ul>
+              <p>A key challenge was coordinating the design across multiple architectural teams. This required working closely with the façade design architects in Perth and the interior architects in Sydney to ensure the coordinated tender documentation reflected the design requirements of both teams.</p>
+            </div>
+            <div class="project-context">
+              <div class="project-overview">
+                <h4>Project overview</h4>
+                <p>Located on a prominent harbourfront site at Circular Quay, the proposed development comprised a 200-metre residential tower with 191 apartments and a 110-metre six-star hotel tower with 179 guest rooms.</p>
+                <p>The residential tower was designed to accommodate a range of apartment types, from studios to luxury penthouses. The development sought to enhance the public domain through high-quality architecture, landscaped public spaces and the integration of public art, responding to its significant location within Sydney’s harbour precinct.</p>
+              </div>
+              {% include project-map.html location="Circular Quay, Sydney, NSW" gfa="38,000 m²" %}
+            </div>
+            <div class="project-gallery" role="group" aria-label="One Circular Quay images">
+              <div class="gallery-heading"><h4>Project images</h4></div>
+              <ul role="list">
+                <li class="project-cover"><figure><a class="project-hero" href="../assets/images/projects/ocq-harbour-sunset.jpg">
+                  <img src="../assets/images/projects/ocq-harbour-sunset.jpg" width="1280" height="720" alt="Harbour skyline at dusk" loading="lazy" decoding="async">
+                </a><figcaption>Harbour skyline at dusk</figcaption></figure></li>
+                <li><figure><a href="../assets/images/projects/ocq-street-level.jpeg">
+                  <img src="../assets/images/projects/ocq-street-level.jpeg" width="1920" height="1080" alt="Street-level architectural render" loading="lazy" decoding="async">
+                </a><figcaption>Street-level architectural render</figcaption></figure></li>
+                <li><figure><a href="../assets/images/projects/ocq-tower-context.jpeg">
+                  <img src="../assets/images/projects/ocq-tower-context.jpeg" width="2048" height="1152" alt="Tower visualisation in its urban context" loading="lazy" decoding="async">
+                </a><figcaption>Tower visualisation in its urban context</figcaption></figure></li>
+                <li class="ocq-detail"><figure><a href="../assets/images/projects/ocq-facade-details.png">
+                  <img src="../assets/images/projects/ocq-facade-details.png" width="2048" height="1587" alt="Façade section, elevation, perspective and plan" loading="lazy" decoding="async">
+                </a><figcaption>Façade section, elevation, perspective and plan</figcaption></figure></li>
+              </ul>
+            </div>
+          </article>
+
           <article class="project" id="hurlstone" data-project-types="education" aria-labelledby="hurlstone-title">
             <header class="project-heading">
-              <p class="project-kicker">07 / 09 &nbsp;·&nbsp; Education · Glenfield</p>
+              <p class="project-kicker">08 / 10 &nbsp;·&nbsp; Education · Glenfield</p>
               <h3 class="project-title" id="hurlstone-title">Hurlstone Agricultural High School</h3>
               <p class="project-appointment">Associate · 2021–2022</p>
               <p class="project-role">Project team</p>
@@ -854,7 +905,7 @@ sitemap: false
           </article>
           <article class="project" id="coffs-harbour" data-project-types="justice" aria-labelledby="coffs-harbour-title">
             <header class="project-heading">
-              <p class="project-kicker">08 / 09 &nbsp;·&nbsp; Justice · Coffs Harbour</p>
+              <p class="project-kicker">09 / 10 &nbsp;·&nbsp; Justice · Coffs Harbour</p>
               <h3 class="project-title" id="coffs-harbour-title">Coffs Harbour Court House and Police Station</h3>
               <p class="project-role">Architectural documentation</p>
             </header>
@@ -925,7 +976,7 @@ sitemap: false
           </article>
           <article class="project" id="virtual-court-study" data-project-types="justice" aria-labelledby="virtual-court-study-title">
             <header class="project-heading">
-              <p class="project-kicker">09 / 09 &nbsp;·&nbsp; Justice · Research and innovation · 2018</p>
+              <p class="project-kicker">10 / 10 &nbsp;·&nbsp; Justice · Research and innovation · 2018</p>
               <h3 class="project-title" id="virtual-court-study-title">Virtual Court Study</h3>
               <p class="project-role">Associate · PTW Architects</p>
             </header>

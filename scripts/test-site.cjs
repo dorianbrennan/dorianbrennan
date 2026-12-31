@@ -266,13 +266,13 @@ const tests = [
    await fallback.close();
    console.log('Optimised NTH full-screen image also works without JavaScript.');
    // CV: role-first hierarchy, project navigation, filtering, appearance, images and future growth.
-   const expectedIds=['toowoomba','port-macquarie','blayney','glenaeon','the-grove','moxy','hurlstone','coffs-harbour','virtual-court-study'];
+   const expectedIds=['toowoomba','port-macquarie','blayney','glenaeon','the-grove','moxy','one-circular-quay','hurlstone','coffs-harbour','virtual-court-study'];
    for (const [w,h,touch] of [[320,740,true],[390,844,true],[620,850,true],[850,620,true],[1024,768,false],[1440,900,false]]) {
      for (const theme of ['light','dark']) {
        const page=await create({viewport:{width:w,height:h},hasTouch:touch,colorScheme:theme});
        await page.goto(base+'/cv/');
        await page.evaluate(()=>document.fonts.ready);
-       // All nine baseline articles, no project needs to be opened to expose its role or gallery.
+       // All baseline articles, no project needs to be opened to expose its role or gallery.
        const ids=await page.locator('.project').evaluateAll(els=>els.map(e=>e.id));
        assert.ok(expectedIds.every(id=>ids.includes(id)));assert.equal(new Set(ids).size,ids.length);
        const total=ids.length;
@@ -281,13 +281,20 @@ const tests = [
        assert.ok((await page.locator('#toowoomba .role-responsibilities li').first().textContent()).includes('team of three architects'));
        assert.equal(await page.locator('#toowoomba .project-appointment').textContent(),'Associate – Health Architect · 2024–present');
        assert.equal(await page.locator('#toowoomba .project-role').textContent(),'Shell and Core Architectural Lead');
-       assert.equal(await page.locator('.project-appointment').count(),6);
+       assert.equal(await page.locator('.project-appointment').count(),7);
        assert.equal(await page.locator('#blayney .project-appointment').textContent(),'Associate Architect · 2023–2024');
        assert.equal(await page.locator('#port-macquarie .project-appointment').textContent(),'Associate Architect · 2022–2024');
        assert.ok(await page.locator('#toowoomba .project-heading').evaluate(e=>parseFloat(getComputedStyle(e.querySelector('.project-appointment')).fontSize)>parseFloat(getComputedStyle(e.querySelector('.project-role')).fontSize)));
 
-       assert.equal(await page.locator('.role-responsibilities').count(),7);
+       assert.equal(await page.locator('.role-responsibilities').count(),8);
        assert.equal(await page.locator('#moxy .role-responsibilities li').count(),4);
+       assert.equal(await page.locator('#one-circular-quay .project-appointment').textContent(),'Associate · 2016–2017');
+       assert.equal(await page.locator('#one-circular-quay .role-responsibilities li').count(),3);
+       assert.ok((await page.locator('#one-circular-quay .project-my-role').textContent()).includes('60-storey residential tower'));
+       assert.equal(await page.locator('#one-circular-quay').getAttribute('data-project-types'),'residential');
+       assert.equal(await page.locator('#one-circular-quay .project-gallery img').count(),4);
+       assert.equal(await page.locator('#one-circular-quay .project-hero').getAttribute('href'),'../assets/images/projects/ocq-harbour-sunset.jpg');
+       assert.equal(await page.locator('.project-filter button[data-filter="residential"]').textContent(),'Residential');
        assert.equal(await page.locator('#hurlstone .project-appointment').textContent(),'Associate · 2021–2022');
        assert.equal(await page.locator('#hurlstone .role-responsibilities li').count(),4);
        assert.ok((await page.locator('#hurlstone .project-my-role').textContent()).includes('minimise cut and fill'));
@@ -315,7 +322,7 @@ const tests = [
        assert.ok(!(await page.locator('#toowoomba .project-overview').textContent()).includes('tertiary'));
 
        assert.equal(await page.locator('.project-overview:visible').count(),total);
-       const gfas={'toowoomba':'80,000 m²','port-macquarie':'3,500 m²','blayney':'3,000 m²','moxy':'9,500 m²','glenaeon':'9,100 m²','the-grove':'22,800 m²','coffs-harbour':'9,100 m²','hurlstone':'17,400 m²'};
+       const gfas={'toowoomba':'80,000 m²','port-macquarie':'3,500 m²','blayney':'3,000 m²','moxy':'9,500 m²','glenaeon':'9,100 m²','the-grove':'22,800 m²','coffs-harbour':'9,100 m²','hurlstone':'17,400 m²','one-circular-quay':'38,000 m²'};
        assert.equal(await page.locator('.project-gfa:visible').count(),Object.keys(gfas).length);
        for(const [id,value] of Object.entries(gfas)){
          const gfa=page.locator('#'+id+' .project-gfa');
@@ -326,7 +333,7 @@ const tests = [
          assert.ok(await gfa.evaluate(e=>e.previousElementSibling.matches('.project-overview')&&e.nextElementSibling.matches('.project-location')&&e.getBoundingClientRect().bottom<=e.nextElementSibling.getBoundingClientRect().top));
        }
        assert.equal(await page.locator('.project .project-hero:visible').count(),total);
-       assert.ok(await page.locator('.project-gallery img').count()>=41);
+       assert.ok(await page.locator('.project-gallery img').count()>=45);
        assert.equal(await page.locator('.gallery-heading h4:visible').count(),total);
        assert.equal(await page.locator('.gallery-heading p').count(),0);
        assert.ok(await page.locator('.project').evaluateAll(els=>els.every(e=>getComputedStyle(e.querySelector('.gallery-heading h4')).color===getComputedStyle(e.querySelector('.project-my-role h4')).color)),'Gallery headings match role headings');
@@ -456,7 +463,7 @@ const tests = [
    }
    const noScript=await create({javaScriptEnabled:false,viewport:{width:390,height:844}});
    await noScript.goto(base+'/cv/'); assert.equal(await noScript.locator('.project-my-role:visible').count(),await noScript.locator('.project').count());
-   assert.ok(await noScript.locator('.project-gallery img:visible').count()>=41); await noScript.close();
+   assert.ok(await noScript.locator('.project-gallery img:visible').count()>=45); await noScript.close();
    // Render an additional project and an additional gallery image without changing the source index.
    const growth=await create({viewport:{width:1440,height:900}});
    const originalSource=fs.readFileSync(path.join(build,'cv/index.html'),'utf8');
