@@ -306,6 +306,7 @@ const tests = [
          const gfa=page.locator('#'+id+' .project-gfa');
          assert.equal(await gfa.locator('h4').textContent(),'GFA');
          assert.equal(await gfa.locator('p').textContent(),value);
+         assert.ok(await gfa.evaluate(e=>{const overview=getComputedStyle(e.previousElementSibling.querySelector('h4'));return [e,e.nextElementSibling].every(el=>{const h=getComputedStyle(el.querySelector('h4'));return h.color===overview.color&&parseFloat(h.fontSize)<parseFloat(overview.fontSize);});}),'Blue secondary metadata headings match overview accent');
          assert.ok(await gfa.evaluate(e=>{const rem=parseFloat(getComputedStyle(document.documentElement).fontSize);return parseFloat(getComputedStyle(e.querySelector('h4')).marginBottom)/rem<.2&&parseFloat(getComputedStyle(e.nextElementSibling.querySelector('h4')).marginBottom)/rem<.2&&parseFloat(getComputedStyle(e.nextElementSibling).marginTop)/rem<.45;}),'Compact GFA and location spacing');
          assert.ok(await gfa.evaluate(e=>e.previousElementSibling.matches('.project-overview')&&e.nextElementSibling.matches('.project-location')&&e.getBoundingClientRect().bottom<=e.nextElementSibling.getBoundingClientRect().top));
        }
