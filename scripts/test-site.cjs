@@ -289,6 +289,10 @@ const tests = [
        assert.equal(await page.locator('.role-responsibilities').count(),5);
        assert.equal(await page.locator('#moxy .role-responsibilities li').count(),4);
        assert.equal(await page.locator('#glenaeon .project-appointment').textContent(),'Associate · 2017–2021');
+       assert.equal(await page.locator('#glenaeon .project-awards h4').textContent(),'Awards');
+       assert.ok((await page.locator('#glenaeon .project-awards p').textContent()).includes('2024 National Retirement Living Awards · Winner, Best Redevelopment (Large Operator, >500 ILU)'));
+       assert.ok((await page.locator('#glenaeon .project-overview').textContent()).includes('delivered 55 apartments'));
+       assert.ok(await page.locator('#glenaeon .project-awards h4').evaluate(e=>getComputedStyle(e).color===getComputedStyle(e.closest('.project').querySelector('.project-overview h4')).color));
        assert.equal(await page.locator('#glenaeon .role-responsibilities li').count(),4);
        assert.ok((await page.locator('#glenaeon .project-my-role').textContent()).includes('steel-framed metal roof be replaced with a concrete roof'));
        assert.ok(!(await page.locator('#glenaeon .project-my-role').textContent()).includes('technical submissions'));

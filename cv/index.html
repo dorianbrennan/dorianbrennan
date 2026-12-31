@@ -165,8 +165,8 @@ sitemap: false
     .project-heading .project-appointment + .project-role { margin-top: .15rem; }
     .project-gfa, .project-location { margin-top: .65rem; }
     .project-gfa + .project-location { margin-top: .4rem; }
-    .project-publication { margin-top: 1.1rem; }
-    .project-publication p { font-size: var(--cv-body-size); line-height: 1.65; }
+    .project-publication, .project-awards { margin-top: 1.1rem; }
+    .project-publication p, .project-awards p { font-size: var(--cv-body-size); line-height: 1.65; }
     #virtual-court-study .project-cover img { max-width: 36rem; max-height: none; aspect-ratio: 328 / 174; object-fit: contain; object-position: left center; }
     .project-gallery { grid-area: gallery; min-width: 0; border-top: 1px solid var(--line); padding-top: .75rem; }
     .gallery-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; margin-bottom: .45rem; }
@@ -356,7 +356,7 @@ sitemap: false
       <nav aria-label="CV sections">
         <a class="top-jump" href="#projects">Selected projects</a>
         <a class="top-jump" href="#experience">Experience</a>
-        <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20270101-glenaeon" download="Dorian Brennan - Architecture Portfolio.pdf"><span class="portfolio-label">Portfolio&nbsp;</span>PDF <span aria-hidden="true">&nbsp;↓</span></a>
+        <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20270101-glenaeon-award" download="Dorian Brennan - Architecture Portfolio.pdf"><span class="portfolio-label">Portfolio&nbsp;</span>PDF <span aria-hidden="true">&nbsp;↓</span></a>
         {% include text-size.html %}
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>☾</button>
       </nav>
@@ -624,9 +624,13 @@ sitemap: false
             <div class="project-context">
               <div class="project-overview">
               <h4>Project overview</h4>
-              <p>The renewal of Glenaeon Retirement Village in Belrose included 60 new two- and three-bedroom independent living apartments within an established retirement community. The design responds to the landscaped setting and takes advantage of views towards the Northern Beaches coastline.</p>
+              <p>The renewal of Glenaeon Retirement Village in Belrose was designed to provide 60 new two- and three-bedroom independent living apartments within an established retirement community. The completed redevelopment delivered 55 apartments. The design responds to the landscaped setting and takes advantage of views towards the Northern Beaches coastline.</p>
             </div>
               {% include project-map.html location="Belrose, NSW" gfa="9,100 m²" %}
+              <div class="project-awards">
+                <h4>Awards</h4>
+                <p>2024 National Retirement Living Awards · Winner, Best Redevelopment (Large Operator, &gt;500 ILU)</p>
+              </div>
             </div>
             <div class="project-gallery" role="group" aria-label="Glenaeon images">
               <div class="gallery-heading">
