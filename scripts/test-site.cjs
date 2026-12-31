@@ -293,6 +293,8 @@ const tests = [
        assert.ok((await page.locator('#one-circular-quay .project-my-role').textContent()).includes('60-storey residential tower'));
        assert.equal(await page.locator('#one-circular-quay').getAttribute('data-project-types'),'residential');
        assert.equal(await page.locator('#one-circular-quay .project-gallery img').count(),4);
+       assert.ok(await page.locator('#one-circular-quay .ocq-detail figure').evaluate(e=>e.getBoundingClientRect().width<=32*parseFloat(getComputedStyle(document.documentElement).fontSize)+1));
+       assert.equal(await page.locator('#one-circular-quay .ocq-detail a').getAttribute('href'),'../assets/images/projects/ocq-facade-details.png');
        assert.equal(await page.locator('#one-circular-quay .project-hero').getAttribute('href'),'../assets/images/projects/ocq-harbour-sunset.jpg');
        assert.equal(await page.locator('.project-filter button[data-filter="residential"]').textContent(),'Residential');
        assert.equal(await page.locator('#hurlstone .project-appointment').textContent(),'Associate · 2021–2022');
