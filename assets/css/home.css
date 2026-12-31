@@ -67,7 +67,7 @@
 }
 
 
-.writing-group { border-bottom: 1px solid var(--border); }
+.writing-group:not(:last-child) { border-bottom: 1px solid var(--border); }
 .writing-group .writing-entry { padding-bottom: 2px; }
 .writing-section-link {
     display: inline-flex;

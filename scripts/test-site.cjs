@@ -71,6 +71,10 @@ const tests = [
        return {kind:l?.classList[1]||c?.classList[1]||(g?'halloween':''),layer:l?getComputedStyle(l).display:null,overflow:document.documentElement.scrollWidth,caption:c?.textContent,ghost:!!g,portrait:document.querySelector('#profilePhoto')?.getBoundingClientRect().toJSON(),valentine:!!document.querySelector('.valentine-signature:not(template *)'),christmas:!!document.querySelector('#christmas-snow'),theme:document.documentElement.dataset.theme,ornaments:l?.children.length||0};
      });
      assert.equal(actual.overflow,w,date);assert.equal(actual.theme,theme);assert.equal(actual.kind,['valentine','christmas'].includes(kind)?'':kind,date);assert.equal(actual.valentine,kind==='valentine');assert.equal(actual.christmas,kind==='christmas');assert.ok(actual.portrait.width>0&&actual.portrait.right<=w);
+     // Separate the writing entries without a redundant rule below the final entry.
+     const writingBorders = await p.locator('.selected-writing > .writing-group').evaluateAll(groups => groups.map(group => getComputedStyle(group).borderBottomWidth));
+     assert.ok(writingBorders.length > 0, 'Homepage writing entries exist');
+     assert.deepEqual(writingBorders, writingBorders.map((_, i) => i === writingBorders.length - 1 ? '0px' : '1px'), 'Only intermediate writing entries have a divider');
      if(kind==='new-year'){
        assert.equal(actual.caption,'Happy New Year');assert.equal(actual.ornaments,4);
        await p.evaluate(()=>document.fonts.ready);
