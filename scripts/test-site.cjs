@@ -281,10 +281,13 @@ const tests = [
        assert.ok((await page.locator('#toowoomba .role-responsibilities li').first().textContent()).includes('team of three architects'));
        assert.equal(await page.locator('#toowoomba .project-appointment').textContent(),'Associate – Health Architect · 2024–present');
        assert.equal(await page.locator('#toowoomba .project-role').textContent(),'Shell and Core Architectural Lead');
-       assert.equal(await page.locator('.project-appointment').count(),1);
+       assert.equal(await page.locator('.project-appointment').count(),2);
+       assert.equal(await page.locator('#port-macquarie .project-appointment').textContent(),'Associate Architect · 2022–2024');
        assert.ok(await page.locator('#toowoomba .project-heading').evaluate(e=>parseFloat(getComputedStyle(e.querySelector('.project-appointment')).fontSize)>parseFloat(getComputedStyle(e.querySelector('.project-role')).fontSize)));
 
-       assert.equal(await page.locator('.role-responsibilities').count(),1);
+       assert.equal(await page.locator('.role-responsibilities').count(),2);
+       assert.equal(await page.locator('#port-macquarie .role-responsibilities li').count(),4);
+       assert.ok((await page.locator('#port-macquarie .project-my-role').textContent()).includes('existing drawings often differed'));
        assert.ok((await page.locator('#toowoomba .project-my-role').textContent()).includes('Hospital Rescue Plan'));
        assert.ok((await page.locator('#toowoomba .project-my-role').textContent()).includes('structural, services and façade'));
        assert.ok(!(await page.locator('#toowoomba .project-overview').textContent()).includes('tertiary'));
