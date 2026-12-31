@@ -281,13 +281,16 @@ const tests = [
        assert.ok((await page.locator('#toowoomba .role-responsibilities li').first().textContent()).includes('team of three architects'));
        assert.equal(await page.locator('#toowoomba .project-appointment').textContent(),'Associate – Health Architect · 2024–present');
        assert.equal(await page.locator('#toowoomba .project-role').textContent(),'Shell and Core Architectural Lead');
-       assert.equal(await page.locator('.project-appointment').count(),5);
+       assert.equal(await page.locator('.project-appointment').count(),6);
        assert.equal(await page.locator('#blayney .project-appointment').textContent(),'Associate Architect · 2023–2024');
        assert.equal(await page.locator('#port-macquarie .project-appointment').textContent(),'Associate Architect · 2022–2024');
        assert.ok(await page.locator('#toowoomba .project-heading').evaluate(e=>parseFloat(getComputedStyle(e.querySelector('.project-appointment')).fontSize)>parseFloat(getComputedStyle(e.querySelector('.project-role')).fontSize)));
 
-       assert.equal(await page.locator('.role-responsibilities').count(),6);
+       assert.equal(await page.locator('.role-responsibilities').count(),7);
        assert.equal(await page.locator('#moxy .role-responsibilities li').count(),4);
+       assert.equal(await page.locator('#hurlstone .project-appointment').textContent(),'Associate · 2021–2022');
+       assert.equal(await page.locator('#hurlstone .role-responsibilities li').count(),4);
+       assert.ok((await page.locator('#hurlstone .project-my-role').textContent()).includes('minimise cut and fill'));
        assert.equal(await page.locator('#the-grove .project-appointment').textContent(),'Senior Architectural Technician · 2013–2016');
        assert.equal(await page.locator('#the-grove .role-responsibilities li').count(),4);
        assert.ok((await page.locator('#the-grove .project-my-role').textContent()).includes('structure had already topped out'));
@@ -462,7 +465,7 @@ const tests = [
      const source=fs.readFileSync(path.join(build,'cv/index.html'),'utf8');
      const project=source.match(/<article class="project" id="hurlstone"[\s\S]*?<\/article>/)[0];
      const added=project.replace('id="hurlstone"','id="new-example"').replaceAll('hurlstone-title','new-example-title').replace('data-project-types="education"','data-project-types="test-example-category"').replace('Hurlstone Agricultural High School','Example new project').replace('07 / 08','09 / 09');
-     const updated=source.replace(project,project+added.replace('</ul>','<li><img src="images/cv-hurlstone.jpg" alt="Additional example photo"></li></ul>'));
+     const updated=source.replace(project,project+added.replace(/<div class="project-gallery"[\s\S]*?<\/ul>/,gallery=>gallery.replace('</ul>','<li><img src="images/cv-hurlstone.jpg" alt="Additional example photo"></li></ul>')));
      await route.fulfill({body:updated,contentType:'text/html'});
    });
    await growth.goto(base+'/cv/');
