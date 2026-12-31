@@ -287,6 +287,7 @@ const tests = [
        assert.ok(await page.locator('#toowoomba .project-heading').evaluate(e=>parseFloat(getComputedStyle(e.querySelector('.project-appointment')).fontSize)>parseFloat(getComputedStyle(e.querySelector('.project-role')).fontSize)));
 
        assert.equal(await page.locator('.role-responsibilities').count(),3);
+       assert.ok(await page.locator('.role-responsibilities li + li').evaluateAll(els=>els.every(e=>Math.abs(parseFloat(getComputedStyle(e).marginTop)/parseFloat(getComputedStyle(document.documentElement).fontSize)-.12)<.01)));
        assert.equal(await page.locator('#blayney .role-responsibilities li').count(),5);
        assert.ok((await page.locator('#blayney .project-my-role').textContent()).includes('secure, private landscaped courtyard'));
        assert.equal(await page.locator('#port-macquarie .role-responsibilities li').count(),4);
