@@ -158,12 +158,14 @@ sitemap: false
     .project-my-role p { font-size: var(--cv-body-size); line-height: 1.65; color: var(--ink); }
     .role-responsibilities { margin: .75rem 0; padding-inline-start: 1.2em; font-size: var(--cv-body-size); line-height: 1.65; color: var(--ink); }
     .role-responsibilities li + li { margin-top: .12rem; }
-    .project-gfa h4, .project-location h4 { color: var(--muted); }
+    .project-gfa h4, .project-location h4 { color: var(--muted); margin-bottom: .15rem; }
     .project-overview p { font-size: var(--cv-body-size); line-height: 1.65; }
     .project-gfa p, .project-location p { font-size: var(--cv-meta-size); line-height: 1.5; }
     .project p + p { margin-top: .7rem; }
     .project-heading .project-appointment + .project-role { margin-top: .15rem; }
-    .project-gfa, .project-location, .project-publication { margin-top: 1.1rem; }
+    .project-gfa, .project-location { margin-top: .65rem; }
+    .project-gfa + .project-location { margin-top: .4rem; }
+    .project-publication { margin-top: 1.1rem; }
     .project-publication p { font-size: var(--cv-body-size); line-height: 1.65; }
     #virtual-court-study .project-cover img { max-width: 36rem; max-height: none; aspect-ratio: 328 / 174; object-fit: contain; object-position: left center; }
     .project-gallery { grid-area: gallery; min-width: 0; border-top: 1px solid var(--line); padding-top: .75rem; }
@@ -354,7 +356,7 @@ sitemap: false
       <nav aria-label="CV sections">
         <a class="top-jump" href="#projects">Selected projects</a>
         <a class="top-jump" href="#experience">Experience</a>
-        <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20270101-gfa" download="Dorian Brennan - Architecture Portfolio.pdf"><span class="portfolio-label">Portfolio&nbsp;</span>PDF <span aria-hidden="true">&nbsp;↓</span></a>
+        <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20270101-gfa-compact" download="Dorian Brennan - Architecture Portfolio.pdf"><span class="portfolio-label">Portfolio&nbsp;</span>PDF <span aria-hidden="true">&nbsp;↓</span></a>
         {% include text-size.html %}
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>☾</button>
       </nav>
@@ -437,7 +439,7 @@ sitemap: false
               <h4>Project overview</h4>
               <p>Located on the heritage-listed Baillie Henderson site in Toowoomba, the new hospital comprises approximately 80,000 m² of clinical and non-clinical accommodation across eight storeys. The project forms part of the Queensland Government's Capacity Expansion Program to improve healthcare services across the state.</p>
             </div>
-              {% include project-map.html location="Toowoomba, QLD" %}
+              {% include project-map.html location="Toowoomba, QLD" gfa="80,000 m²" %}
             </div>
             <div class="project-gallery" role="group" aria-label="New Toowoomba Hospital images">
               <div class="gallery-heading">

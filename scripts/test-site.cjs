@@ -300,12 +300,13 @@ const tests = [
        assert.ok(!(await page.locator('#toowoomba .project-overview').textContent()).includes('tertiary'));
 
        assert.equal(await page.locator('.project-overview:visible').count(),total);
-       const gfas={'port-macquarie':'3,500 m²','blayney':'3,000 m²','moxy':'9,500 m²','glenaeon':'9,100 m²','the-grove':'22,800 m²','coffs-harbour':'9,100 m²','hurlstone':'17,400 m²'};
+       const gfas={'toowoomba':'80,000 m²','port-macquarie':'3,500 m²','blayney':'3,000 m²','moxy':'9,500 m²','glenaeon':'9,100 m²','the-grove':'22,800 m²','coffs-harbour':'9,100 m²','hurlstone':'17,400 m²'};
        assert.equal(await page.locator('.project-gfa:visible').count(),Object.keys(gfas).length);
        for(const [id,value] of Object.entries(gfas)){
          const gfa=page.locator('#'+id+' .project-gfa');
          assert.equal(await gfa.locator('h4').textContent(),'GFA');
          assert.equal(await gfa.locator('p').textContent(),value);
+         assert.ok(await gfa.evaluate(e=>{const rem=parseFloat(getComputedStyle(document.documentElement).fontSize);return parseFloat(getComputedStyle(e.querySelector('h4')).marginBottom)/rem<.2&&parseFloat(getComputedStyle(e.nextElementSibling.querySelector('h4')).marginBottom)/rem<.2&&parseFloat(getComputedStyle(e.nextElementSibling).marginTop)/rem<.45;}),'Compact GFA and location spacing');
          assert.ok(await gfa.evaluate(e=>e.previousElementSibling.matches('.project-overview')&&e.nextElementSibling.matches('.project-location')&&e.getBoundingClientRect().bottom<=e.nextElementSibling.getBoundingClientRect().top));
        }
        assert.equal(await page.locator('.project .project-hero:visible').count(),total);
