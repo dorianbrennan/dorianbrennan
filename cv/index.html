@@ -291,14 +291,29 @@ sitemap: false
     /* A little more separation between major sections and project stories. */
     @media screen {
       :root { --cv-section-size: calc(1.65rem * var(--reading-scale, 1)); }
-      #professional-profile { padding-bottom: 1.9rem; }
-      #projects .project-index { padding-top: .9rem; }
+      #professional-profile { padding-bottom: 2.35rem; gap: .75rem; }
+      #professional-profile-heading { font-size: calc(1.5rem * var(--reading-scale, 1)); }
+      #professional-profile .profile { color: var(--muted); }
+      #professional-profile .profile-lead {
+        display: block;
+        font-size: calc(1.18rem * var(--reading-scale, 1));
+        font-weight: var(--cv-weight-semibold);
+        line-height: 1.4;
+        color: var(--ink);
+        margin-bottom: .45rem;
+      }
+      #projects .project-index { padding-top: 1.15rem; }
+      #projects-heading { font-size: calc(1.95rem * var(--reading-scale, 1)); font-weight: var(--cv-weight-bold); }
+      .project-filter button { font-size: calc(.76rem * var(--reading-scale, 1)); font-weight: var(--cv-weight-medium); }
+      .project-filter button[aria-pressed="true"] { font-weight: var(--cv-weight-semibold); }
       .project { padding-bottom: 2.9rem; }
       .project:not([hidden]) ~ .project:not([hidden]) { padding-top: 1.9rem; }
     }
     @media screen and (max-width: 839px) {
-      #professional-profile { padding-bottom: 1.65rem; }
-      #projects .project-index { padding-top: .8rem; }
+      #professional-profile { padding-bottom: 1.95rem; }
+      #projects .project-index { padding-top: .95rem; }
+      #projects-heading { font-size: calc(1.8rem * var(--reading-scale, 1)); }
+      .project-filter button { font-size: var(--cv-label-size); }
       .project { padding-bottom: 2.2rem; }
       .project:not([hidden]) ~ .project:not([hidden]) { padding-top: 1.6rem; }
       .project-title { font-size: calc(1.5rem * var(--reading-scale, 1)); }
@@ -372,7 +387,7 @@ sitemap: false
         <h2 id="professional-profile-heading">Professional profile</h2>
         <div class="profile-content">
           <div>
-          <p class="profile">I am an architect with over 18 years of experience. I have led and contributed to award-winning projects across Australia in healthcare, hospitality, integrated communities, residential, mixed-use, education, sport, public and justice.</p>
+          <p class="profile"><span class="profile-lead">I am an architect with over 18 years of experience.</span> I have led and contributed to award-winning projects across Australia in healthcare, hospitality, integrated communities, residential, mixed-use, education, sport, public and justice.</p>
           <p class="profile">As a project lead, I work hands-on across all stages, from concept design to construction. I focus on technical coordination and team development, balancing client objectives with the needs of the communities the projects serve.</p>
           <p class="profile">I lead architectural registration groups, helping the next generation of architects develop their professional knowledge and prepare for registration.</p>
           </div>

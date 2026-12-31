@@ -333,8 +333,8 @@ const tests = [
            firstBottom:px(document.querySelector('.project'),'paddingBottom')/root,
            nextTop:px(document.querySelectorAll('.project')[1],'paddingTop')/root };
        });
-       assert.ok(spacing.heading>=1.64 && spacing.heading<=1.66,'CV section heading scale');
-       assert.ok(spacing.profileBottom>=(w<840?1.64:1.89) && spacing.projectTop>=(w<840?.79:.89),'CV profile separation');
+       assert.ok(spacing.heading>=1.49 && spacing.heading<=1.51,'CV section heading scale');
+       assert.ok(spacing.profileBottom>=(w<840?1.94:2.34) && spacing.projectTop>=(w<840?.94:1.14),'CV profile separation');
        assert.ok(spacing.firstBottom>=(w<840?2.19:2.89) && spacing.nextTop>=(w<840?1.59:1.89),'CV project separation');
        assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'noindex, nofollow');
        assert.equal(await page.locator('.portfolio-download').getAttribute('download'),'Dorian Brennan - Architecture Portfolio.pdf');
@@ -350,7 +350,8 @@ const tests = [
            const controls=[document.querySelector('.text-size summary'),document.querySelector('.theme-toggle')].map(r);
            const cover=document.querySelector('#moxy .project-hero img');
            const profileHeading=document.querySelector('#professional-profile-heading'),projectHeading=document.querySelector('#projects-heading'),profileText=document.querySelector('#professional-profile .profile'),roleText=document.querySelector('.project-my-role p');
-           return {typography:[projectHeading,document.querySelector('#experience-heading'),document.querySelector('#credentials-heading')].every(e=>size(e)===size(profileHeading)&&getComputedStyle(e).fontWeight===getComputedStyle(profileHeading).fontWeight)&&size(profileText)===size(roleText)&&getComputedStyle(profileText).fontWeight==='400'&&getComputedStyle(roleText).fontWeight==='400'&&getComputedStyle(document.querySelector('.project-role')).fontWeight==='650'&&getComputedStyle(document.querySelector('.project-title')).fontWeight==='700',overflow:document.documentElement.scrollWidth, roles, sameRow:Math.abs(controls[0].y-controls[1].y)<1, fit:getComputedStyle(cover).objectFit, index:document.querySelector('#archive-index').hidden};
+           const lead=profileText.querySelector('.profile-lead'),filter=document.querySelector('.project-filter button[aria-pressed=false]'),selectedFilter=document.querySelector('.project-filter button[aria-pressed=true]');
+           return {typography:size(projectHeading)>size(profileHeading)&&size(projectHeading)>size(document.querySelector('.project-title'))&&getComputedStyle(projectHeading).fontWeight==='700'&&[document.querySelector('#experience-heading'),document.querySelector('#credentials-heading')].every(e=>size(e)>size(profileHeading)&&getComputedStyle(e).fontWeight===getComputedStyle(profileHeading).fontWeight)&&size(lead)>size(profileText)&&size(lead)<size(profileHeading)&&getComputedStyle(lead).display==='block'&&getComputedStyle(lead).fontWeight==='650'&&getComputedStyle(lead).color===getComputedStyle(roleText).color&&getComputedStyle(profileText).color!==getComputedStyle(lead).color&&size(filter)<size(profileText)&&getComputedStyle(filter).fontWeight==='500'&&getComputedStyle(selectedFilter).fontWeight==='650'&&size(profileText)===size(roleText)&&getComputedStyle(profileText).fontWeight==='400'&&getComputedStyle(roleText).fontWeight==='400'&&getComputedStyle(document.querySelector('.project-role')).fontWeight==='650'&&getComputedStyle(document.querySelector('.project-title')).fontWeight==='700',overflow:document.documentElement.scrollWidth, roles, sameRow:Math.abs(controls[0].y-controls[1].y)<1, fit:getComputedStyle(cover).objectFit, index:document.querySelector('#archive-index').hidden};
          });
          assert.equal(a.overflow,w,'CV horizontal overflow at '+w+' '+theme+' '+key);
          assert.ok(a.sameRow,'CV appearance controls not aligned at '+w);
