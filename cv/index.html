@@ -158,12 +158,12 @@ sitemap: false
     .project-my-role p { font-size: var(--cv-body-size); line-height: 1.65; color: var(--ink); }
     .role-responsibilities { margin: .75rem 0; padding-inline-start: 1.2em; font-size: var(--cv-body-size); line-height: 1.65; color: var(--ink); }
     .role-responsibilities li + li { margin-top: .12rem; }
-    .project-location h4 { color: var(--muted); }
+    .project-gfa h4, .project-location h4 { color: var(--muted); }
     .project-overview p { font-size: var(--cv-body-size); line-height: 1.65; }
-    .project-location p { font-size: var(--cv-meta-size); line-height: 1.5; }
+    .project-gfa p, .project-location p { font-size: var(--cv-meta-size); line-height: 1.5; }
     .project p + p { margin-top: .7rem; }
     .project-heading .project-appointment + .project-role { margin-top: .15rem; }
-    .project-location, .project-publication { margin-top: 1.1rem; }
+    .project-gfa, .project-location, .project-publication { margin-top: 1.1rem; }
     .project-publication p { font-size: var(--cv-body-size); line-height: 1.65; }
     #virtual-court-study .project-cover img { max-width: 36rem; max-height: none; aspect-ratio: 328 / 174; object-fit: contain; object-position: left center; }
     .project-gallery { grid-area: gallery; min-width: 0; border-top: 1px solid var(--line); padding-top: .75rem; }
@@ -354,7 +354,7 @@ sitemap: false
       <nav aria-label="CV sections">
         <a class="top-jump" href="#projects">Selected projects</a>
         <a class="top-jump" href="#experience">Experience</a>
-        <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20261231-moxy" download="Dorian Brennan - Architecture Portfolio.pdf"><span class="portfolio-label">Portfolio&nbsp;</span>PDF <span aria-hidden="true">&nbsp;↓</span></a>
+        <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20270101-gfa" download="Dorian Brennan - Architecture Portfolio.pdf"><span class="portfolio-label">Portfolio&nbsp;</span>PDF <span aria-hidden="true">&nbsp;↓</span></a>
         {% include text-size.html %}
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>☾</button>
       </nav>
@@ -509,7 +509,7 @@ sitemap: false
               <h4>Project overview</h4>
               <p>The project relocated the existing ground-level helipad at Port Macquarie Base Hospital to a new rooftop facility. A dedicated patient transfer lift and enclosed pedestrian link connect the helipad to the emergency department, improving patient access and transfer efficiency.</p>
             </div>
-              {% include project-map.html location="Port Macquarie, NSW" %}
+              {% include project-map.html location="Port Macquarie, NSW" gfa="3,500 m²" %}
             </div>
             <div class="project-gallery" role="group" aria-label="Port Macquarie Helipad images">
               <div class="gallery-heading">
@@ -573,7 +573,7 @@ sitemap: false
               <h4>Project overview</h4>
               <p>The project brings residential aged care, including dementia and respite care, together with acute inpatient care, emergency services, medical imaging and community health services in an integrated rural health facility.</p>
             </div>
-              {% include project-map.html location="Blayney, NSW" %}
+              {% include project-map.html location="Blayney, NSW" gfa="3,000 m²" %}
             </div>
             <div class="project-gallery" role="group" aria-label="Blayney Health One &amp; RAC images">
               <div class="gallery-heading">
@@ -619,7 +619,7 @@ sitemap: false
                     <p>The proposed renewal project will deliver 60 new premium independent living apartments (ILAs) within the 207 Forest Way precinct. The development includes a selection of two- and three-bedroom apartments, thoughtfully designed to provide flexibility, comfort, and sustainable living while embracing the best of indoor–outdoor living.</p>
                     <p>Eastern-facing apartments will also enjoy scenic views towards the Northern Beaches coastline.</p>
             </div>
-              {% include project-map.html location="Belrose, NSW" %}
+              {% include project-map.html location="Belrose, NSW" gfa="9,100 m²" %}
             </div>
             <div class="project-gallery" role="group" aria-label="Glenaeon images">
               <div class="gallery-heading">
@@ -665,7 +665,7 @@ sitemap: false
                     <p>The site forms part of the curtilage of the historic Brigidine Convent, with more than 50% of the land covered by magnificent fig trees. It is located in the centre of The Spot village.</p>
                     <p>Sustainable design considerations balance resident comfort with enhanced as-built and operational energy efficiency. These initiatives include a predominantly north/northeast orientation for the majority of apartments; landscaped roof terraces; material selection based on environmental performance; the provision of natural light and ventilation to almost all habitable and circulation areas; and water storage and reuse for landscape irrigation.</p>
             </div>
-              {% include project-map.html location="Randwick, NSW" %}
+              {% include project-map.html location="Randwick, NSW" gfa="22,800 m²" %}
             </div>
             <div class="project-gallery" role="group" aria-label="The Grove images">
               <div class="gallery-heading">
@@ -739,7 +739,7 @@ sitemap: false
               <h4>Project overview</h4>
               <p>The 35-storey hotel development on Pitt Street was designed to accommodate over 300 guest rooms, retail spaces, restaurants, a rooftop bar, hotel offices and end-of-trip facilities.</p>
             </div>
-              {% include project-map.html location="Sydney, NSW" %}
+              {% include project-map.html location="Sydney, NSW" gfa="9,500 m²" %}
             </div>
             <div class="project-gallery" role="group" aria-label="Moxy Hotel Pitt Street images">
               <div class="gallery-heading">
@@ -803,7 +803,7 @@ sitemap: false
                     <p>The boarding facilities upgrade has delivered two new dormitory buildings providing accommodation for 180 students, along with dormitory monitor rooms, senior and junior common rooms, bathrooms and associated amenities, overnight accommodation for staff, and permanent staff residences.</p>
                     <p>The new farm hub has delivered a dairy shed and milking parlour, a co-located learning space, calf, beef, pig, and chicken sheds, commodity and storage sheds, new farm equipment and irrigation systems, the relocation of the existing sheep shed, and expanded hydroponic facilities.</p>
             </div>
-              {% include project-map.html location="Glenfield, NSW" %}
+              {% include project-map.html location="Glenfield, NSW" gfa="17,400 m²" %}
             </div>
             <div class="project-gallery" role="group" aria-label="Hurlstone Agricultural High School images">
               <div class="gallery-heading">
@@ -849,7 +849,7 @@ sitemap: false
                 <p>The precinct brings together a police station with local area command and forensic facilities, a courthouse with two local courts, two jury courts and a multipurpose courtroom, along with associated support and custody facilities. The buildings are connected by a landscaped forecourt, which includes a kiosk and shared central plant.</p>
                 <p>The design of the courthouse reflects its important civic role within the precinct. Consideration was given to how the building expresses the traditions of the judicial system while providing a welcoming and accessible environment for the public. The design also responds to the complex operational requirements of the courts and the need to accommodate changing technologies and processes.</p>
               </div>
-              {% include project-map.html location="Coffs Harbour, NSW" %}
+              {% include project-map.html location="Coffs Harbour, NSW" gfa="9,100 m²" %}
             </div>
             <div class="project-gallery" role="group" aria-label="Coffs Harbour Court House and Police Station images">
               <div class="gallery-heading">

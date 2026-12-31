@@ -1,3 +1,9 @@
+{% if include.gfa %}
+<div class="project-gfa">
+  <h4>GFA</h4>
+  <p>{{ include.gfa | escape }}</p>
+</div>
+{% endif %}
 <div class="project-location">
   <h4>Location</h4>
   <p>{{ include.location | escape }}</p>
