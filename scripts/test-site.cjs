@@ -278,6 +278,11 @@ const tests = [
        const total=ids.length;
        assert.equal(await page.locator('.project-my-role:visible').count(),total);
        assert.equal(await page.locator('#toowoomba .role-responsibilities li').count(),5);
+       assert.equal(await page.locator('#toowoomba .project-appointment').textContent(),'Associate – Health Architect · 2024–present');
+       assert.equal(await page.locator('#toowoomba .project-role').textContent(),'Shell and Core Architectural Lead');
+       assert.equal(await page.locator('.project-appointment').count(),1);
+       assert.ok(await page.locator('#toowoomba .project-heading').evaluate(e=>parseFloat(getComputedStyle(e.querySelector('.project-appointment')).fontSize)>parseFloat(getComputedStyle(e.querySelector('.project-role')).fontSize)));
+
        assert.equal(await page.locator('.role-responsibilities').count(),1);
        assert.ok((await page.locator('#toowoomba .project-my-role').textContent()).includes('Hospital Rescue Plan'));
        assert.ok((await page.locator('#toowoomba .project-my-role').textContent()).includes('structural, services and façade'));

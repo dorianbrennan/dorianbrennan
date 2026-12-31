@@ -149,6 +149,8 @@ sitemap: false
     .project-heading { grid-area: heading; }
     .project-title { font-size: var(--cv-project-size); line-height: 1.15; letter-spacing: -.035em; font-weight: var(--cv-weight-bold); margin-block: .25rem .3rem; }
     .project-role { font-size: var(--cv-body-size); font-weight: var(--cv-weight-semibold); color: var(--ink); }
+    .project-appointment { font-size: var(--cv-body-size); font-weight: var(--cv-weight-semibold); color: var(--ink); }
+    .project-appointment + .project-role { font-size: calc(.85rem * var(--reading-scale, 1)); color: var(--muted); }
     .project-my-role { grid-area: role; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: var(--panel); }
     .project-context { grid-area: context; min-width: 0; }
     .project-overview { max-width: 72ch; }
@@ -160,6 +162,7 @@ sitemap: false
     .project-overview p { font-size: var(--cv-body-size); line-height: 1.65; }
     .project-location p { font-size: var(--cv-meta-size); line-height: 1.5; }
     .project p + p { margin-top: .7rem; }
+    .project-heading .project-appointment + .project-role { margin-top: .15rem; }
     .project-location, .project-publication { margin-top: 1.1rem; }
     .project-publication p { font-size: var(--cv-body-size); line-height: 1.65; }
     #virtual-court-study .project-cover img { max-width: 36rem; max-height: none; aspect-ratio: 328 / 174; object-fit: contain; object-position: left center; }
@@ -351,7 +354,7 @@ sitemap: false
       <nav aria-label="CV sections">
         <a class="top-jump" href="#projects">Selected projects</a>
         <a class="top-jump" href="#experience">Experience</a>
-        <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20261231-nth" download="Dorian Brennan - Architecture Portfolio.pdf"><span class="portfolio-label">Portfolio&nbsp;</span>PDF <span aria-hidden="true">&nbsp;↓</span></a>
+        <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20261231-nth-role" download="Dorian Brennan - Architecture Portfolio.pdf"><span class="portfolio-label">Portfolio&nbsp;</span>PDF <span aria-hidden="true">&nbsp;↓</span></a>
         {% include text-size.html %}
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>☾</button>
       </nav>
@@ -414,6 +417,7 @@ sitemap: false
             <header class="project-heading">
               <p class="project-kicker">01 / 09 &nbsp;·&nbsp; Wellness · Queensland</p>
               <h3 class="project-title" id="toowoomba-title">New Toowoomba Hospital</h3>
+              <p class="project-appointment">Associate – Health Architect · 2024–present</p>
               <p class="project-role">Shell and Core Architectural Lead</p>
             </header>
             <div class="project-my-role">

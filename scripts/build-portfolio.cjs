@@ -33,7 +33,7 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
    profile:all(root,'#professional-profile .profile').map(txt),
    experience:all(root,'#experience .timeline article').map(e=>({date:txt(e.querySelector('.meta')),title:txt(e.querySelector('h3')).replace(' — ',' · '),paragraphs:all(e.querySelector('div'),'p').map(txt)})),
    qualifications:all(root,'#credentials .credential-panel').slice(0,2).map(e=>({title:txt(e.querySelector('h3')),entries:all(e,'li').map(l=>({strong:txt(l.querySelector('strong')),detail:l.querySelector('span')?txt(l.querySelector('span')):''}))})),
-   projects:all(root,'.project').map(e=>({id:e.id,title:txt(e.querySelector('.project-title')),kicker:txt(e.querySelector('.project-kicker')).replace(/^\d+\s*\/\s*\d+\s*·\s*/,''),role:txt(e.querySelector('.project-role')),
+   projects:all(root,'.project').map(e=>({id:e.id,title:txt(e.querySelector('.project-title')),kicker:txt(e.querySelector('.project-kicker')).replace(/^\d+\s*\/\s*\d+\s*·\s*/,''),role:txt(e.querySelector('.project-role')),appointment:e.querySelector('.project-appointment')?txt(e.querySelector('.project-appointment')):null,
     overview:all(e,'.project-overview p').map(txt),responsibilities:all(e,'.project-my-role > p, .project-my-role > ul.role-responsibilities').map(block=>block.tagName==='UL'?{items:all(block,'li').map(txt)}:{text:txt(block)}),
     publication:all(e,'.project-publication p').map(p=>({text:txt(p),link:p.querySelector('a')?.href,label:p.querySelector('a')?.textContent})),
     images:all(e,'.project-gallery img').map(im=>({src:im.src,caption:im.closest('li').querySelector('figcaption')?.textContent.trim()||im.alt,section:im.closest('li').classList.contains('project-section')}))}))
@@ -57,7 +57,7 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  const roleBlocks=blocks=>blocks.map(b=>b.items?'<ul class="role-responsibilities">'+b.items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul>':'<p>'+esc(b.text)+'</p>').join('');
  const projects=data.projects.map((p,i)=>{
    const pub=p.publication.map(x=>'<h2 class="publication-label">Research publication</h2><p class="publication"><a href="'+esc(x.link)+'">'+esc(x.label)+'</a>'+esc(x.text.slice(x.label.length))+'</p>').join('');
-   return '<section class="sheet project" data-id="'+esc(p.id)+'">'+header('Selected projects','Project '+num(i+1)+' / '+num(n))+'<div class="content"><div class="project-title"><div class="eyebrow">'+esc(p.kicker)+'</div><h1>'+esc(p.title)+'</h1><div class="subtitle">'+esc(p.role)+'</div></div><div class="descriptions"><section><h2>Project overview</h2>'+paras(p.overview)+pub+'</section><section><h2>My role</h2>'+roleBlocks(p.responsibilities)+'</section></div><h2 class="gallery-label">Project images</h2>'+gallery(p)+'</div>'+footer(i+2)+'</section>';
+   return '<section class="sheet project" data-id="'+esc(p.id)+'">'+header('Selected projects','Project '+num(i+1)+' / '+num(n))+'<div class="content"><div class="project-title"><div class="eyebrow">'+esc(p.kicker)+'</div><h1>'+esc(p.title)+'</h1><div class="subtitle">'+esc(p.appointment||p.role)+'</div>'+(p.appointment?'<div class="project-responsibility">'+esc(p.role)+'</div>':'')+'</div><div class="descriptions"><section><h2>Project overview</h2>'+paras(p.overview)+pub+'</section><section><h2>My role</h2>'+roleBlocks(p.responsibilities)+'</section></div><h2 class="gallery-label">Project images</h2>'+gallery(p)+'</div>'+footer(i+2)+'</section>';
  }).join('');
  const css=`
  @font-face{font-family:Manrope;src:url('${base}/assets/fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:block}
@@ -96,6 +96,7 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  .record span{color:#4a6580;font-weight:450;font-size:8pt}
  .project-title{padding:6mm 0 4mm;border-bottom:.6pt solid var(--line);flex:none}
  .project-title h1{font-size:29pt;margin-top:1.2mm}
+ .project-responsibility{font-size:10pt;font-weight:600;color:#465b72;margin-top:.6mm}
  .project[data-id="coffs-harbour"] .project-title h1,.project[data-id="hurlstone"] .project-title h1{font-size:23pt}
  .descriptions{display:grid;grid-template-columns:1fr 1fr;gap:5mm;padding:4mm 0 0;flex:none;font-size:9.4pt;line-height:1.43}
  .project[data-id="coffs-harbour"] .descriptions{grid-template-columns:1.27fr .9fr}
