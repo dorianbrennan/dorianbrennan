@@ -286,7 +286,10 @@ const tests = [
        assert.equal(await page.locator('#port-macquarie .project-appointment').textContent(),'Associate Architect · 2022–2024');
        assert.ok(await page.locator('#toowoomba .project-heading').evaluate(e=>parseFloat(getComputedStyle(e.querySelector('.project-appointment')).fontSize)>parseFloat(getComputedStyle(e.querySelector('.project-role')).fontSize)));
 
-       assert.equal(await page.locator('.role-responsibilities').count(),3);
+       assert.equal(await page.locator('.role-responsibilities').count(),4);
+       assert.equal(await page.locator('#moxy .role-responsibilities li').count(),4);
+       assert.equal(await page.locator('#moxy .project-role').textContent(),'Project Architect · 2024');
+       assert.ok((await page.locator('#moxy .project-my-role').textContent()).includes('top-down construction methodology'));
        assert.ok(await page.locator('.role-responsibilities li + li').evaluateAll(els=>els.every(e=>Math.abs(parseFloat(getComputedStyle(e).marginTop)/parseFloat(getComputedStyle(document.documentElement).fontSize)-.12)<.01)));
        assert.equal(await page.locator('#blayney .role-responsibilities li').count(),5);
        assert.ok((await page.locator('#blayney .project-my-role').textContent()).includes('secure, private landscaped courtyard'));
