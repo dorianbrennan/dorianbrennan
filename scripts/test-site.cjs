@@ -277,6 +277,12 @@ const tests = [
        assert.ok(expectedIds.every(id=>ids.includes(id)));assert.equal(new Set(ids).size,ids.length);
        const total=ids.length;
        assert.equal(await page.locator('.project-my-role:visible').count(),total);
+       assert.equal(await page.locator('#toowoomba .role-responsibilities li').count(),5);
+       assert.equal(await page.locator('.role-responsibilities').count(),1);
+       assert.ok((await page.locator('#toowoomba .project-my-role').textContent()).includes('Hospital Rescue Plan'));
+       assert.ok((await page.locator('#toowoomba .project-my-role').textContent()).includes('structural, services and façade'));
+       assert.ok(!(await page.locator('#toowoomba .project-overview').textContent()).includes('tertiary'));
+
        assert.equal(await page.locator('.project-overview:visible').count(),total);
        assert.equal(await page.locator('.project .project-hero:visible').count(),total);
        assert.ok(await page.locator('.project-gallery img').count()>=41);

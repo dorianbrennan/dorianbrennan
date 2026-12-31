@@ -154,6 +154,8 @@ sitemap: false
     .project-overview { max-width: 72ch; }
     .project h4 { margin: 0 0 .5rem; }
     .project-my-role p { font-size: var(--cv-body-size); line-height: 1.65; color: var(--ink); }
+    .role-responsibilities { margin: .75rem 0; padding-inline-start: 1.2em; font-size: var(--cv-body-size); line-height: 1.65; color: var(--ink); }
+    .role-responsibilities li + li { margin-top: .35rem; }
     .project-location h4 { color: var(--muted); }
     .project-overview p { font-size: var(--cv-body-size); line-height: 1.65; }
     .project-location p { font-size: var(--cv-meta-size); line-height: 1.5; }
@@ -349,7 +351,7 @@ sitemap: false
       <nav aria-label="CV sections">
         <a class="top-jump" href="#projects">Selected projects</a>
         <a class="top-jump" href="#experience">Experience</a>
-        <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20261231-profile" download="Dorian Brennan - Architecture Portfolio.pdf"><span class="portfolio-label">Portfolio&nbsp;</span>PDF <span aria-hidden="true">&nbsp;↓</span></a>
+        <a class="portfolio-download" href="dorian-brennan-portfolio.pdf?v=20261231-nth" download="Dorian Brennan - Architecture Portfolio.pdf"><span class="portfolio-label">Portfolio&nbsp;</span>PDF <span aria-hidden="true">&nbsp;↓</span></a>
         {% include text-size.html %}
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>☾</button>
       </nav>
@@ -416,14 +418,20 @@ sitemap: false
             </header>
             <div class="project-my-role">
               <h4>My role</h4>
-                    <p>As Shell and Core Architectural Lead, I led a team of four architects in turning the design for New Toowoomba Hospital into drawings the builder could work from. From design development through tender and construction documentation, I worked with consultants to resolve how the structure and façade came together, while guiding the team’s work and keeping it on programme.</p>
-                    <p>Whilst construction was underway, I worked collaboratively with the builder to resolve issues on site. I reviewed shop drawings and contractor submissions, answered RFIs and made sure the solutions stayed true to the design.</p>
+              <p>I led the architectural delivery of the shell and core for New Toowoomba Hospital, from design development through to construction.</p>
+              <ul class="role-responsibilities">
+                <li>Led a team of four architects, guiding the team's work and keeping documentation on programme.</li>
+                <li>Coordinated the structural, services and façade design with the consultant team.</li>
+                <li>Led the preparation of tender and construction documentation.</li>
+                <li>Worked closely with the builder to resolve technical and construction issues.</li>
+                <li>Reviewed shop drawings and contractor submissions and responded to site RFIs.</li>
+              </ul>
+              <p>Partway through construction, additional funding under the Hospital Rescue Plan required extensive clinical replanning. Sections of the slab had to be put on hold, while others needed to accommodate alternative service locations until the revised layouts were agreed.</p>
             </div>
             <div class="project-context">
               <div class="project-overview">
               <h4>Project overview</h4>
-                    <p>The New Toowoomba Hospital was designed as a new tertiary healthcare facility on the heritage-listed Baillie Henderson site in the regional city of Toowoomba, approximately 130 kilometres west of Brisbane. The design comprised approximately 80,000 square metres of clinical and non-clinical accommodation distributed across eight storeys.</p>
-                    <p>The project formed part of the Queensland Government’s commitment to more than $10 billion in hospital and health infrastructure investment under the Capacity Expansion Program, aimed at increasing healthcare capacity and improving services across the state.</p>
+              <p>Located on the heritage-listed Baillie Henderson site in Toowoomba, the new hospital comprises approximately 80,000 m² of clinical and non-clinical accommodation across eight storeys. The project forms part of the Queensland Government's Capacity Expansion Program to improve healthcare services across the state.</p>
             </div>
               {% include project-map.html location="Toowoomba, QLD" %}
             </div>
