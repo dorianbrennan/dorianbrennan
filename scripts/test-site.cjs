@@ -281,13 +281,17 @@ const tests = [
        assert.ok((await page.locator('#toowoomba .role-responsibilities li').first().textContent()).includes('team of three architects'));
        assert.equal(await page.locator('#toowoomba .project-appointment').textContent(),'Associate – Health Architect · 2024–present');
        assert.equal(await page.locator('#toowoomba .project-role').textContent(),'Shell and Core Architectural Lead');
-       assert.equal(await page.locator('.project-appointment').count(),3);
+       assert.equal(await page.locator('.project-appointment').count(),4);
        assert.equal(await page.locator('#blayney .project-appointment').textContent(),'Associate Architect · 2023–2024');
        assert.equal(await page.locator('#port-macquarie .project-appointment').textContent(),'Associate Architect · 2022–2024');
        assert.ok(await page.locator('#toowoomba .project-heading').evaluate(e=>parseFloat(getComputedStyle(e.querySelector('.project-appointment')).fontSize)>parseFloat(getComputedStyle(e.querySelector('.project-role')).fontSize)));
 
-       assert.equal(await page.locator('.role-responsibilities').count(),4);
+       assert.equal(await page.locator('.role-responsibilities').count(),5);
        assert.equal(await page.locator('#moxy .role-responsibilities li').count(),4);
+       assert.equal(await page.locator('#glenaeon .project-appointment').textContent(),'Associate · 2017–2021');
+       assert.equal(await page.locator('#glenaeon .role-responsibilities li').count(),4);
+       assert.ok((await page.locator('#glenaeon .project-my-role').textContent()).includes('steel-framed metal roof be replaced with a concrete roof'));
+       assert.ok(!(await page.locator('#glenaeon .project-my-role').textContent()).includes('technical submissions'));
        assert.equal(await page.locator('#moxy .project-role').textContent(),'Project Architect · 2024');
        assert.ok((await page.locator('#moxy .project-my-role').textContent()).includes('top-down construction methodology'));
        assert.ok(await page.locator('.role-responsibilities li + li').evaluateAll(els=>els.every(e=>Math.abs(parseFloat(getComputedStyle(e).marginTop)/parseFloat(getComputedStyle(document.documentElement).fontSize)-.12)<.01)));
