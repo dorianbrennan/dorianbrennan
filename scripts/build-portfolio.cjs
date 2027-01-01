@@ -61,18 +61,10 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  const header=(left,right)=>'<header class="running"><span>'+esc(left)+'</span><span>'+esc(right)+'</span></header>';
  const footer=i=>'<footer><span>Dorian Brennan / Architecture Portfolio</span><span>'+num(i)+' / '+num(total)+'</span></footer>';
  const intro='<section class="sheet intro">'+header('Profile','Sydney, Australia')+'<div class="content"><div class="intro-title"><h1>'+esc(data.name)+'</h1><div class="subtitle">'+esc(data.title)+'</div></div><section class="profile"><h2>Professional profile</h2>'+paras(data.profile)+'</section><div class="career"><section><h2>Experience</h2>'+data.experience.map(e=>'<article class="job"><div class="eyebrow">'+esc(e.date)+'</div><h3>'+esc(e.title)+'</h3><div class="employer">'+esc(e.paragraphs[0])+'</div>'+paras(e.paragraphs.slice(1))+'</article>').join('')+'</section><section><h2>Qualifications</h2>'+data.qualifications.map(g=>'<div class="qualification"><h3>'+esc(g.title)+'</h3>'+g.entries.map(e=>'<div class="record"><strong>'+esc(e.strong)+'</strong><span>'+esc(e.detail)+'</span></div>').join('')+'</div>').join('')+'</section></div></div>'+footer(1)+'</section>';
- const fig=(im,i,cls='')=>'<figure class="'+cls+'"><div class="picture"><img src="'+esc(im.src)+'" alt="'+esc(im.caption)+'"></div><figcaption><b>'+num(i+1)+'</b> '+esc(im.caption)+'</figcaption></figure>';
+ const fig=(im,i)=>'<figure><div class="picture"><img src="'+esc(im.src)+'" alt="'+esc(im.caption)+'"></div><figcaption><b>'+num(i+1)+'</b> '+esc(im.caption)+'</figcaption></figure>';
  function gallery(p){
-  const a=p.images; assert.ok(a.length,p.id);
-  if(a.length===1)return '<div class="gallery single">'+fig(a[0],0,'cover')+'</div>';
-  if(a.length===4){
-   const longLast=p.id==='coffs-harbour'||p.id==='the-grove';
-   const tallCover=p.id==='moxy';
-   return '<div class="gallery four'+(longLast?' long-last':tallCover?' tall-cover':'')+'">'+a.map((im,i)=>fig(im,i,i===0?'cover':longLast&&i===3?'long-section':'')).join('')+'</div>';
-  }
-  if(a.length===3)return '<div class="gallery three">'+fig(a[0],0,'cover')+fig(a[1],1)+fig(a[2],2)+'</div>';
-  if(a.length===2)return '<div class="gallery two">'+a.map((im,i)=>fig(im,i)).join('')+'</div>';
-  throw new Error('Unexpected gallery size: '+p.id);
+  assert.ok(p.images.length>=1&&p.images.length<=4,p.id);
+  return '<div class="gallery">'+p.images.map(fig).join('')+'</div>';
  }
  const roleBlocks=blocks=>blocks.map(b=>b.items?'<ul class="role-responsibilities">'+b.items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul>':'<p>'+esc(b.text)+'</p>').join('');
  const projects=data.projects.map((p,i)=>{
@@ -128,24 +120,13 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  .publication-label{margin-top:4mm}
  .publication a{color:var(--blue);text-decoration:underline}
  .gallery-label{margin-top:4mm;margin-bottom:2mm;flex:none}
- .gallery{flex:1;min-height:0;display:grid;gap:2.8mm;align-content:stretch}
+ .gallery{flex:1;min-height:0;display:grid;gap:3mm 4mm;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch}
+ .gallery:has(>figure:only-child){max-height:106mm}
  figure{min-width:0;min-height:0;display:flex;flex-direction:column}
  .picture{flex:1;min-height:0;background:white;display:flex;align-items:center;justify-content:center}
- .picture img{width:100%;height:100%;object-fit:contain;display:block}
- figcaption{font-size:7.25pt;line-height:1.25;margin-top:1mm;color:#465b72;overflow-wrap:anywhere;flex:none}
+ .picture img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
+ figcaption{text-align:center;font-size:7.25pt;line-height:1.25;margin-top:1mm;color:#465b72;overflow-wrap:anywhere;flex:none}
  figcaption b{font-weight:750;color:var(--blue);margin-right:1mm}
- .gallery.single{grid-template-columns:1fr;grid-template-rows:1fr;max-height:66mm}
- .single .picture{background:white;justify-content:flex-start}
- .single .picture img{object-fit:contain;object-position:left center;max-width:145mm}
- .gallery.three{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
- .three .cover{grid-row:span 2}
- .gallery.four{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
- .gallery.tall-cover{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:repeat(3,minmax(0,1fr))}
- .tall-cover .cover{grid-row:span 3}
- .gallery.two{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr}
- .gallery.long-last{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}
- .long-last .cover{grid-row:span 2}
- .long-last .long-section{grid-column:1 / -1}
 
  `;
  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dorian Brennan — Architecture Portfolio</title><style>'+css+'</style></head><body>'+intro+projects+'</body></html>';
@@ -155,10 +136,12 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  const layout=await page.evaluate(()=>[...document.querySelectorAll('.sheet')].map(s=>{
   const rect=e=>e.getBoundingClientRect();
   const footer=s.querySelector('footer'),content=s.querySelector('.content'),gallery=s.querySelector('.gallery');
-  return {id:s.dataset.id||'profile',footerTop:rect(footer).top-rect(s).top,contentBottom:rect(content).bottom-rect(s).top,images:[...s.querySelectorAll('.picture img')].map(i=>({caption:i.alt,loaded:i.complete&&i.naturalWidth>0,height:Math.round(rect(i).height)})),fits:rect(content).bottom<=rect(footer).top&&[...s.querySelectorAll('figure, .career, .descriptions')].every(e=>rect(e).bottom<=rect(content).bottom+.5),width:document.fonts.check('10pt Manrope'),careerBottom:s.querySelector(".career")?rect(s.querySelector(".career")).bottom-rect(s).top:null,galleryHeight:gallery?Math.round(rect(gallery).height):null};
+  const grid=gallery?getComputedStyle(gallery):null;
+  const equalTracks=value=>{const a=value.split(' ').map(parseFloat);return a.length===2&&Math.abs(a[0]-a[1])<1;};
+  return {gridOK:!grid||(equalTracks(grid.gridTemplateRows)&&equalTracks(grid.gridTemplateColumns)&&[...gallery.querySelectorAll('figcaption')].every(c=>getComputedStyle(c).textAlign==='center')),id:s.dataset.id||'profile',footerTop:rect(footer).top-rect(s).top,contentBottom:rect(content).bottom-rect(s).top,images:[...s.querySelectorAll('.picture img')].map(i=>({caption:i.alt,loaded:i.complete&&i.naturalWidth>0,height:Math.round(rect(i).height)})),fits:rect(content).bottom<=rect(footer).top&&[...s.querySelectorAll('figure, .career, .descriptions')].every(e=>rect(e).bottom<=rect(content).bottom+.5),width:document.fonts.check('10pt Manrope'),careerBottom:s.querySelector(".career")?rect(s.querySelector(".career")).bottom-rect(s).top:null,galleryHeight:gallery?Math.round(rect(gallery).height):null};
  }));
  console.log(JSON.stringify({pages:total,images:data.projects.reduce((a,p)=>a+p.images.length,0),layout},null,2));
- assert.ok(layout.every(s=>s.fits&&s.width&&s.images.every(i=>i.loaded&&i.height>=40)),'Clipping, missing image, too-small image, or font problem');
+ assert.ok(layout.every(s=>s.fits&&s.width&&s.gridOK&&s.images.every(i=>i.loaded&&i.height>=40)),'Clipping, missing image, too-small image, or font problem');
  if(process.env.PORTFOLIO_HTML)fs.writeFileSync(process.env.PORTFOLIO_HTML,html);
  await page.pdf({path:output,format:'A4',preferCSSPageSize:true,printBackground:true,margin:{top:0,bottom:0,left:0,right:0}});
  }finally{await browser.close()}
