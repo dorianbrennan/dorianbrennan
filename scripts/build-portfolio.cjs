@@ -76,24 +76,22 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  @font-face{font-family:Manrope;src:url('${base}/assets/fonts/manrope-latin-ext.woff2') format('woff2');font-weight:200 800;font-display:block;unicode-range:U+0100-024F,U+1E00-1EFF}
  @page{size:A4;margin:0}
  *{box-sizing:border-box}
- :root{--ink:#162c43;--blue:#305c89;--line:#c8d6e4;--soft:#eaf0f5}
+ :root{--ink:#162c43;--blue:#305c89;--line:#c8d6e4;--soft:#eaf0f5;--title-size:26pt;--subtitle-size:11.5pt;--body-size:9.4pt;--label-size:7.7pt;--caption-size:7.25pt;--role-size:10pt;--running-size:7pt}
  html,body{margin:0;padding:0;background:white;color:var(--ink);font-family:Manrope,Arial,sans-serif;font-size:10pt;line-height:1.45}
  .sheet{width:210mm;height:296.95mm;padding:12.8mm 15mm 9.9mm;display:flex;flex-direction:column;page-break-after:always;break-after:page;overflow:hidden}
  .sheet:last-child{break-after:auto;page-break-after:auto}
- .running,footer{display:flex;justify-content:space-between;align-items:center;font-weight:650;color:var(--blue);text-transform:uppercase;letter-spacing:.12em;font-size:7pt;flex:none}
+ .running,footer{display:flex;justify-content:space-between;align-items:center;font-weight:650;color:var(--blue);text-transform:uppercase;letter-spacing:.12em;font-size:var(--running-size);flex:none}
  .running{border-bottom:.6pt solid var(--line);padding-bottom:3.7mm}
  footer{border-top:.6pt solid var(--line);margin-top:4mm;padding-top:3.2mm}
  .content{flex:1;min-height:0;display:flex;flex-direction:column}
- h1,h2,h3,p,figure{margin:0} h1{font-weight:500;letter-spacing:-.058em;line-height:1.12}
- h2,.eyebrow{font-size:7.7pt;letter-spacing:.135em;text-transform:uppercase;color:var(--blue);font-weight:750;line-height:1.35}
+ h1,h2,h3,p,figure{margin:0} h1{font-size:var(--title-size);font-weight:500;letter-spacing:-.058em;line-height:1.12}
+ h2,.eyebrow{font-size:var(--label-size);letter-spacing:.135em;text-transform:uppercase;color:var(--blue);font-weight:750;line-height:1.35}
  h2{margin-bottom:2.2mm}
  p+p{margin-top:2mm}
- .subtitle{color:var(--blue);font-size:11.5pt;font-weight:650;margin-top:1.5mm;line-height:1.35}
+ .subtitle{color:var(--blue);font-size:var(--subtitle-size);font-weight:650;margin-top:1.5mm;line-height:1.35}
  .intro-title{margin:8mm 0 5mm}
- .intro-title h1{font-size:38pt}
- .intro-title .subtitle{font-size:12.5pt}
  .profile{background:var(--soft);padding:4mm 5mm;flex:none}
- .profile p{font-size:9.8pt;line-height:1.45}
+ .profile p{font-size:var(--body-size);line-height:1.45}
  .career{display:grid;grid-template-columns:1.15fr 1fr;gap:7mm;margin-top:5mm}
  .career>section+section{border-left:.6pt solid var(--line);padding-left:6mm}
  .job{padding-bottom:2.8mm;margin-bottom:2.8mm;border-bottom:.5pt solid var(--line)}
@@ -101,16 +99,15 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  .job .eyebrow{margin-bottom:1mm}
  h3{font-size:11pt;font-weight:750;line-height:1.35}
  .employer{font-weight:600;color:#4a6580;font-size:8.5pt;margin:1mm 0}
- .job p{font-size:9.4pt;line-height:1.43}
+ .job p{font-size:var(--body-size);line-height:1.43}
  .qualification h3{margin-bottom:1.7mm}
  .qualification+.qualification{border-top:.5pt solid var(--line);padding-top:2mm;margin-top:2mm}
  .record{margin-bottom:1.7mm;font-size:8.5pt;line-height:1.38;display:flex;flex-direction:column}
  .record span{color:#4a6580;font-weight:450;font-size:8pt}
  .project-title{padding:6mm 0 4mm;border-bottom:.6pt solid var(--line);flex:none}
- .project-title h1{font-size:29pt;margin-top:1.2mm}
- .project-responsibility{font-size:10pt;font-weight:600;color:#465b72;margin-top:.6mm}
- .project[data-id="coffs-harbour"] .project-title h1,.project[data-id="hurlstone"] .project-title h1{font-size:23pt}
- .descriptions{display:grid;grid-template-columns:1fr 1fr;gap:5mm;padding:4mm 0 0;flex:none;font-size:9.4pt;line-height:1.43}
+ .project-title h1{margin-top:1.2mm}
+ .project-responsibility{font-size:var(--role-size);font-weight:600;color:#465b72;margin-top:.6mm}
+ .descriptions{display:grid;grid-template-columns:1fr 1fr;gap:5mm;padding:4mm 0 0;flex:none;font-size:var(--body-size);line-height:1.43}
  .project[data-id="coffs-harbour"] .descriptions{grid-template-columns:1.27fr .9fr}
  .descriptions>section+section{border-left:.6pt solid var(--line);padding-left:5mm}
  .descriptions h2{margin-bottom:2.2mm}
@@ -125,7 +122,7 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  figure{min-width:0;min-height:0;display:flex;flex-direction:column}
  .picture{flex:1;min-height:0;background:white;display:flex;align-items:center;justify-content:center}
  .picture img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
- figcaption{text-align:center;font-size:7.25pt;line-height:1.25;margin-top:1mm;color:#465b72;overflow-wrap:anywhere;flex:none}
+ figcaption{text-align:center;font-size:var(--caption-size);line-height:1.25;margin-top:1mm;color:#465b72;overflow-wrap:anywhere;flex:none}
  figcaption b{font-weight:750;color:var(--blue);margin-right:1mm}
 
  `;
@@ -140,7 +137,12 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
   const equalTracks=value=>{const a=value.split(' ').map(parseFloat);return a.length===2&&Math.abs(a[0]-a[1])<1;};
   return {gridOK:!grid||(equalTracks(grid.gridTemplateRows)&&equalTracks(grid.gridTemplateColumns)&&[...gallery.querySelectorAll('figcaption')].every(c=>getComputedStyle(c).textAlign==='center')),id:s.dataset.id||'profile',footerTop:rect(footer).top-rect(s).top,contentBottom:rect(content).bottom-rect(s).top,images:[...s.querySelectorAll('.picture img')].map(i=>({caption:i.alt,loaded:i.complete&&i.naturalWidth>0,height:Math.round(rect(i).height)})),fits:rect(content).bottom<=rect(footer).top&&[...s.querySelectorAll('figure, .career, .descriptions')].every(e=>rect(e).bottom<=rect(content).bottom+.5),width:document.fonts.check('10pt Manrope'),careerBottom:s.querySelector(".career")?rect(s.querySelector(".career")).bottom-rect(s).top:null,galleryHeight:gallery?Math.round(rect(gallery).height):null};
  }));
- console.log(JSON.stringify({pages:total,images:data.projects.reduce((a,p)=>a+p.images.length,0),layout},null,2));
+ const typography=await page.evaluate(()=>{
+  const roles={titles:'h1',subtitles:'.subtitle',sectionHeadings:'h2,.eyebrow',body:'.descriptions p,.descriptions li,.profile p,.job p',responsibilities:'.project-responsibility',captions:'figcaption,figcaption b',running:'.running,footer'};
+  return Object.fromEntries(Object.entries(roles).map(([key,selector])=>[key,[...new Set([...document.querySelectorAll(selector)].map(e=>getComputedStyle(e).fontSize))]]));
+ });
+ assert.ok(Object.values(typography).every(v=>v.length===1),'Inconsistent typography: '+JSON.stringify(typography));
+ console.log(JSON.stringify({pages:total,images:data.projects.reduce((a,p)=>a+p.images.length,0),typography,layout},null,2));
  assert.ok(layout.every(s=>s.fits&&s.width&&s.gridOK&&s.images.every(i=>i.loaded&&i.height>=40)),'Clipping, missing image, too-small image, or font problem');
  if(process.env.PORTFOLIO_HTML)fs.writeFileSync(process.env.PORTFOLIO_HTML,html);
  await page.pdf({path:output,format:'A4',preferCSSPageSize:true,printBackground:true,margin:{top:0,bottom:0,left:0,right:0}});
