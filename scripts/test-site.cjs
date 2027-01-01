@@ -281,12 +281,12 @@ const tests = [
        assert.ok((await page.locator('#toowoomba .role-responsibilities li').first().textContent()).includes('team of three architects'));
        assert.equal(await page.locator('#toowoomba .project-appointment').textContent(),'Associate – Health Architect · 2024–present');
        assert.equal(await page.locator('#toowoomba .project-role').textContent(),'Shell and Core Architectural Lead');
-       assert.equal(await page.locator('.project-appointment').count(),7);
+       assert.equal(await page.locator('.project-appointment').count(),8);
        assert.equal(await page.locator('#blayney .project-appointment').textContent(),'Associate Architect · 2023–2024');
        assert.equal(await page.locator('#port-macquarie .project-appointment').textContent(),'Associate Architect · 2022–2024');
        assert.ok(await page.locator('#toowoomba .project-heading').evaluate(e=>parseFloat(getComputedStyle(e.querySelector('.project-appointment')).fontSize)>parseFloat(getComputedStyle(e.querySelector('.project-role')).fontSize)));
 
-       assert.equal(await page.locator('.role-responsibilities').count(),8);
+       assert.equal(await page.locator('.role-responsibilities').count(),9);
        assert.equal(await page.locator('#moxy .role-responsibilities li').count(),4);
        assert.equal(await page.locator('#one-circular-quay .project-appointment').textContent(),'Associate · 2016–2017');
        assert.equal(await page.locator('#one-circular-quay .role-responsibilities li').count(),3);
@@ -297,6 +297,9 @@ const tests = [
        assert.equal(await page.locator('#one-circular-quay .ocq-detail a').getAttribute('href'),'../assets/images/projects/ocq-facade-details.png');
        assert.equal(await page.locator('#one-circular-quay .project-hero').getAttribute('href'),'../assets/images/projects/ocq-harbour-sunset.jpg');
        assert.equal(await page.locator('.project-filter button[data-filter="residential"]').textContent(),'Residential');
+       assert.equal(await page.locator('#coffs-harbour .project-appointment').textContent(),'Architectural Technician · 2011–2013');
+       assert.equal(await page.locator('#coffs-harbour .role-responsibilities li').count(),4);
+       assert.ok((await page.locator('#coffs-harbour .project-my-role').textContent()).includes('one of the first projects I worked on continuously'));
        assert.equal(await page.locator('#hurlstone .project-appointment').textContent(),'Associate · 2021–2022');
        assert.equal(await page.locator('#hurlstone .role-responsibilities li').count(),4);
        assert.ok((await page.locator('#hurlstone .project-my-role').textContent()).includes('minimise cut and fill'));
