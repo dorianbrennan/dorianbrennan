@@ -40,6 +40,23 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
   };
  });
  assert.ok(data.projects.length>0);
+ // The printable portfolio is deliberately curated; the website keeps the full galleries.
+ // Selections are one-based indices from the complete project gallery.
+ const selections = {
+  'toowoomba':[1,2,4,6],
+  'moxy':[1,2,3,6],
+  'the-grove':[1,3,5,7],
+  'coffs-harbour':[1,2,3,7]
+ };
+ for(const p of data.projects){
+  const indices=selections[p.id];
+  if(indices){
+   assert.ok(indices.length<=4 && new Set(indices).size===indices.length && indices.every(i=>Number.isInteger(i)&&i>=1&&i<=p.images.length), 'Invalid PDF gallery selection: '+p.id);
+   p.images=indices.map(i=>p.images[i-1]);
+  }else p.images=p.images.slice(0,4);
+  assert.ok(p.images.length>=1&&p.images.length<=4,'PDF image limit: '+p.id);
+ }
+
  const total=data.projects.length+1, n=data.projects.length;
  const header=(left,right)=>'<header class="running"><span>'+esc(left)+'</span><span>'+esc(right)+'</span></header>';
  const footer=i=>'<footer><span>Dorian Brennan / Architecture Portfolio</span><span>'+num(i)+' / '+num(total)+'</span></footer>';
@@ -48,12 +65,14 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  function gallery(p){
   const a=p.images; assert.ok(a.length,p.id);
   if(a.length===1)return '<div class="gallery single">'+fig(a[0],0,'cover')+'</div>';
-  if(a.length===4)return '<div class="gallery four">'+a.map((im,i)=>fig(im,i,i===0?'cover':'')).join('')+'</div>';
+  if(a.length===4){
+   const longLast=p.id==='coffs-harbour'||p.id==='the-grove';
+   const tallCover=p.id==='moxy';
+   return '<div class="gallery four'+(longLast?' long-last':tallCover?' tall-cover':'')+'">'+a.map((im,i)=>fig(im,i,i===0?'cover':longLast&&i===3?'long-section':'')).join('')+'</div>';
+  }
   if(a.length===3)return '<div class="gallery three">'+fig(a[0],0,'cover')+fig(a[1],1)+fig(a[2],2)+'</div>';
-  if(p.id==='coffs-harbour'&&a.length===7)return '<div class="gallery coffs">'+fig(a[0],0,'cover')+fig(a[1],1)+fig(a[2],2)+a.slice(3,6).map((im,i)=>fig(im,i+3)).join('')+fig(a[6],6,'long-section')+'</div>';
-  if(a.length===7)return '<div class="gallery seven">'+fig(a[0],0,'cover')+fig(a[1],1)+fig(a[2],2)+a.slice(3).map((im,i)=>fig(im,i+3)).join('')+'</div>';
-  if(a.length===5||a.length===6)return '<div class="gallery standard count-'+a.length+'">'+fig(a[0],0,'cover')+fig(a[1],1,'second')+a.slice(2).map((im,i)=>fig(im,i+2)).join('')+'</div>';
-  return '<div class="gallery generic">'+a.map((im,i)=>fig(im,i,i===0?'cover':'')).join('')+'</div>';
+  if(a.length===2)return '<div class="gallery two">'+a.map((im,i)=>fig(im,i)).join('')+'</div>';
+  throw new Error('Unexpected gallery size: '+p.id);
  }
  const roleBlocks=blocks=>blocks.map(b=>b.items?'<ul class="role-responsibilities">'+b.items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul>':'<p>'+esc(b.text)+'</p>').join('');
  const projects=data.projects.map((p,i)=>{
@@ -121,20 +140,13 @@ const paras=xs=>xs.map(s=>'<p>'+esc(s)+'</p>').join('');
  .gallery.three{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
  .three .cover{grid-row:span 2}
  .gallery.four{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
- .gallery.standard{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}
- .standard .cover{grid-column:span 8}
- .standard .second{grid-column:span 4}
- .standard figure{grid-column:span 3}
- .standard.count-5 figure:not(.cover):not(.second){grid-column:span 4}
- .gallery.seven,.gallery.coffs{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr)}
- .seven .cover,.coffs .cover{grid-column:span 8;grid-row:span 2}
- .seven figure,.coffs figure{grid-column:span 4}
- .seven figure:nth-child(n+4){grid-column:span 3}
- .gallery.coffs{grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.5fr)}
- .coffs .long-section{grid-column:1 / -1}
- .coffs .long-section .picture{background:white}
- .gallery.generic{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
- .generic .cover{grid-column:span 2}
+ .gallery.tall-cover{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:repeat(3,minmax(0,1fr))}
+ .tall-cover .cover{grid-row:span 3}
+ .gallery.two{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr}
+ .gallery.long-last{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}
+ .long-last .cover{grid-row:span 2}
+ .long-last .long-section{grid-column:1 / -1}
+
  `;
  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dorian Brennan — Architecture Portfolio</title><style>'+css+'</style></head><body>'+intro+projects+'</body></html>';
  await page.setContent(html,{waitUntil:'load'});
